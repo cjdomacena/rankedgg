@@ -1,16 +1,18 @@
-import React from "react";
-import { getImageUrl } from "../../../utils";
-import { useInitialHeroes } from "../../api";
+import { Link } from "react-router";
+import { getCdnUrl } from "../../../utils";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import HeroTooltip, { getHeroTooltipData, type HeroTooltipData, type HeroTooltipDetail } from "./HeroTooltip";
 type Props = {
   heroIndex: number | string;
   isLoading?: boolean;
   className?: string;
-  isRadiant: boolean;
+  isRadiant?: boolean;
   /** server rendered pages pass this so no hero list is fetched in the browser */
-  info?: { localized_name?: string; icon: string };
+  info?: HeroTooltipData;
+  link?: boolean;
+  details?: HeroTooltipDetail[];
+  focusable?: boolean;
 };
 const HeroIcon = ({
   heroIndex,
@@ -18,29 +20,21 @@ const HeroIcon = ({
   className,
   isRadiant,
   info,
+  link = false,
+  details,
+  focusable = true,
 }: Props) => {
-  const { data: heroes, isPending } = useInitialHeroes(!info);
-  if (isLoading || (!info && isPending)) {
+  const stored = getHeroTooltipData(heroIndex, info);
+  if (isLoading) {
     return <Skeleton className="w-8 h-8 rounded-full" />;
   }
-  const hero = info ?? heroes?.[heroIndex];
+  const hero = stored;
   if (hero) {
+    const image = hero.icon || hero.img;
     return (
-      <Tooltip>
-        <TooltipTrigger
-          render={<div className={cn("w-8 h-8 rounded-full p-1", className)} />}
-        >
-          <img
-            src={getImageUrl(null, hero.icon)}
-            alt={hero.localized_name}
-            loading="lazy"
-            className={`${
-              !isRadiant ? "custom-shadow" : "custom-shadow-radiant"
-            }`}
-          />
-        </TooltipTrigger>
-        <TooltipContent>{hero.localized_name}</TooltipContent>
-      </Tooltip>
+      <HeroTooltip heroId={heroIndex} hero={hero} link={link} details={details} trigger={link ? <Link to={`/heroes/${heroIndex}`} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} /> : <span tabIndex={focusable ? 0 : undefined} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} />}>
+        {image ? <img src={getCdnUrl(image)} alt="" loading="lazy" className={cn("size-full object-contain", isRadiant === undefined ? undefined : isRadiant ? "custom-shadow-radiant" : "custom-shadow")} /> : <span aria-hidden="true">?</span>}
+      </HeroTooltip>
     );
   } else {
     return <></>;

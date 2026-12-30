@@ -2,6 +2,7 @@ import { FiTrendingUp } from "react-icons/fi";
 import { Link } from "react-router";
 import { getCdnUrl } from "../../../utils";
 import Widget, { WidgetFallback } from "./Widget";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 export type TTopHero = {
   id: number;
@@ -17,7 +18,7 @@ const TrendingHeroesWidget = ({ heroes }: { heroes: TTopHero[] | null }) => (
   <Widget
     title="Trending Heroes"
     description="Highest win rate across all ranks"
-    icon={<FiTrendingUp className="text-green-500" />}
+    icon={<FiTrendingUp className="text-accent-foreground" />}
     to="/heroes/trending"
     linkLabel="View all trending heroes"
   >
@@ -32,13 +33,9 @@ const TrendingHeroesWidget = ({ heroes }: { heroes: TTopHero[] | null }) => (
               <span className="w-4 text-center text-muted-foreground tabular-nums">
                 {index + 1}
               </span>
-              <img
-                src={getCdnUrl(hero.img)}
-                alt=""
-                width={64}
-                height={36}
-                className="h-9 w-16 rounded object-cover"
-              />
+              <HeroTooltip heroId={hero.id} focusable={false}>
+                <img src={getCdnUrl(hero.img)} alt="" width={64} height={36} className="h-9 w-16 rounded object-cover" />
+              </HeroTooltip>
               <span className="min-w-0 flex-1 truncate font-medium">
                 {hero.name}
               </span>

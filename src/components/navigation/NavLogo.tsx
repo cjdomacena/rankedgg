@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import logo from "../../assets/LOGO.png";
 
 const NavLogo = () => (
   <Link
     to="/"
-    className="flex h-9 shrink-0 items-center rounded-lg px-2 outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+    aria-label="GamerGG home"
+    className="flex h-9 shrink-0 items-center rounded-md px-2 text-lg leading-none font-bold tracking-[-0.06em] whitespace-nowrap outline-none after:ml-1 after:size-1 after:rounded-full after:bg-primary hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/70 sm:text-xl"
   >
-    <img src={logo} alt="RankedGG" width={77} height={16} />
+    GamerGG
   </Link>
 );
 

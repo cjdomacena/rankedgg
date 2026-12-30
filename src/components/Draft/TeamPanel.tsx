@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { getCdnUrl } from "../../../utils";
 import { TEAM_SIZE, type TSide, type TTeamKey } from "../../../utils/draft";
 import { SIDE_NAMES, TEAM_NAMES, type TDraftHero } from "./types";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 type Props = {
   team: TTeamKey;
@@ -43,11 +44,9 @@ const TeamPanel = ({ team, side, heroes, onAdd, onRemove }: Props) => (
           <li key={hero?.id ?? `empty-${slot}`} className="min-w-0">
             {hero ? (
               <div className="relative">
-                <img
-                  src={getCdnUrl(hero.img)}
-                  alt=""
-                  className="aspect-4/3 w-full rounded-md bg-muted object-cover"
-                />
+                <HeroTooltip heroId={hero.id} hero={hero} link className="w-full">
+                  <img src={getCdnUrl(hero.img)} alt="" className="aspect-4/3 w-full rounded-md bg-muted object-cover" />
+                </HeroTooltip>
                 <button
                   type="button"
                   aria-label={`Remove ${hero.localized_name}`}

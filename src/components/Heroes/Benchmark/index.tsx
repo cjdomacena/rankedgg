@@ -41,19 +41,19 @@ const Benchmark = ({ result }: Props) => {
   ];
 
   return (
-    <div className="my-8">
-      <div className="container mx-auto my-8">
-        <div className="px-4 rounded flex justify-between items-center">
-          <h1 className="font-medium text-foreground whitespace-nowrap text-lg flex items-center gap-1">
+    <div>
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="hero-benchmarks" className="flex items-center gap-1 whitespace-nowrap text-lg font-semibold">
             <ImLab className="w-5 h-5" />
             Benchmarks
-          </h1>
+          </h2>
           <Divider className="ml-2" />
         </div>
       </div>
-      <div className="container mx-auto px-8 h-fit">
+      <div className="mt-3">
         {result ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,500px),1fr))] gap-8">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {benchmarkKeys.map((b) => (
               <HeroAreaBenchmark
                 data={result[b.key]}

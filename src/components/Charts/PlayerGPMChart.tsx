@@ -7,11 +7,11 @@ import {
   Line,
   LineChart,
 } from "recharts";
-import { getHeroLevel, getImageUrl } from "../../../utils";
+import { getHeroLevel } from "../../../utils";
 import { PLAYER_COLORS } from "../../../utils/constants";
-import { ImageExists } from "../../../utils/hooks";
 import { useInitialHeroes } from "../../api";
 import CustomChartToolip from "./../Utilility/CustomChartTooltip";
+import HeroIcon from "../Heroes/HeroIcon";
 type Props = {
   match: any;
   type?: string;
@@ -39,7 +39,6 @@ const PlayerGPMChart = ({ match, type }: Props) => {
     }
     return { data };
   };
-  const img = getImageUrl;
   const { data } = playerAdvantage(type === "gold" ? "gold_t" : "xp_t");
 
   return (
@@ -77,11 +76,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
                                 color: data.color,
                               }}
                             >
-                              <ImageExists
-                                src={img(String(data.dataKey ?? ""), "")}
-                                alt={""}
-                                className=" w-6 h-6 mr-1"
-                              />
+                              <HeroIcon heroIndex={String(data.dataKey ?? "")} className="mr-1 size-6 p-0" />
                               {type === "xp"
                                 ? `Lvl ${t(Number(data.value))} : ${Number(
                                     data.value

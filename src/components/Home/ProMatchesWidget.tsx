@@ -38,7 +38,7 @@ const ProMatchesWidget = ({ matches }: { matches: TRecentMatch[] | null }) => (
   <Widget
     title="Pro Matches"
     description="Latest results from the pro scene"
-    icon={<BiTrophy className="text-amber-500" />}
+    icon={<BiTrophy className="text-accent-foreground" />}
     to="/matches/professional"
     linkLabel="View all pro matches"
   >

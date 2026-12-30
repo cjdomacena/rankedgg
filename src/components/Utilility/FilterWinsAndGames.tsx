@@ -28,7 +28,7 @@ const FilterWinsAndGames = ({
   setIsInitialGames,
 }: Props) => {
   return (
-    <div className="flex gap-4 2xl:flex-nowrap xl:flex-nowrap lg:flex-nowrap flex-wrap mb-4 rounded px-4">
+    <div className="mb-3 flex flex-col gap-2 rounded sm:flex-row lg:flex-col xl:flex-row">
       <div className="relative w-full">
         <Input
           type="number"

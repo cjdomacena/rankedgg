@@ -4,7 +4,7 @@ import { getHeroStats } from "../src/components/HeroDetails/stats";
 import { getRankMedal, getAverages, parseSearch, type TRecentPlayerMatch } from "./player";
 
 export type CompareKind = "heroes" | "items" | "players";
-export type CompareOption = { id: string; name: string; image?: string | null };
+export type CompareOption = { id: string; name: string; image?: string | null; attribute?: THero["primary_attr"]; roles?: string[]; category?: Item["category"] };
 export type ComparePlayer = { id: string; name: string; image?: string | null; rank?: string; win?: number; lose?: number; recent: ReturnType<typeof getAverages> };
 export type CompareRow = { label: string; a: string | number | null; b: string | number | null; suffix?: string; better?: "higher" | "lower" };
 

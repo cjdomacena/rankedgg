@@ -1,6 +1,7 @@
 import { Link } from "react-router";
-import { getImageUrl } from "../../../utils";
 import { formatNumber, getHighlight, getPlayerName, hasPlayerStats, type MatchPlayer } from "./data";
+import MatchStats from "./MatchStats";
+import HeroIcon from "../Heroes/HeroIcon";
 
 const stats = [
   { title: "Most kills", field: "kills" },
@@ -16,9 +17,7 @@ const stats = [
 export function Hero({ player, heroes }: { player: MatchPlayer; heroes?: Record<string, { localized_name?: string; name: string }> }) {
   const hero = player.hero_id ? heroes?.[player.hero_id] : undefined;
   const name = hero?.localized_name || hero?.name?.replace("npc_dota_hero_", "").replaceAll("_", " ") || "Unknown hero";
-  const src = getImageUrl(player.hero_id ?? null);
-  const image = src ? <img src={src} alt="" loading="lazy" className="size-8 shrink-0 rounded-md object-cover sm:size-9" /> : <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md border border-border bg-muted text-xs text-muted-foreground sm:size-9">?</span>;
-  return player.hero_id ? <Link to={`/heroes/${player.hero_id}`} title={name} aria-label={name} className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-ring">{image}</Link> : image;
+  return player.hero_id ? <HeroIcon heroIndex={player.hero_id} info={hero ? { ...hero } : { name }} className="size-8 rounded-md p-0 sm:size-9" link /> : <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md border border-border bg-muted text-xs text-muted-foreground sm:size-9">?</span>;
 }
 
 export function PlayerName({ player }: { player: MatchPlayer }) {
@@ -56,6 +55,7 @@ export function TeamPlayers({ title, players, radiant, heroes }: { title: string
 export default function Overview({ radiant, dire, players, heroes }: { radiant: MatchPlayer[]; dire: MatchPlayer[]; players: MatchPlayer[]; heroes?: Record<string, { localized_name?: string; name: string }> }) {
   return (
     <div className="space-y-6">
+      <MatchStats players={players} heroes={heroes} />
       <div className="grid min-w-0 gap-4 xl:grid-cols-2"><TeamPlayers title="Radiant" players={radiant} radiant heroes={heroes} /><TeamPlayers title="Dire" players={dire} radiant={false} heroes={heroes} /></div>
       <section aria-labelledby="match-highs">
         <div className="mb-3"><h3 id="match-highs" className="text-lg font-semibold">Match highs</h3><p className="text-xs text-muted-foreground">Standout performances across both teams.</p></div>

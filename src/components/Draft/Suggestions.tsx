@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCdnUrl } from "../../../utils";
+import HeroTooltip from "../Heroes/HeroTooltip";
 import {
   MATCHUP_WEIGHT,
   PRIOR_GAMES,
@@ -100,12 +101,9 @@ const Suggestions = ({
                   onClick={() => onAdd(hero.id)}
                   className="flex w-full items-center gap-2 rounded-lg p-1.5 text-left outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60"
                 >
-                  <img
-                    src={getCdnUrl(hero.img)}
-                    alt=""
-                    loading="lazy"
-                    className="h-9 w-16 shrink-0 rounded bg-muted object-cover"
-                  />
+                  <HeroTooltip heroId={hero.id} hero={hero} focusable={false}>
+                    <img src={getCdnUrl(hero.img)} alt="" loading="lazy" className="h-9 w-16 shrink-0 rounded bg-muted object-cover" />
+                  </HeroTooltip>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">
                       {hero.localized_name}

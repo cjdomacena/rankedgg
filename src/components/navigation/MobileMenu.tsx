@@ -1,6 +1,5 @@
 import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
-import { FaGithub } from "react-icons/fa";
 import { NavLink, useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,10 +8,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { GITHUB_URL, NAV_GROUPS, SINGLE_LINKS } from "./links";
+import { NAV_GROUPS, SINGLE_LINKS } from "./links";
 
 const LINK =
-  "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
+  "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/70 aria-[current=page]:bg-primary/15 aria-[current=page]:font-semibold aria-[current=page]:text-accent-foreground";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
@@ -31,7 +30,10 @@ const MobileMenu = () => {
       >
         <Menu className="size-5" />
       </SheetTrigger>
-      <SheetContent side="right" className="overflow-y-auto p-4">
+      <SheetContent
+        side="top"
+        className="max-h-[85dvh] overflow-y-auto p-4 pt-[calc(1rem+env(safe-area-inset-top))]"
+      >
         <SheetTitle>Menu</SheetTitle>
         <nav aria-label="Main" className="flex flex-col gap-4">
           {NAV_GROUPS.map((group) => (
@@ -62,10 +64,6 @@ const MobileMenu = () => {
                 {link.text}
               </NavLink>
             ))}
-            <a href={GITHUB_URL} className={LINK}>
-              <FaGithub className="size-5" />
-              GitHub
-            </a>
           </div>
         </nav>
       </SheetContent>

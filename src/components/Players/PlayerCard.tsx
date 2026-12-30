@@ -1,23 +1,22 @@
-import React from "react";
 import { Link } from "react-router";
 import { getPlayerImage } from "../../../utils";
-import { TPlayers } from "../../types";
+import type { TPlayers } from "../../types";
 import PlayerImage from "./PlayerImage";
 import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 
 type Props = {
   player: TPlayers;
   max: number;
+  variant?: "card" | "row";
 };
 
-const PlayerCard = ({ player, max }: Props) => {
+const PlayerCard = ({ player, max, variant = "card" }: Props) => {
   return (
-    <div className="bg-card text-card-foreground ring-1 ring-foreground/10 p-4 space-y-2 rounded-xl shadow flex items-center gap-4">
-      <PlayerImage src={getPlayerImage(player.account_id ?? "")} />
-      <div className="flex-grow">
-        <h1
-          className={player.name ? undefined : "text-2xs text-muted-foreground"}
-        >
+    <div className={cn("flex min-w-0 items-center gap-3 text-card-foreground", variant === "row" ? "py-3" : "rounded-xl border bg-card p-3")}>
+      <PlayerImage src={player.account_id ? getPlayerImage(player.account_id) : undefined} />
+      <div className="min-w-0 flex-1">
+        <h3 className={player.name ? "truncate text-sm font-semibold" : "truncate text-xs text-muted-foreground"}>
           {player.account_id ? (
             <Link
               to={`/players/${player.account_id}`}
@@ -28,11 +27,11 @@ const PlayerCard = ({ player, max }: Props) => {
           ) : (
             player.name || "Name not available"
           )}
-        </h1>
+        </h3>
         <div className="w-full">
-          <div className="flex justify-between mb-1 text-xs text-muted-foreground">
-            <span>{player.wins ?? "Not available"} Wins</span>
-            <span>{player.games_played} games</span>
+          <div className="mb-1 mt-1 flex flex-wrap justify-between gap-x-2 text-xs text-muted-foreground">
+            <span>{player.wins ?? "—"} wins</span>
+            <span>{player.games_played ?? "—"} games</span>
           </div>
           <Progress
             aria-label="Wins"

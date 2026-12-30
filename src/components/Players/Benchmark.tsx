@@ -1,5 +1,4 @@
-import { getImageUrl } from "../../../utils";
-import { useInitialHeroes } from "../../api";
+import HeroIcon from "../Heroes/HeroIcon";
 
 type Props = {
   props: {
@@ -12,7 +11,6 @@ type Props = {
 };
 
 const Benchmark = ({ props }: Props) => {
-  useInitialHeroes(); // rerender once hero icons are known
   if (props) {
     return (
       <div className="container mx-auto ">
@@ -21,12 +19,7 @@ const Benchmark = ({ props }: Props) => {
         >
           {props.value ? (
             <div className="text-center text-2xs min-h-[100px]">
-              <img
-                src={getImageUrl(props.heroId, "")}
-                className={`w-9 h-9 ${
-                  props.isRadiant ? "custom-shadow-radiant" : "custom-shadow"
-                } mx-auto mb-2 -z-10`}
-              />
+              <div className="mx-auto mb-2 w-fit"><HeroIcon heroIndex={props.heroId} isRadiant={props.isRadiant} className="size-9" /></div>
               <h2 className="font-bold leading-0 text-base text-foreground">
                 {props.name ?? (
                   <span className="text-xs font-normal text-muted-foreground">

@@ -5,7 +5,7 @@ import {
   getOpenDota,
   loaderCacheHeaders,
 } from "../api/opendota.server";
-import HeroSection from "../components/Home/HeroSection";
+import HomeHeader from "../components/Home/HomeHeader";
 import ProMatchesWidget, {
   type TRecentMatch,
 } from "../components/Home/ProMatchesWidget";
@@ -15,6 +15,8 @@ import TrendingHeroesWidget, {
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import type { THeroStats, TProMatch, TTeam } from "../types";
 import type { Route } from "./+types/Home";
+import { getDotaNews } from "../api/news.server";
+import NewsWidget from "../components/Home/NewsWidget";
 
 const TTL = 10 * 60;
 
@@ -53,13 +55,17 @@ const getRecentMatches = async (): Promise<TRecentMatch[]> => {
 
 export const loader = async () => {
   // a failed widget shows a fallback instead of failing the whole page
-  const [heroes, matches] = await Promise.all([
+  const [heroes, matches, news] = await Promise.all([
     getTopHeroes().catch(() => null),
     getRecentMatches().catch(() => null),
+    getDotaNews().catch((error: unknown) => {
+      console.warn("Dota 2 news unavailable:", error);
+      return null;
+    }),
   ]);
   const headers: HeadersInit =
     heroes && matches ? cacheHeaders(TTL) : { "Cache-Control": "no-store" };
-  return data({ heroes, matches }, { headers });
+  return data({ heroes, matches, news }, { headers });
 };
 
 export const headers = loaderCacheHeaders;
@@ -69,17 +75,20 @@ export const meta = () => [
   {
     name: "description",
     content:
-      "Trending Dota 2 heroes, the latest pro matches and match breakdowns.",
+      "Trending Dota 2 heroes, official Dota 2 news, the latest pro matches and match breakdowns.",
   },
 ];
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   return (
     <PrimaryLayout>
-      <HeroSection />
-      <div className="container mx-auto grid items-start gap-6 px-4 py-8 lg:grid-cols-2">
-        <TrendingHeroesWidget heroes={loaderData.heroes} />
-        <ProMatchesWidget matches={loaderData.matches} />
+      <div className="container mx-auto space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
+        <HomeHeader />
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-x-10">
+          <TrendingHeroesWidget heroes={loaderData.heroes} />
+          <ProMatchesWidget matches={loaderData.matches} />
+          <div className="min-w-0 lg:col-span-2"><NewsWidget news={loaderData.news} /></div>
+        </div>
       </div>
     </PrimaryLayout>
   );

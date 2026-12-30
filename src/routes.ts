@@ -15,12 +15,16 @@ export default [
   route("draft", "pages/Draft.tsx"),
   route("items", "pages/Items.tsx"),
   route("compare", "pages/Compare.tsx"),
+  route("search", "pages/Search.tsx"),
+  route("api/team-search", "routes/team-search.ts"),
+  route("guides", "routes/guide-redirect.ts", { id: "guides-redirect" }),
   ...prefix("heroes", [
     index("routes/heroes-redirect.ts"),
     route("all", "pages/AllHeroes.tsx"),
     route("trending", "pages/TrendingHeroes.tsx"),
     route(":id", "pages/HeroDetails.tsx"),
     route(":id/breakdown", "pages/HeroStat.tsx"),
+    route(":id/guides", "routes/guide-redirect.ts", { id: "hero-guide-redirect" }),
   ]),
   // data is fetched in the browser
   layout("routes/client-layout.tsx", [

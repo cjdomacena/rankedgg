@@ -2,22 +2,21 @@ import { useState } from "react";
 import { IoIosPerson } from "react-icons/io";
 
 type Props = {
-  src: string;
+  src?: string;
 };
 
 const PlayerImage = ({ src }: Props) => {
-  const [error, setError] = useState<boolean>(false);
-  const onError = () => {
-    setError(true);
-  };
+  const [failed, setFailed] = useState<string>();
 
-  return error ? (
-    <IoIosPerson className="w-16 h-16 text-muted-foreground rounded-full ring-2 p-1 ring-border" />
+  return !src || failed === src ? (
+    <IoIosPerson aria-hidden="true" className="size-10 shrink-0 rounded-full p-1 text-muted-foreground ring-2 ring-border sm:size-12" />
   ) : (
     <img
       src={src}
-      onError={onError}
-      className="w-auto h-16 rounded-full ring-2 ring-border"
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(src)}
+      className="size-10 shrink-0 rounded-full object-cover ring-2 ring-border sm:size-12"
     />
   );
 };
