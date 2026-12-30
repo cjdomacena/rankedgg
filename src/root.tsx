@@ -62,9 +62,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <SearchProvider>
-              <main className="App  h-auto w-full flex flex-col flex-1 min-h-screen relative">
+              <main className="App relative flex min-h-dvh w-full flex-1 flex-col pt-[calc(5.5rem+env(safe-area-inset-top))]">
                 <Nav />
-                <section className="h-full flex flex-grow">{children}</section>
+                <section className="flex min-w-0 flex-grow">{children}</section>
                 <Footer />
               </main>
             </SearchProvider>

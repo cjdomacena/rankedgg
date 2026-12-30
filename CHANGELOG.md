@@ -21,6 +21,7 @@ be added by contributors alongside their changes.
 - The main hero page also uses a full-width backdrop and places abilities beside talents on desktop; its breakdown link is labeled explicitly.
 - The hero header now features a centered portrait and ability shortcuts, with a compact vitals, attributes, roles, and combat overview strip.
 - Removed the redundant hero 3D, combat, and growth sections; compacted talents and integrated hero guides into a shareable Guide tab.
+- Redesigned compare selectors and layout, and moved navigation into a compact floating top bar with a smaller footer.
 
 ## Dota 2 patch 7.42a
 
