@@ -22,6 +22,8 @@ be added by contributors alongside their changes.
 - The hero header now features a centered portrait and ability shortcuts, with a compact vitals, attributes, roles, and combat overview strip.
 - Removed the redundant hero 3D, combat, and growth sections; compacted talents and integrated hero guides into a shareable Guide tab.
 - Redesigned compare selectors and layout, and moved navigation into a compact floating top bar with a smaller footer.
+- Updated the site branding to GamerGG across page titles, the homepage, and sharing metadata.
+- Switched the olive palette to deeper green accents and surfaces while keeping readable text and focus states.
 
 ## Dota 2 patch 7.42a
 

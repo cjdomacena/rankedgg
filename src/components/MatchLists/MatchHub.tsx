@@ -103,7 +103,7 @@ export const MatchLoading = () => (
 
 export const MatchState = ({ kind, onAction }: { kind: "error" | "empty" | "filtered"; onAction: () => void }) => (
   <div className="flex min-h-72 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-card/50 p-6 text-center">
-    <div className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
+    <div className="grid size-12 place-items-center rounded-full bg-primary/10 text-accent-foreground">
       {kind === "error" ? <FiRefreshCw aria-hidden="true" className="size-5" /> : <FiSearch aria-hidden="true" className="size-5" />}
     </div>
     <h3 className="text-lg font-semibold">{kind === "error" ? "Couldn’t load matches" : kind === "filtered" ? "No matches found" : "No matches available"}</h3>

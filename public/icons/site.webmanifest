@@ -1,12 +1,12 @@
 {
-  "name": "Ranked GG",
-  "short_name": "RGG",
+  "name": "GamerGG",
+  "short_name": "GamerGG",
   "icons": [
-    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/icons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#101729",
-  "background_color": "#101729",
+  "theme_color": "#101512",
+  "background_color": "#101512",
   "display": "browser",
   "scope": "/",
   "start_url": "/"

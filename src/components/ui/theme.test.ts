@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { buttonVariants } from "./button";
 
 const css = readFileSync(new URL("../../index.css", import.meta.url), "utf8");
 const root = css.slice(css.indexOf(":root {"));
@@ -14,14 +15,14 @@ const contrast = (first: string | number[], second: string | number[]) => {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };
 
-describe("Dark Olive theme", () => {
+describe("Dark Green theme", () => {
   it("defines the palette as dark-first and maps semantic tokens to Tailwind", () => {
     expect(root).toContain("color-scheme: dark");
     expect(root).not.toContain(".dark");
     const expected = {
-      background: "#111411", foreground: "#ecefe9", card: "#191e19", popover: "#222922",
-      primary: "#71865a", "accent-foreground": "#9baf78", "muted-foreground": "#92998f",
-      border: "#303a30", input: "#788675", ring: "#9baf78",
+      background: "#101512", foreground: "#edf2ec", card: "#171f19", popover: "#202b23",
+      primary: "#3f7957", "primary-foreground": "#f5f8f5", "accent-foreground": "#89b99b", "muted-foreground": "#929d96",
+      border: "#2e3e33", input: "#6f8a79", ring: "#89b99b",
     };
     for (const [name, value] of Object.entries(expected)) expect(token(name)).toBe(value);
     for (const name of ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "input", "ring"]) {
@@ -42,6 +43,8 @@ describe("Dark Olive theme", () => {
       expect(contrast(token("accent-foreground"), mix(token("primary"), token(surface), 0.15)), surface).toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast(token("primary-foreground"), token("primary"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token("primary-foreground"), mix(token("primary"), "#000000", 0.92))).toBeGreaterThanOrEqual(4.5);
+    expect(buttonVariants()).toContain("hover:bg-[color-mix(in_oklch,var(--primary),black_8%)]");
     expect(contrast(token("destructive-foreground"), token("destructive"))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(token("destructive"), token("popover"))).toBeGreaterThanOrEqual(4.5);
   });

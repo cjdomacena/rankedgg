@@ -80,7 +80,7 @@ export const TeamDetail = ({ id, team, players, heroes }: DetailProps) => {
           <div className="grid gap-3"><TeamMatches id={id} interval={interval} /></div>
         </section>
         <section aria-labelledby="team-roster" className="min-w-0 space-y-5">
-          <div><h2 id="team-roster" className="flex items-center gap-2 text-xl font-bold tracking-tight"><FiUsers aria-hidden="true" className="size-5 text-primary" />Roster</h2><p className="text-xs text-muted-foreground">Current and former team members.</p></div>
+          <div><h2 id="team-roster" className="flex items-center gap-2 text-xl font-bold tracking-tight"><FiUsers aria-hidden="true" className="size-5 text-accent-foreground" />Roster</h2><p className="text-xs text-muted-foreground">Current and former team members.</p></div>
           {isLoading(players) ? <div role="status" aria-label="Loading roster" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{Array.from({ length: 3 }, (_, index) => <PlayerCardLoading key={index} />)}</div> : players.error && !isNotFound(players.error) ? <Unavailable name="the roster" retry={players.refetch} /> : <>
             <div className="space-y-3"><h3 className="text-sm font-semibold">Active players <span className="text-muted-foreground">({current.length})</span></h3>{playerSection(current, "No active players are listed for this team.")}</div>
             <div className="space-y-3"><h3 className="text-sm font-semibold">Former players <span className="text-muted-foreground">({former.length})</span></h3>{playerSection(former, "No former players are listed for this team.")}</div>

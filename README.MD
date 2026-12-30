@@ -1,4 +1,4 @@
-# RankedGG
+# GamerGG
 
 ## Upcoming Feature 
 * Matchup explorer
@@ -21,6 +21,7 @@ Yes, this project is vibe coded. Contributions, reviews, and reality checks are 
 
 * Optional: copy `.env.example` to `.env` to change `VITE_IMAGE_CDN`, the base URL for images. Defaults to `https://cdn.cloudflare.steamstatic.com`
 * Optional: `OPENDOTA_API_KEY` raises OpenDota's rate limit for server rendered pages. It is read by the server only; on Netlify set it in the site's environment variables, and locally export it in your shell
+* Optional: `SITE_URL` sets the canonical public origin for the homepage, social previews, `/robots.txt`, and `/sitemap.xml`. Set it to the production origin (for example, `https://your-domain.example`) if it differs from Netlify's `URL`; without either, the request origin is used. Do not include a path or query string.
 
 ### Rendering and caching
 

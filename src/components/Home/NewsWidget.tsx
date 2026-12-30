@@ -16,7 +16,7 @@ const NewsWidget = ({ news }: { news: DotaNewsItem[] | null }) => (
       {news.map((item) => <li key={item.id} className="min-w-0">
         <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col gap-2 rounded-lg p-1 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring">
           {item.image && <NewsImage src={item.image} />}
-          <div className="flex min-w-0 items-start gap-2"><h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug group-hover:text-primary">{item.title}</h3><FiArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" /></div>
+          <div className="flex min-w-0 items-start gap-2"><h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug group-hover:text-accent-foreground">{item.title}</h3><FiArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground group-hover:text-accent-foreground" /></div>
           {item.summary && <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">{item.summary}</p>}
           <p className="mt-auto text-xs text-muted-foreground">{item.publishedAt !== null ? <RelativeTime time={item.publishedAt} /> : "Date unavailable"}</p>
         </a>

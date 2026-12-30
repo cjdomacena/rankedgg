@@ -18,7 +18,7 @@ import {
 
 const PAGE_SIZE = 25;
 
-export const meta = () => [{ title: "Player search | RankedGG" }];
+export const meta = () => [{ title: "Player search | GamerGG" }];
 
 const Message = ({ children }: { children: ReactNode }) => (
   <div

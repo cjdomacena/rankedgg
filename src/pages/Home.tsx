@@ -17,6 +17,8 @@ import type { THeroStats, TProMatch, TTeam } from "../types";
 import type { Route } from "./+types/Home";
 import { getDotaNews } from "../api/news.server";
 import NewsWidget from "../components/Home/NewsWidget";
+import { homeMeta, homeStructuredData } from "../seo";
+import { siteOrigin } from "../seo.server";
 
 const TTL = 10 * 60;
 
@@ -53,7 +55,7 @@ const getRecentMatches = async (): Promise<TRecentMatch[]> => {
   }));
 };
 
-export const loader = async () => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
   // a failed widget shows a fallback instead of failing the whole page
   const [heroes, matches, news] = await Promise.all([
     getTopHeroes().catch(() => null),
@@ -65,24 +67,18 @@ export const loader = async () => {
   ]);
   const headers: HeadersInit =
     heroes && matches ? cacheHeaders(TTL) : { "Cache-Control": "no-store" };
-  return data({ heroes, matches, news }, { headers });
+  return data({ heroes, matches, news, siteUrl: siteOrigin(request) }, { headers });
 };
 
 export const headers = loaderCacheHeaders;
 
-export const meta = () => [
-  { title: "RankedGG | Dota 2 stats" },
-  {
-    name: "description",
-    content:
-      "Trending Dota 2 heroes, official Dota 2 news, the latest pro matches and match breakdowns.",
-  },
-];
+export const meta = ({ loaderData }: Route.MetaArgs) => homeMeta(loaderData?.siteUrl);
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   return (
     <PrimaryLayout>
       <div className="container mx-auto space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData(loaderData.siteUrl)).replace(/</g, "\\u003c") }} />
         <HomeHeader />
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-x-10">
           <TrendingHeroesWidget heroes={loaderData.heroes} />

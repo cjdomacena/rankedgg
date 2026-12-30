@@ -13,7 +13,7 @@ import { useDebounced } from "../components/Search/usePlayerSearch";
 
 const PAGE_SIZE = 15;
 
-export const meta = () => [{ title: "Teams | RankedGG" }];
+export const meta = () => [{ title: "Teams | GamerGG" }];
 
 const Teams = () => {
   const { data, status, refetch } = useGetTeams();

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101512"/>
+  <path d="M72 72H1128M72 558H1128" stroke="#2e3e33" stroke-width="2"/>
+  <circle cx="81" cy="112" r="7" fill="#89b99b"/>
+  <text x="105" y="120" fill="#89b99b" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">GAMERGG / DOTA 2</text>
+  <text x="72" y="288" fill="#edf2ec" font-family="Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">Know the game.</text>
+  <text x="72" y="386" fill="#edf2ec" font-family="Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">Find your next pick.</text>
+  <text x="76" y="469" fill="#929d96" font-family="Arial, sans-serif" font-size="27">Hero stats, professional matches, and player breakdowns.</text>
+</svg>
