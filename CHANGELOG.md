@@ -11,6 +11,11 @@ be added by contributors alongside their changes.
 - Added a dedicated search page for players, heroes, and matches; existing player-search links remain supported.
 - Added minimalist, animated 3D-style attribute bars to hero details and selectable per-player stat bars to match breakdowns.
 - Match stat bars now use hero logos; hero icons across the site share a richer tooltip with attribute, attack type, roles, and contextual stats.
+- Added official Dota 2 news from Steam's RSS feed to the homepage.
+- Replaced the large homepage hero with a compact header so the widgets are immediately visible.
+- Added a hero-guides hub with lane-specific item builds, skill order, and talents from recent professional matches, plus Steam community links.
+- Hero guides now use enhanced item and skill tooltips; skill tooltips autoplay muted ability demonstrations.
+- Ability videos now autoplay muted and loop without visible playback controls across hero pages and guide tooltips.
 
 ## Dota 2 patch 7.42a
 

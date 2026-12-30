@@ -26,11 +26,15 @@ Yes, this project is vibe coded. Contributions, reviews, and reality checks are 
 
 The home page, `/heroes/*` and `/players/:id` are server rendered and cached by Netlify's CDN, then refreshed in the background (ISR): home and player pages every 10 minutes, trending and hero breakdowns hourly, the hero list and hero pages daily. Other pages fetch their data in the browser.
 
+The homepage also shows official Dota 2 announcements from [Steam's RSS feed](https://store.steampowered.com/feeds/news/app/570/?l=english). News is fetched on the server and cached for 15 minutes; if Steam is unavailable, the rest of the homepage still works.
+
 An uncached player page makes several OpenDota requests, so set `OPENDOTA_API_KEY` in production.
 
 `/draft` (hero counter suggestions, using pro matches from the past year, with a lane map) and `/items` (item explorer) are server rendered too. The map in `public/images/dota_map.webp` is the patch 7.40 minimap from [odota/web](https://github.com/odota/web); Dota 2 artwork belongs to Valve.
 
 `/search` finds players, heroes, and matches. `/players?q=...` remains available for player searches.
+
+`/guides` contains hero guides with lane-specific item builds, skill order, and talents from recent professional matches. Every hero also links to community guides on Steam.
 
 ### Hero data and patches
 

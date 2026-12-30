@@ -67,7 +67,7 @@ const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; upda
             })}
           >
             Hero Benchmarks
-          </Link><Link to={`/compare?kind=heroes&a=${hero.id}`} className={buttonVariants({ variant: "outline" })}>Compare hero</Link></div>
+          </Link><Link to={`/compare?kind=heroes&a=${hero.id}`} className={buttonVariants({ variant: "outline" })}>Compare hero</Link><Link to={`/heroes/${hero.id}/guides`} className={buttonVariants({ variant: "outline" })}>Hero guides</Link></div>
         </div>
       </div>
     </header>

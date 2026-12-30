@@ -28,14 +28,7 @@ const Widget = ({ title, description, icon, to, linkLabel, children }: Props) =>
       </CardTitle>
       <CardDescription>{description}</CardDescription>
       <CardAction>
-        <Link
-          to={to}
-          aria-label={linkLabel}
-          className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-        >
-          View all
-          <FiArrowRight />
-        </Link>
+        {to.startsWith("https://") ? <a href={to} target="_blank" rel="noopener noreferrer" aria-label={linkLabel} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <FiArrowRight /></a> : <Link to={to} aria-label={linkLabel} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <FiArrowRight /></Link>}
       </CardAction>
     </CardHeader>
     <CardContent className="px-2">{children}</CardContent>

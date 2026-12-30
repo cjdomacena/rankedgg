@@ -22,6 +22,7 @@ export const SINGLE_LINKS = [
   { text: "Draft", path: "/draft" },
   { text: "Items", path: "/items" },
   { text: "Compare", path: "/compare" },
+  { text: "Hero guides", path: "/guides" },
   { text: "Teams", path: "/teams" },
 ];
 
