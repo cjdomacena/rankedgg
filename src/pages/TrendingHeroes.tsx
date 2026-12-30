@@ -33,7 +33,7 @@ const TrendingHeroes = (props: Props) => {
         </PrimaryLayout>
       );
     }
-    case "loading": {
+    case "pending": {
       return (
         <PrimaryLayout>
           <div className="mx-auto container h-full p-4 ">

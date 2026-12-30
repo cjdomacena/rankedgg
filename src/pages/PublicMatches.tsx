@@ -5,7 +5,7 @@ import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import { TPublicMatches } from "../types";
 import { useState } from "react";
 import PageHeaderBG from "../components/Header/PageHeaderBG";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import PublicHeroes from "../components/Matches/PublicHeroes";
 import PublicMatchInfo from "../components/Matches/PublicMatchInfo";
 
@@ -63,7 +63,7 @@ const PublicMatches = (props: Props) => {
   };
 
   switch (status) {
-    case "loading": {
+    case "pending": {
       return (
         <PrimaryLayout className="my-12">
           <PageHeaderBG>
@@ -138,7 +138,7 @@ const PublicMatches = (props: Props) => {
                       cluster={match.cluster}
                       gameMode={match.game_mode}
                       matchId={match.match_id}
-                      avgMMR={match.avg_mmr}
+                      avgRankTier={match.avg_rank_tier}
                       startTime={match.start_time}
                       duration={match.duration}
                     />

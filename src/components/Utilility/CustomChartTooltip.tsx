@@ -1,9 +1,11 @@
+import type { JSX } from "react";
+
 type Props = {
   active?: boolean;
-  payload?: {
-    value: any;
+  payload?: readonly {
+    value?: any;
   }[];
-  label?: string;
+  label?: string | number;
   children?: JSX.Element | JSX.Element[] | null;
   icon?: JSX.Element;
 };

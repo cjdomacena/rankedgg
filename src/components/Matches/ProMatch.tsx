@@ -1,6 +1,6 @@
 import React from "react";
 import { BiCheckCircle, BiXCircle } from "react-icons/bi";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 type Props = {
   radiantName: string;

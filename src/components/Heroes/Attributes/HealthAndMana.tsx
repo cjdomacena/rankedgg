@@ -1,5 +1,5 @@
 import React from "react";
-import { calculateHealth } from "../../../../utils";
+import { calculateHealth, calculateMana } from "../../../../utils";
 import Abilities from "../Abilities";
 
 type Props = {
@@ -24,7 +24,7 @@ const HealthAndMana = ({
   intGain,
 }: Props) => {
   const health = calculateHealth(baseHealth, baseStr, strGain, level, type);
-  const mana = calculateHealth(baseHealth, baseInt, intGain, level, type);
+  const mana = calculateMana(baseMana, baseInt, intGain, level, type);
   const healthTickBarCount = (health = baseHealth, type='health') => {
     const arr = [];
 	const divideBy = type === 'health' ? 250 : 500

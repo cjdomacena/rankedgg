@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { AiFillInfoCircle } from "react-icons/ai";
 import {
   calculateMinMaxDamage,
@@ -25,7 +26,7 @@ const HeroStat = ({ icon, title, stats, level, hero }: Props) => {
           hero.base_attack_min,
           hero.base_attack_max,
           hero.primary_attr,
-          level - 1,
+          level,
           getPrimaryGain(hero.primary_attr, hero.agi_gain, hero.str_gain, hero.int_gain),
         );
         return (

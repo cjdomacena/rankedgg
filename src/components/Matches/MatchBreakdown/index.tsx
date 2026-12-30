@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { getHighlightedPlayers } from "../../../../utils";
 import { useGetMatch } from "../../../api";
 import ChartHeader from "../../Charts/ChartHeader";

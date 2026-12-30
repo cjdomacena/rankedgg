@@ -1,5 +1,5 @@
-import React from 'react'
-import {Link,} from 'react-router-dom'
+import React, { type JSX } from 'react'
+import {Link,} from 'react-router'
 type Props = {
 	text:string,
 	icon: JSX.Element | JSX.Element[],

@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { useGetPlayers, useGetTeam, useGetTeamHeroes } from "../api";
 import HeroMatchupCard from "../components/Heroes/Matchups/HeroMatchupCard";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
@@ -24,8 +24,8 @@ const Team = (props: Props) => {
   const [players, setPlayers] = useState<TPlayers[] | null>(null);
   const [team, setTeam] = useState<TTeam | null>(null);
   const [heroes, setHeroes] = useState<any>(null);
-  const [wins, setWins] = useState<number>(15);
-  const [games, setGames] = useState<number>(25);
+  const [wins, setWins] = useState<number>(0);
+  const [games, setGames] = useState<number>(0);
   const [isInitialWins, setIsInitialWins] = useState<boolean>(true);
   const [isInitialGames, setIsInitialGames] = useState<boolean>(true);
   const [matchInterval, setMatchInterval] = useState<number>(1);
@@ -168,9 +168,7 @@ const Team = (props: Props) => {
           {heroes
             ? heroes.map((hero: any, index: number) =>
                 heroes.length > 0 ? (
-                  hero.wins >= (wins === 0 || isInitialWins ? 25 : wins) &&
-                  hero.games_played >=
-                    (games === 0 || isInitialGames ? 50 : games) ? (
+                  hero.wins >= wins && hero.games_played >= games ? (
                     <HeroMatchupCard
                       hero={hero}
                       max={heroes[0].wins}

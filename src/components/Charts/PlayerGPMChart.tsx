@@ -26,7 +26,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
     const keys: any = [];
     if (match.players[0] && match.players && match.players[0][type]) {
       match.players[0][type].forEach((_: any, index: number) => {
-        const obj = { time: `${index}:00` };
+        const obj: Record<string, string | number> = { time: `${index}:00` };
         match.players.map((player: any) => {
           const hero = player.hero_id;
           obj[hero] = player[type][index];
@@ -57,7 +57,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
             <Tooltip
               content={({ label, active, payload }) => {
                 if (payload && payload.length > 0 && active) {
-                  const sortedData = payload?.sort(
+                  const sortedData = [...payload].sort(
                     (a, b) => Number(b.value) - Number(a.value)
                   );
 
@@ -78,7 +78,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
                               }}
                             >
                               <ImageExists
-                                src={img(data.dataKey ?? "", "")}
+                                src={img(String(data.dataKey ?? ""), "")}
                                 alt={""}
                                 className=" w-6 h-6 mr-1"
                               />
@@ -109,7 +109,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
             dataKey={"time"}
           />
           {match.players.map((player: any, i: number) => {
-            const playerColor = PLAYER_COLORS[player.player_slot];
+            const playerColor = PLAYER_COLORS[player.player_slot as keyof typeof PLAYER_COLORS];
             return (
               <Line
                 dot={false}

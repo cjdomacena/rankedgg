@@ -1,9 +1,11 @@
+import type { JSX } from "react";
 import { HeaderGroup } from "@tanstack/react-table";
 import { THeroTrend } from "../../types";
+import { TableFeatures } from "./features";
 import TableHeaderItem from "./TableHeaderItem";
 
 type Props = {
-  headerGroup: HeaderGroup<any>[];
+  headerGroup: HeaderGroup<TableFeatures, THeroTrend>[];
 };
 
 const TableHeaderRow = ({ headerGroup }:Props): JSX.Element => {

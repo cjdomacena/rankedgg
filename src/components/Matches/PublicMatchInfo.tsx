@@ -1,51 +1,43 @@
-import { Link } from "react-router-dom";
-import { formatStartTime } from "../../../utils";
-import { GAME_MODES } from "../../../utils/constants";
+import { Link } from "react-router";
+import { formatStartTime, getGameModeName } from "../../../utils";
 import RankImage from "../Players/RankImage";
 
 type Props = {
   cluster: string | number;
   gameMode: string | number;
   matchId: string | number;
-  avgMMR: number | null;
+  avgRankTier: number | null;
   startTime: number;
   duration: number;
 };
 
-const getRankName = (avg_mmr: number | null) => {
-  if (!avg_mmr) {
-    return "Uncalibrated / NA";
-  }
-  if (avg_mmr > 0 && avg_mmr <= 770 - 1) {
-    return "Herald";
-  } else if (avg_mmr >= 770 && avg_mmr <= 1540 - 1) {
-    return "Guardian";
-  } else if (avg_mmr >= 1540 && avg_mmr <= 2310 - 1) {
-    return "Crusader";
-  } else if (avg_mmr >= 2310 && avg_mmr <= 3080 - 1) {
-    return "Archon";
-  } else if (avg_mmr >= 3080 && avg_mmr <= 3850 - 1) {
-    return "Legend";
-  } else if (avg_mmr >= 3850 && avg_mmr <= 4620 - 1) {
-    return "Ancient";
-  } else if (avg_mmr >= 4620 && avg_mmr <= 5420 - 1) {
-    return "Divine";
-  } else if (avg_mmr >= 5420) {
-    return "Immortal";
-  }
+const RANK_NAMES = [
+  "Herald",
+  "Guardian",
+  "Crusader",
+  "Archon",
+  "Legend",
+  "Ancient",
+  "Divine",
+  "Immortal",
+];
+
+// avg_rank_tier: tens digit is the medal (1 = Herald ... 8 = Immortal)
+const getRankName = (avgRankTier: number | null) => {
+  return RANK_NAMES[Math.floor((avgRankTier ?? 0) / 10) - 1] ?? "Uncalibrated / NA";
 };
 
-const PublicMatchInfo = ({ gameMode, matchId, avgMMR, startTime, duration }: Props) => {
+const PublicMatchInfo = ({ gameMode, matchId, avgRankTier, startTime, duration }: Props) => {
   return (
     <div className="h-auto flex items-end gap-2 justify-between">
       <div>
         <p
           className="tooltip 2xl:tooltip-bottom xl:tooltip-bottom lg:tooltip-bottom tooltip-left z-10 mb-0 text-2xs flex h-fit w-fit mr-auto"
-          data-tip={`Avg. MMR - ${getRankName(avgMMR)}`}>
-          <RankImage avg_mmr={avgMMR ?? 0} />
+          data-tip={`Avg. Rank - ${getRankName(avgRankTier)}`}>
+          <RankImage avg_rank_tier={avgRankTier ?? 0} />
         </p>
         <p className="text-xs text-left capitalize">
-          {GAME_MODES[gameMode].name.split("_").join(" ")}
+          {getGameModeName(gameMode)}
         </p>
         <p className="text-xs">{formatStartTime(startTime, duration)}</p>
       </div>

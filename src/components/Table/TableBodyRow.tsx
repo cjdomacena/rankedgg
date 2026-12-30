@@ -1,8 +1,9 @@
 import { RowModel, flexRender } from '@tanstack/react-table'
 import { THeroTrend } from '../../types'
+import { TableFeatures } from './features'
 
 type Props = {
-	tableRowModel: RowModel<THeroTrend>
+	tableRowModel: RowModel<TableFeatures, THeroTrend>
 }
 
 const TableBodyRow = ({tableRowModel}:Props) => {

@@ -1,8 +1,8 @@
-import React, { useId } from "react";
+import React, { useId, type JSX } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { Menu, Transition } from "@headlessui/react";
 import PillItem from "./PillItem";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 type Props = {
   text: string;
   pills?: { text: string; icon: JSX.Element, path:string }[];
@@ -33,7 +33,6 @@ const NavPill: React.FC<Props> = ({ text, pills, link }) => {
                 ? pills.map((pill, index) => (
                     <Menu.Item
                       as="li"
-                      tabIndex={index}
                       className=" rounded hover:bg-neutral cursor-pointer"
                       key={`${text}-${id}-${index}`}>
                       <PillItem icon={pill.icon} text={pill.text} path={pill.path} />

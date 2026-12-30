@@ -1,13 +1,10 @@
 import {
   ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   SortingState,
-  useReactTable,
+  useTable,
   createColumnHelper,
 } from "@tanstack/react-table";
+import { features, TableFeatures } from "./features";
 import React, { useEffect, useState } from "react";
 import { THeroTrend } from "../../types";
 import TableHeaderRow from "./TableHeaderRow";

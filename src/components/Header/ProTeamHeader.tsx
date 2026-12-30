@@ -1,7 +1,7 @@
-import React from "react";
+import React, { type JSX } from "react";
 import { AiFillCloseCircle } from "react-icons/ai";
 import { FaCheckCircle } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 type Props = {
   isRadiantWin: boolean;

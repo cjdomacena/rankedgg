@@ -6,7 +6,7 @@ import { FiGrid, FiMenu, FiTrendingUp } from "react-icons/fi";
 import MatchIdSearch from "./MatchIdSearch";
 import { AiFillCloseCircle } from "react-icons/ai";
 import { Menu, Transition } from "@headlessui/react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { FaGithub } from "react-icons/fa";
 import MobileMenu from "./MobileMenu";
 type Props = {};

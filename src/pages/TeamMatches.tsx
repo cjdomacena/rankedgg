@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BiCheckCircle, BiXCircle } from "react-icons/bi";
 import { FaArrowCircleRight } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { filterTeamMatches, formatStartTime } from "../../utils";
 import { ImageExists } from "../../utils/hooks";
 import { useGetTeamMatches } from "../api";

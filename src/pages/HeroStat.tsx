@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { useInitialHeroes } from "../api";
 import MatchUps from "../components/Heroes/Matchups";
 import Benchmark from "../components/Heroes/Benchmark";

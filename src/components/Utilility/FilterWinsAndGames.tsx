@@ -30,7 +30,7 @@ const FilterWinsAndGames = ({
       <div className="input input-group-md flex items-center relative focus-within:ring-2 focus-within:ring-neutral w-full ring-2 ring-white/5">
         <input
           type="number"
-          placeholder={`Wins > (Default: ${25})`}
+          placeholder="Min. wins (Default: none)"
           className="appearance-none input input-ghost focus:outline-0 px-1 w-full"
           min={1}
           max={Number(maxWins)}
@@ -51,7 +51,7 @@ const FilterWinsAndGames = ({
       <div className="input input-group-md flex items-center relative focus-within:ring-2 focus-within:ring-neutral w-full ring-2 ring-white/5">
         <input
           type="number"
-          placeholder={`Games > (Default: ${50})`}
+          placeholder="Min. games (Default: none)"
           className="appearance-none input input-ghost focus:outline-0 px-1 w-full"
           min={1}
           max={maxGames}

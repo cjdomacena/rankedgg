@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 export type THero = {
   id: number;
   name: string;
@@ -111,11 +113,9 @@ export type TPublicMatches = {
   radiant_win: boolean;
   start_time: number;
   duration: number;
-  avg_mmr: number | null;
-  num_mmr: number | null;
   lobby_type: number;
   game_mode: number;
-  avg_rank_tier: number;
+  avg_rank_tier: number | null;
   num_rank_tier: number;
   cluster: number;
   radiant_team: number[];

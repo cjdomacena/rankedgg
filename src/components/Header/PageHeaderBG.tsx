@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import pageBg from "./../../assets/pagebg.jpg";
 
 type Props = {

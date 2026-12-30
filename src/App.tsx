@@ -1,14 +1,14 @@
-import { BrowserTracing } from "@sentry/tracing";
 import { lazy, Suspense, useEffect } from "react";
 import Nav from "./components/navigation/Nav";
 import {
   createRoutesFromChildren,
   matchRoutes,
+  Navigate,
   Route,
   Routes,
   useLocation,
   useNavigationType,
-} from "react-router-dom";
+} from "react-router";
 import Match from "./pages/Match";
 import PageNotFound from "./pages/404";
 import ErrorFallback from "./components/Utilility/Fallback";
@@ -32,16 +32,20 @@ const Home = lazy(() => import("./pages/Home"));
 Sentry.init({
   dsn: "https://88722e89f6f9427895ef8e0d9c7b8a06@o1342140.ingest.sentry.io/6615927",
   integrations: [
-    new BrowserTracing({
-      routingInstrumentation: Sentry.reactRouterV6Instrumentation(
-        useEffect,
-        useLocation,
-        useNavigationType,
-        createRoutesFromChildren,
-        matchRoutes
-      ),
+    Sentry.reactRouterBrowserTracingIntegration({
+      useEffect,
+      useLocation,
+      useNavigationType,
+      createRoutesFromChildren,
+      matchRoutes,
     }),
   ],
+  // Sentry 11 collects everything by default; keep the previous, narrower set
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpBodies: [],
+  },
 
   // Set tracesSampleRate to 1.0 to capture 100%
   // of transactions for performance monitoring.
@@ -49,7 +53,7 @@ Sentry.init({
   tracesSampleRate: 0.2,
 });
 
-const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
+const SentryRoutes = Sentry.wrapReactRouterRouting(Routes);
 function App() {
   return (
     <Sentry.ErrorBoundary
@@ -64,6 +68,7 @@ function App() {
               <Route path="/matches/public" element={<PublicMatches />} />
               <Route path="/matches/professional" element={<ProMatches />} />
               <Route path="/heroes">
+                <Route index element={<Navigate to="/heroes/all" replace />} />
                 <Route path="all" element={<AllHeroes />} />
                 <Route path="trending" element={<TrendingHeroes />} />
                 <Route path=":id/" element={<Hero />} />

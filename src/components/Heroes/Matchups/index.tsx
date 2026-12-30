@@ -12,8 +12,8 @@ type Props = {
 
 const MatchUps = ({ id }: Props) => {
   const { data: matchups, status } = useGetMatchUp(id);
-  const [wins, setWins] = useState<number>(25);
-  const [games, setGames] = useState<number>(50);
+  const [wins, setWins] = useState<number>(0);
+  const [games, setGames] = useState<number>(0);
   const [isInitialWins, setIsInitialWins] = useState(true);
   const [isInitialGames, setIsInitialGames] = useState(true);
   switch (status) {
@@ -44,9 +44,7 @@ const MatchUps = ({ id }: Props) => {
                 />
                 <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,400px),1fr))] gap-4 p-4">
                   {matchups.map((hero: TMatchup) =>
-                    hero.wins >= (wins === 0 || isInitialWins ? 25 : wins) &&
-                    hero.games_played >=
-                      (games === 0 || isInitialGames ? 50 : games) ? (
+                    hero.wins >= wins && hero.games_played >= games ? (
                       <HeroMatchupCard
                         hero={hero}
                         max={matchups[0].wins}
