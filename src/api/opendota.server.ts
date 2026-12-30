@@ -7,6 +7,8 @@ export const DAY = 24 * HOUR;
 
 // spares OpenDota's rate limit while a server instance stays warm
 const MEMORY_TTL_MS = 10 * 60 * 1000;
+// player pages add keys without limit, so old entries have to go
+const MEMORY_MAX_ENTRIES = 200;
 const memory = new Map<string, { expires: number; value: Promise<unknown> }>();
 
 export const getOpenDota = <T>(path: string): Promise<T> => {
@@ -28,7 +30,12 @@ export const getOpenDota = <T>(path: string): Promise<T> => {
       headers: { "Cache-Control": "no-store" },
     });
   });
+  // re-inserting keeps the map ordered oldest first
+  memory.delete(path);
   memory.set(path, { expires: Date.now() + MEMORY_TTL_MS, value });
+  if (memory.size > MEMORY_MAX_ENTRIES) {
+    memory.delete(memory.keys().next().value!);
+  }
   return value;
 };
 

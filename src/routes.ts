@@ -11,6 +11,9 @@ const matchBreakdown = "components/Matches/MatchBreakdown/index.tsx";
 export default [
   // server rendered and cached by the CDN
   index("pages/Home.tsx"),
+  route("players/:id", "pages/Player.tsx"),
+  route("draft", "pages/Draft.tsx"),
+  route("items", "pages/Items.tsx"),
   ...prefix("heroes", [
     index("routes/heroes-redirect.ts"),
     route("all", "pages/AllHeroes.tsx"),
@@ -20,6 +23,7 @@ export default [
   ]),
   // data is fetched in the browser
   layout("routes/client-layout.tsx", [
+    route("players", "pages/PlayerSearch.tsx"),
     route("matches/public", "pages/PublicMatches.tsx"),
     route("matches/professional", "pages/ProMatches.tsx"),
     route("matches", "pages/Match.tsx", [

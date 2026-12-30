@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
-import MatchIdSearch from "../navigation/MatchIdSearch";
+import SearchTrigger from "../Search/SearchTrigger";
 
 const QUICK_LINKS = [
   { to: "/heroes/all", label: "Heroes" },
@@ -22,8 +22,8 @@ const HeroSection = () => (
         See which heroes are winning, follow the pro scene and break down any
         match.
       </p>
-      <div className="mt-8 w-full max-w-88 *:w-full">
-        <MatchIdSearch />
+      <div className="mt-8 w-full max-w-md">
+        <SearchTrigger variant="hero" />
       </div>
       <nav
         aria-label="Quick links"

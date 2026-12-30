@@ -13,7 +13,7 @@ const LevelControl = ({ level, onChange }: Props) => {
   const labelId = useId();
 
   return (
-    <div className="sticky top-0 z-30 flex items-center gap-3 rounded-xl bg-card/95 p-3 shadow-lg ring-1 ring-foreground/10 backdrop-blur sm:gap-4 sm:px-4">
+    <div className="sticky top-14 z-30 flex items-center gap-3 rounded-xl bg-card/95 p-3 shadow-lg ring-1 ring-foreground/10 backdrop-blur sm:gap-4 sm:px-4">
       <span
         id={labelId}
         className="w-16 shrink-0 text-center text-xs text-muted-foreground"

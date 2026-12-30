@@ -1,5 +1,6 @@
 import { FaCoins } from "react-icons/fa";
 import { GiShatteredSword } from "react-icons/gi";
+import { Link } from "react-router";
 import { getHeroLevel, getImageUrl } from "../../../utils";
 import { useInitialHeroes } from "../../api";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -27,10 +28,13 @@ const PlayerMatchInfo = ({ player }: Props) => {
       </div>
       <div className="space-y-0.5">
         <h4>
-          {player.name ? (
-            player.name
-          ) : player.personaname ? (
-            player.personaname
+          {player.account_id ? (
+            <Link
+              to={`/players/${player.account_id}`}
+              className="hover:underline underline-offset-2"
+            >
+              {player.name || player.personaname || "View player"}
+            </Link>
           ) : (
             <span className="text-2xs text-muted-foreground">Name not Available</span>
           )}

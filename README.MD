@@ -22,7 +22,11 @@ This is an open source project that uses [Open Dota API]("https://docs.opendota.
 
 ### Rendering and caching
 
-The home page and `/heroes/*` are server rendered and cached by Netlify's CDN, then refreshed in the background (ISR): home every 10 minutes, trending and hero breakdowns hourly, the hero list and hero pages daily. Other pages fetch their data in the browser.
+The home page, `/heroes/*` and `/players/:id` are server rendered and cached by Netlify's CDN, then refreshed in the background (ISR): home and player pages every 10 minutes, trending and hero breakdowns hourly, the hero list and hero pages daily. Other pages fetch their data in the browser.
+
+An uncached player page makes several OpenDota requests, so set `OPENDOTA_API_KEY` in production.
+
+`/draft` (hero counter suggestions, using pro matches from the past year, with a lane map) and `/items` (item explorer) are server rendered too. The map in `public/images/dota_map.webp` is the patch 7.40 minimap from [odota/web](https://github.com/odota/web); Dota 2 artwork belongs to Valve.
 
 ### Run Project
 

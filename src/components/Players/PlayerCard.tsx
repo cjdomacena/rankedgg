@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 import { getPlayerImage } from "../../../utils";
 import { TPlayers } from "../../types";
 import PlayerImage from "./PlayerImage";
@@ -14,11 +15,20 @@ const PlayerCard = ({ player, max }: Props) => {
     <div className="bg-card text-card-foreground ring-1 ring-foreground/10 p-4 space-y-2 rounded-xl shadow flex items-center gap-4">
       <PlayerImage src={getPlayerImage(player.account_id ?? "")} />
       <div className="flex-grow">
-        {player.name ? (
-          <h1>{player.name}</h1>
-        ) : (
-          <h1 className="text-2xs text-muted-foreground">Name not available</h1>
-        )}
+        <h1
+          className={player.name ? undefined : "text-2xs text-muted-foreground"}
+        >
+          {player.account_id ? (
+            <Link
+              to={`/players/${player.account_id}`}
+              className="hover:underline underline-offset-2"
+            >
+              {player.name || "Name not available"}
+            </Link>
+          ) : (
+            player.name || "Name not available"
+          )}
+        </h1>
         <div className="w-full">
           <div className="flex justify-between mb-1 text-xs text-muted-foreground">
             <span>{player.wins ?? "Not available"} Wins</span>

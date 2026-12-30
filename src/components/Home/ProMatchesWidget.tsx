@@ -1,6 +1,7 @@
 import { BiTrophy } from "react-icons/bi";
 import { Link } from "react-router";
 import type { TProMatch } from "../../types";
+import TeamLogo from "@/components/Teams/TeamLogo";
 import RelativeTime from "./RelativeTime";
 import Widget, { WidgetFallback } from "./Widget";
 
@@ -15,14 +16,15 @@ export type TRecentMatch = Pick<
   | "dire_score"
   | "radiant_win"
   | "league_name"
->;
+> & { radiantLogo?: string; direLogo?: string };
 
-const Team = ({ name, won }: { name: string; won: boolean }) => (
+const Team = ({ name, won, logo }: { name: string; won: boolean; logo?: string }) => (
   <span
     className={`flex min-w-0 items-center gap-2 ${
       won ? "font-semibold" : "text-muted-foreground"
     }`}
   >
+    <TeamLogo name={name} src={logo} className="size-6 shrink-0 rounded" />
     <span className="truncate">{name}</span>
     {won && (
       <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-500">
@@ -51,6 +53,7 @@ const ProMatchesWidget = ({ matches }: { matches: TRecentMatch[] | null }) => (
               <span className="flex justify-between gap-3">
                 <Team
                   name={match.radiant_name || "Radiant"}
+                  logo={match.radiantLogo}
                   won={match.radiant_win}
                 />
                 <span className="tabular-nums">{match.radiant_score}</span>
@@ -58,6 +61,7 @@ const ProMatchesWidget = ({ matches }: { matches: TRecentMatch[] | null }) => (
               <span className="flex justify-between gap-3">
                 <Team
                   name={match.dire_name || "Dire"}
+                  logo={match.direLogo}
                   won={!match.radiant_win}
                 />
                 <span className="tabular-nums">{match.dire_score}</span>

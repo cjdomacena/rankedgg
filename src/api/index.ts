@@ -1,5 +1,5 @@
 import { filterTeams, setHeroIcons } from "./../../utils/index";
-import { THero } from "./../types/index";
+import type { THero, TTeam } from "./../types/index";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, BASE_URL, fetchJson } from "./fetch";
 
@@ -70,13 +70,23 @@ export const useGetProMatches = () => {
   });
 };
 
-export const useGetMatch = (matchId: string | number) => {
+export const useGetMatch = (matchId: string | number, enabled = true) => {
   return useQuery({
     ...queryConfig,
-    queryKey: [matchId],
+    queryKey: [String(matchId)],
     queryFn: () => fetchJson(`${BASE_URL}/matches/${matchId}`),
+    staleTime: 60 * 60 * 1000,
+    enabled: enabled && Boolean(matchId),
   });
 };
+
+export const useGetTeamLogos = () =>
+  useQuery({
+    ...queryConfig,
+    queryKey: ["teams"],
+    queryFn: () => fetchJson<TTeam[]>(`${BASE_URL}/teams`),
+    select: (teams) => Object.fromEntries(teams.filter((team) => team.logo_url).map((team) => [team.team_id, team.logo_url])),
+  });
 
 export const useGetTeams = () => {
   return useQuery({

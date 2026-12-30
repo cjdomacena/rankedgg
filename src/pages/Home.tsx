@@ -13,7 +13,7 @@ import TrendingHeroesWidget, {
   type TTopHero,
 } from "../components/Home/TrendingHeroesWidget";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
-import type { THeroStats, TProMatch } from "../types";
+import type { THeroStats, TProMatch, TTeam } from "../types";
 import type { Route } from "./+types/Home";
 
 const TTL = 10 * 60;
@@ -34,11 +34,15 @@ const getTopHeroes = async (): Promise<TTopHero[]> => {
 
 const getRecentMatches = async (): Promise<TRecentMatch[]> => {
   const matches = await getOpenDota<TProMatch[]>("/proMatches");
+  const logos = await getOpenDota<TTeam[]>("/teams").catch(() => []);
+  const logoById = new Map(logos.filter((team) => team.logo_url).map((team) => [team.team_id, team.logo_url]));
   return matches.slice(0, 5).map((match) => ({
     match_id: match.match_id,
     start_time: match.start_time,
     duration: match.duration,
     radiant_name: match.radiant_name,
+    radiantLogo: logoById.get(match.radiant_team_id),
+    direLogo: logoById.get(match.dire_team_id),
     dire_name: match.dire_name,
     radiant_score: match.radiant_score,
     dire_score: match.dire_score,

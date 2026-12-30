@@ -16,6 +16,7 @@ import ErrorComponent from "./components/Error";
 import NotFound from "./components/Error/NotFound";
 import Footer from "./components/Footer";
 import Nav from "./components/navigation/Nav";
+import SearchProvider from "./components/Search/SearchProvider";
 import "./index.css";
 
 export const meta = () => [{ title: "RankedGG" }];
@@ -60,11 +61,13 @@ export function Layout({ children }: { children: ReactNode }) {
         ) : null}
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
-            <main className="App  h-auto w-full flex flex-col flex-1 min-h-screen relative">
-              <Nav />
-              <section className="h-full flex flex-grow">{children}</section>
-              <Footer />
-            </main>
+            <SearchProvider>
+              <main className="App  h-auto w-full flex flex-col flex-1 min-h-screen relative">
+                <Nav />
+                <section className="h-full flex flex-grow">{children}</section>
+                <Footer />
+              </main>
+            </SearchProvider>
           </TooltipProvider>
         </QueryClientProvider>
         <ScrollRestoration />
