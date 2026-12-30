@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/native-select";
 import { Progress } from "@/components/ui/progress";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import HeroTooltip from "./HeroTooltip";
 
 const RANK_ICONS = [rank1, rank2, rank3, rank4, rank5, rank6, rank7, rank8];
 
@@ -138,12 +139,9 @@ const TrendingBoard = ({ heroes }: { heroes: TTrendingHero[] }) => {
                 className="block h-full overflow-hidden bg-card ring-1 ring-foreground/10 rounded-xl transition hover:ring-foreground/40 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="relative">
-                  <img
-                    src={getCdnUrl(hero.img)}
-                    alt=""
-                    loading="lazy"
-                    className="w-full aspect-video object-cover"
-                  />
+                  <HeroTooltip heroId={hero.id} focusable={false} className="w-full">
+                    <img src={getCdnUrl(hero.img)} alt="" loading="lazy" className="w-full aspect-video object-cover" />
+                  </HeroTooltip>
                   <span className="absolute top-2 left-2 rounded-md bg-black/70 px-2 py-0.5 text-xs font-semibold text-white">
                     #{hero.position}
                   </span>

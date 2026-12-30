@@ -11,9 +11,9 @@ describe("match stat bars", () => {
     ];
     const heroes = { 1: { name: "npc_dota_hero_antimage", localized_name: "Anti-Mage" }, 2: { name: "npc_dota_hero_axe" } };
     expect(getMatchBars(players, "hero_damage", heroes)).toEqual([
-      { id: "0", label: "Anti-Mage", value: 100, color: "#34d399" },
-      { id: "128", label: "axe", value: 0, color: "#f87171" },
-      { id: "129", label: "Player 3", value: null, color: "#f87171" },
+      { id: "0", label: "Anti-Mage", value: 100, color: "#34d399", heroId: 1, player: undefined, stat: "Hero damage" },
+      { id: "128", label: "axe", value: 0, color: "#f87171", heroId: 2, player: undefined, stat: "Hero damage" },
+      { id: "129", label: "Player 3", value: null, color: "#f87171", heroId: null, player: undefined, stat: "Hero damage" },
     ]);
     expect(getMatchBars(players, "kills", heroes)).toEqual([]);
   });

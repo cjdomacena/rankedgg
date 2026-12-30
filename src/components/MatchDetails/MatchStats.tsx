@@ -24,6 +24,9 @@ export const getMatchBars = (players: MatchPlayer[], metric: Metric, heroes: Her
       label: name || (getPlayerName(player) !== "Anonymous" ? getPlayerName(player) : `Player ${index + 1}`),
       value: isNumber(player[metric]) ? player[metric] : null,
       color: knownTeam ? isRadiant(player) ? "#34d399" : "#f87171" : "var(--muted-foreground)",
+      heroId: player.hero_id ?? null,
+      player: getPlayerName(player) !== "Anonymous" ? getPlayerName(player) : undefined,
+      stat: METRICS.find((option) => option.key === metric)?.label,
     };
   });
 };

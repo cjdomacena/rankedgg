@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getAbilityImage, getImageUrl } from "../../../utils";
 import { Attributes, type THero } from "../../types";
 import { ATTRIBUTE_COLORS } from "./stats";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; updatedAt: string } }) => {
   const color = ATTRIBUTE_COLORS[hero.primary_attr];
@@ -30,11 +31,9 @@ const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; upda
         }}
       />
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
-        <img
-          src={image}
-          alt={hero.localized_name}
-          className="aspect-video w-full rounded-lg object-cover shadow-xl sm:w-80"
-        />
+        <HeroTooltip heroId={hero.id} hero={hero} className="w-full sm:w-80">
+          <img src={image} alt={hero.localized_name} className="aspect-video w-full rounded-lg object-cover shadow-xl" />
+        </HeroTooltip>
         <div className="flex min-w-0 flex-col items-start gap-3">
           <h1 className="text-3xl font-bold tracking-wide sm:text-4xl">
             {hero.localized_name}

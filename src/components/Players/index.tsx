@@ -1,27 +1,22 @@
 import { FaCoins } from "react-icons/fa";
 import { GiShatteredSword } from "react-icons/gi";
 import { Link } from "react-router";
-import { getHeroLevel, getImageUrl } from "../../../utils";
-import { useInitialHeroes } from "../../api";
+import { getHeroLevel } from "../../../utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import HeroIcon from "../Heroes/HeroIcon";
 
 type Props = {
   player: any;
 };
 
 const PlayerMatchInfo = ({ player }: Props) => {
-  useInitialHeroes(); // rerender once hero icons are known
-  const t = getImageUrl;
   const level = getHeroLevel;
   return (
     <div
       className="p-4 bg-card text-card-foreground ring-1 ring-foreground/10 w-full flex gap-4 items-center rounded-xl min-w-[150px]"
       key={player.account_id}>
       <div>
-        <img
-          src={t(player.hero_id, "")}
-          className={`w-8 h-8 ${player.isRadiant ? "custom-shadow-radiant" : "custom-shadow"}`}
-        />
+        <HeroIcon heroIndex={player.hero_id} isRadiant={player.isRadiant} />
         <div className="text-xs mt-2 text-center w-fit mx-auto">
           {player.xp_t ? level(player.xp_t[player.xp_t.length - 1]) : null}
         </div>

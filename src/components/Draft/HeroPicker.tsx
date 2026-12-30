@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { getCdnUrl } from "../../../utils";
+import HeroTooltip from "../Heroes/HeroTooltip";
 import { TEAM_SIZE, type TTeamKey } from "../../../utils/draft";
 import { ATTRIBUTE_GROUPS } from "../AllHeroes/attributes";
 import RoleSelect from "./RoleSelect";
@@ -110,12 +111,9 @@ const HeroPicker = ({
                         onClick={() => pick(hero.id)}
                         className="w-full rounded-md p-0.5 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-30 disabled:grayscale"
                       >
-                        <img
-                          src={getCdnUrl(hero.img)}
-                          alt=""
-                          loading="lazy"
-                          className="aspect-video w-full rounded bg-muted object-cover"
-                        />
+                        <HeroTooltip heroId={hero.id} hero={hero} focusable={false} className="w-full">
+                          <img src={getCdnUrl(hero.img)} alt="" loading="lazy" className="aspect-video w-full rounded bg-muted object-cover" />
+                        </HeroTooltip>
                         <span className="block truncate text-xs">
                           {hero.localized_name}
                         </span>

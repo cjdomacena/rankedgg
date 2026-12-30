@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { formatNumber, winRate } from "./data";
 import Section from "./Section";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 export type TRankedRow = {
   id: number;
@@ -28,12 +29,7 @@ const RankedList = ({ title, note, rows }: Props) => (
                 className="-mx-2 flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-muted/50"
               >
                 {row.image ? (
-                  <img
-                    src={row.image}
-                    alt=""
-                    loading="lazy"
-                    className="size-8 shrink-0 rounded-md"
-                  />
+                  row.to.startsWith("/heroes/") ? <HeroTooltip heroId={row.id} focusable={false}><img src={row.image} alt="" loading="lazy" className="size-8 shrink-0 rounded-md" /></HeroTooltip> : <img src={row.image} alt="" loading="lazy" className="size-8 shrink-0 rounded-md" />
                 ) : (
                   <span className="size-8 shrink-0 rounded-md bg-muted" />
                 )}

@@ -3,6 +3,7 @@ import { getCdnUrl } from "../../../utils";
 import type { CompareKind, CompareOption, ComparePlayer, CompareRow } from "../../../utils/compare";
 import type { Item } from "../../../utils/items";
 import type { THero } from "../../types";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 const format = (value: string | number | null, suffix = "") => {
   if (value === null) return "—";
@@ -10,7 +11,7 @@ const format = (value: string | number | null, suffix = "") => {
   return `${value.replaceAll("_", " ")}${suffix}`;
 };
 
-const Side = ({ title, image, kind, id, name }: { title: string; image?: string | null; kind: CompareKind; id?: string; name?: string }) => <div className="min-w-0"><p className="text-xs font-semibold text-muted-foreground">{title}</p><div className="mt-2 flex min-h-16 items-center gap-3">{image && <img src={kind === "players" ? image : getCdnUrl(image)} alt="" className={`size-12 shrink-0 rounded-lg object-cover ${kind === "items" ? "bg-muted object-contain" : ""}`} />}<div className="min-w-0"><p className="truncate text-lg font-bold">{name || "Not selected"}</p>{id && name && <Link to={kind === "heroes" ? `/heroes/${id}` : kind === "items" ? `/items?item=${id}` : `/players/${id}`} className="text-xs text-primary hover:underline">View {kind === "heroes" ? "hero" : kind === "items" ? "item" : "player"}</Link>}</div></div></div>;
+const Side = ({ title, image, kind, id, name }: { title: string; image?: string | null; kind: CompareKind; id?: string; name?: string }) => <div className="min-w-0"><p className="text-xs font-semibold text-muted-foreground">{title}</p><div className="mt-2 flex min-h-16 items-center gap-3">{image && (kind === "heroes" ? <HeroTooltip heroId={id}><img src={getCdnUrl(image)} alt="" className="size-12 shrink-0 rounded-lg object-cover" /></HeroTooltip> : <img src={kind === "players" ? image : getCdnUrl(image)} alt="" className={`size-12 shrink-0 rounded-lg object-cover ${kind === "items" ? "bg-muted object-contain" : ""}`} />)}<div className="min-w-0"><p className="truncate text-lg font-bold">{name || "Not selected"}</p>{id && name && <Link to={kind === "heroes" ? `/heroes/${id}` : kind === "items" ? `/items?item=${id}` : `/players/${id}`} className="text-xs text-primary hover:underline">View {kind === "heroes" ? "hero" : kind === "items" ? "item" : "player"}</Link>}</div></div></div>;
 
 const Comparison = ({ kind, rows, heroA, heroB, itemA, itemB, playerA, playerB }: { kind: CompareKind; rows: CompareRow[]; heroA?: THero; heroB?: THero; itemA?: Item; itemB?: Item; playerA?: ComparePlayer; playerB?: ComparePlayer }) => {
   const left = kind === "heroes" ? heroA : kind === "items" ? itemA : playerA;

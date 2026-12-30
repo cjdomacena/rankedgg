@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
+import { TooltipProvider } from "../ui/tooltip";
 import Bar3D, { getBar3DHeight } from "./Bar3D";
 
 describe("3D bars", () => {
@@ -22,5 +24,16 @@ describe("3D bars", () => {
     expect(html).toContain("Strength: 12,500");
     expect(html).toContain("Agility: 0");
     expect(html).toContain("Intelligence: Unavailable");
+    expect(html).toMatch(/height="105(?:px)?"/);
+    expect(html).toMatch(/height="0(?:px)?"/);
+    expect(html).toContain("motion-reduce:animate-none");
+  });
+
+  it("uses a hero logo instead of text when the bar belongs to a hero", () => {
+    const html = renderToStaticMarkup(<MemoryRouter><TooltipProvider><Bar3D title="Stats" items={[{ id: "a", label: "Anti-Mage", heroId: 1, value: 30 }]} /></TooltipProvider></MemoryRouter>);
+    expect(html).toContain('href="/heroes/1"');
+    expect(html).toContain("antimage.png");
+    expect(html).toContain('aria-label="Anti-Mage"');
+    expect(html).not.toMatch(/<text[^>]*>Anti-Mage<\/text>/);
   });
 });

@@ -11,7 +11,7 @@ import RankImage from "../Players/RankImage";
 import { Badge } from "../ui/badge";
 import { Card, CardContent } from "../ui/card";
 import { getRank } from "./data";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 const Winner = ({ won }: { won: boolean }) => won ? (
   <Badge className="h-5 gap-1 border-emerald-500/30 bg-emerald-500/15 px-1.5 text-[0.65rem] text-emerald-400"><FiCheck aria-hidden="true" /> Winner</Badge>
@@ -33,7 +33,7 @@ const HeroPortrait = ({ id, heroes }: { id: number; heroes?: Record<string, THer
   const portrait = <span aria-label={name} className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-md border border-border/70 bg-muted text-muted-foreground sm:size-9">
       {src && failedSource !== src ? <img src={getCdnUrl(src)} alt="" width="36" height="36" loading="lazy" onError={() => setFailedSource(src)} className="h-full w-full object-cover" /> : <FiHelpCircle aria-hidden="true" className="size-4" />}
     </span>;
-  return id && hero ? <Tooltip><TooltipTrigger render={<span tabIndex={0} />}>{portrait}</TooltipTrigger><TooltipContent>{name}</TooltipContent></Tooltip> : portrait;
+  return id ? <HeroTooltip heroId={id} hero={hero} label={name} link>{portrait}</HeroTooltip> : portrait;
 };
 
 const HeroTeam = ({ ids, heroes, side, won }: { ids: number[] | string; heroes?: Record<string, THero>; side: "radiant" | "dire"; won: boolean }) => {

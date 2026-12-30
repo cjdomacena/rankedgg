@@ -9,6 +9,7 @@ import RelativeTime from "../Home/RelativeTime";
 import { cn } from "@/lib/utils";
 import type { THeroInfo } from "./data";
 import Section from "./Section";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 type Props = {
   matches: TRecentPlayerMatch[];
@@ -37,12 +38,9 @@ const MatchList = ({ matches, heroes }: Props) => (
                 <span className="sr-only">{won ? "Win" : "Loss"}</span>
               </span>
               {hero ? (
-                <img
-                  src={getCdnUrl(hero.icon)}
-                  alt=""
-                  loading="lazy"
-                  className="size-8 shrink-0"
-                />
+                <HeroTooltip heroId={match.hero_id} hero={hero} focusable={false}>
+                  <img src={getCdnUrl(hero.icon)} alt="" loading="lazy" className="size-8 shrink-0" />
+                </HeroTooltip>
               ) : (
                 <span className="size-8 shrink-0 rounded-full bg-muted" />
               )}

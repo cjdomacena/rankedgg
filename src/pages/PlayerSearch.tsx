@@ -8,6 +8,7 @@ import { parseSearch } from "../../utils/player";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import PlayerSummary from "../components/Search/PlayerSummary";
 import { searchHeroes } from "../components/Search/heroSearch";
+import HeroTooltip from "../components/Heroes/HeroTooltip";
 import {
   getSearchErrorMessage,
   MIN_NAME_LENGTH,
@@ -110,7 +111,7 @@ const Results = ({ query, global }: { query: string; global: boolean }) => {
         <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
           {heroes.map((hero) => <li key={hero.id}>
             <Link to={`/heroes/${hero.id}`} className="flex items-center gap-3 px-4 py-3 outline-none hover:bg-muted focus-visible:bg-muted">
-              <img src={getCdnUrl(hero.icon)} alt="" className="size-9 rounded-full" />
+              <HeroTooltip heroId={hero.id} focusable={false}><img src={getCdnUrl(hero.icon)} alt="" className="size-9 rounded-full" /></HeroTooltip>
               <span className="font-medium">{hero.localized_name}</span>
             </Link>
           </li>)}

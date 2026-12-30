@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { getCdnUrl } from "../../../utils";
 import type { THero } from "../../types";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 export type THeroCard = Pick<
   THero,
@@ -19,14 +20,9 @@ const HeroCard = ({ hero, selectedRoles }: Props) => (
     className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-lg border bg-card outline-none transition hover:-translate-y-1 hover:border-(--attr) hover:shadow-lg hover:shadow-(color:--attr)/20 focus-visible:border-(--attr) focus-visible:ring-3 focus-visible:ring-(--attr)/50 motion-reduce:transform-none"
   >
     <div className="aspect-video overflow-hidden border-b-2 border-(--attr) bg-muted">
-      <img
-        src={getCdnUrl(hero.img)}
-        alt=""
-        width={256}
-        height={144}
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none"
-      />
+      <HeroTooltip heroId={hero.id} hero={hero} focusable={false} className="h-full w-full">
+        <img src={getCdnUrl(hero.img)} alt="" width={256} height={144} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none" />
+      </HeroTooltip>
     </div>
     <div className="space-y-1 p-2">
       <h3 className="text-sm leading-tight font-bold break-words">

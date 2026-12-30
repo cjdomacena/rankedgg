@@ -18,6 +18,7 @@ import {
   type TDraftHero,
 } from "./types";
 import type { TEnemyMatchupState } from "./useEnemyMatchups";
+import HeroTooltip from "../Heroes/HeroTooltip";
 
 type TPoint = [left: number, top: number];
 
@@ -100,12 +101,9 @@ const LaneMap = ({ draft, heroes, matchups, onAssign }: Props) => {
             : "border-red-500"
         )}
       >
-        <img
-          src={getCdnUrl(hero.icon)}
-          alt=""
-          draggable={false}
-          className="size-6 sm:size-8"
-        />
+        <HeroTooltip heroId={id} hero={hero} focusable={false}>
+          <img src={getCdnUrl(hero.icon)} alt="" draggable={false} className="size-6 sm:size-8" />
+        </HeroTooltip>
         {showName ? (
           <span className="pr-2 text-xs font-medium text-white">
             {hero.localized_name}

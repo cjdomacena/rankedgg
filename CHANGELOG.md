@@ -9,7 +9,8 @@ be added by contributors alongside their changes.
 - Added patch-triggered hero data snapshots, a scheduled check, and patch labels on hero pages.
 - Added contribution guidelines and GitHub issue links.
 - Added a dedicated search page for players, heroes, and matches; existing player-search links remain supported.
-- Added 3D-style attribute bars to hero details and selectable per-player stat bars to match breakdowns.
+- Added minimalist, animated 3D-style attribute bars to hero details and selectable per-player stat bars to match breakdowns.
+- Match stat bars now use hero logos; hero icons across the site share a richer tooltip with attribute, attack type, roles, and contextual stats.
 
 ## Dota 2 patch 7.42a
 
