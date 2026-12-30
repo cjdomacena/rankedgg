@@ -3,7 +3,8 @@
     "target": "ESNext",
     "useDefineForClassFields": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
+    "rootDirs": [".", "./.react-router/types"],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -18,5 +19,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "utils"]
+  "include": ["src", "utils", ".react-router/types/**/*"]
 }

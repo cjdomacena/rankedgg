@@ -10,8 +10,8 @@ type Props = {
 const ChartLayout = ({ children, breakPointMax = "8", breakPointMin = "3", isLoading }: Props) => {
   return (
     <div
-      className={`w-full rounded p-4 my-8 ${
-        isLoading ? "animate-pulse bg-black/30" : null
+      className={`w-full rounded-xl p-4 my-8 ${
+        isLoading ? "animate-pulse bg-muted" : ""
       }`}>
       {children ?? ''}
     </div>

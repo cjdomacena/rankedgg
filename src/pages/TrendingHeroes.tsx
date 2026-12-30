@@ -1,62 +1,51 @@
+import { data } from "react-router";
 import { FiTrendingUp } from "react-icons/fi";
-import { cleanHeroStats } from "../../utils";
-import { useHeroStats } from "../api";
-import ErrorComponent from "../components/Error";
+import { toTrendingHero } from "../../utils/trending";
+import {
+  cacheHeaders,
+  getOpenDota,
+  HOUR,
+  loaderCacheHeaders,
+} from "../api/opendota.server";
 import PageHeader from "../components/Header/PageHeader";
 import PageHeaderBG from "../components/Header/PageHeaderBG";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
-import Table from "../components/Table/Table";
-type Props = {};
+import TrendingBoard from "../components/Heroes/TrendingBoard";
+import type { THeroStats } from "../types";
+import type { Route } from "./+types/TrendingHeroes";
 
-const TrendingHeroes = (props: Props) => {
-  const { data: heroes, status } = useHeroStats();
+export const loader = async () => {
+  const stats = await getOpenDota<THeroStats[]>("/heroStats");
+  return data(
+    { heroes: stats.map(toTrendingHero) },
+    { headers: cacheHeaders(HOUR) }
+  );
+};
 
-  switch (status) {
-    case "success": {
-      return (
-        <PrimaryLayout>
-          <div className="mx-auto h-full ">
-            <PageHeaderBG>
-              <div className="container mx-auto py-6 px-8">
-                <div>
-                  <PageHeader
-                    icon={<FiTrendingUp className="w-6 h-6 mr-2" />}
-                    title="Trending Heroes"
-                  />
-                </div>
-              </div>
-            </PageHeaderBG>
-            <div className="container mx-auto p-4">
-              <Table heroStats={cleanHeroStats(heroes)} />
-            </div>
-          </div>
-        </PrimaryLayout>
-      );
-    }
-    case "pending": {
-      return (
-        <PrimaryLayout>
-          <div className="mx-auto container h-full p-4 ">
-            <div className="indicator">
+export const headers = loaderCacheHeaders;
+
+export const meta = () => [{ title: "Trending Heroes | RankedGG" }];
+
+const TrendingHeroes = ({ loaderData }: Route.ComponentProps) => {
+  return (
+    <PrimaryLayout>
+      <div className="mx-auto h-full ">
+        <PageHeaderBG>
+          <div className="container mx-auto py-6 px-8">
+            <div>
               <PageHeader
                 icon={<FiTrendingUp className="w-6 h-6 mr-2" />}
                 title="Trending Heroes"
               />
-              <span className="indicator-item badge badge-info badge-sm animate-pulse indicator-bottom indicator-start top-6  left-16">
-                Loading
-              </span>
             </div>
           </div>
-        </PrimaryLayout>
-      );
-    }
-    case "error": {
-      return <ErrorComponent />;
-    }
-    default: {
-      return <ErrorComponent />;
-    }
-  }
+        </PageHeaderBG>
+        <div className="container mx-auto p-4">
+          <TrendingBoard heroes={loaderData.heroes} />
+        </div>
+      </div>
+    </PrimaryLayout>
+  );
 };
 
 export default TrendingHeroes;

@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaDownload } from 'react-icons/fa';
-import { formatDuration, formatStartTime } from '../../../utils';
-import { GAME_MODES } from '../../../utils/constants';
+import { formatDuration, formatStartTime, getGameModeName } from '../../../utils';
+import { buttonVariants } from '@/components/ui/button';
 
 type Props = {
   matchId: number;
@@ -15,15 +15,18 @@ type Props = {
 
 const ProMatchHeader = ({matchId, matchDuration, gameMode, leagueName, tier, startTime, replayUrl}: Props) => {
   return (
-    <div className="w-full bg-black/20 shadow">
+    <div className="w-full border-b bg-card text-card-foreground">
       <div className="container mx-auto px-4 py-4 gap-2 flex justify-between items-center">
         <div>
-          <p className="text-sm capitalize">{GAME_MODES[gameMode].name.split("_").join(" ")}</p>
+          <p className="text-sm capitalize">{getGameModeName(gameMode)}</p>
           <h4 className="text-sm font-semibold">{matchId} </h4>
           <p className="text-sm">{formatDuration(matchDuration)}</p>
         </div>
         <div className="text-right">
-          <a className="btn btn-xs gap-2 mb-1" href={replayUrl ?? ""}>
+          <a
+            className={buttonVariants({ variant: "secondary", size: "xs", className: "gap-2 mb-1" })}
+            href={replayUrl ?? ""}
+          >
             <FaDownload />
             {replayUrl ? "Replay" : "Replay not available."}
           </a>

@@ -1,4 +1,6 @@
 import { Dispatch, SetStateAction, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 type Props = {
   maxWins: number;
@@ -27,11 +29,11 @@ const FilterWinsAndGames = ({
 }: Props) => {
   return (
     <div className="flex gap-4 2xl:flex-nowrap xl:flex-nowrap lg:flex-nowrap flex-wrap mb-4 rounded px-4">
-      <div className="input input-group-md flex items-center relative focus-within:ring-2 focus-within:ring-neutral w-full ring-2 ring-white/5">
-        <input
+      <div className="relative w-full">
+        <Input
           type="number"
           placeholder="Min. wins (Default: none)"
-          className="appearance-none input input-ghost focus:outline-0 px-1 w-full"
+          className="h-10 pr-16"
           min={1}
           max={Number(maxWins)}
           onChange={(e) => {
@@ -40,19 +42,21 @@ const FilterWinsAndGames = ({
           }}
           value={wins === 0 || isInitialWins ? "" : wins}
         />
-        <button
-          className="absolute top-2 right-2 z-20"
+        <Button
+          variant="secondary"
+          size="sm"
+          className="absolute top-1.5 right-1.5"
           onClick={() => setWins(0)}
         >
-          <kbd className="kbd kbd-md">Clear</kbd>
-        </button>
+          Clear
+        </Button>
       </div>
 
-      <div className="input input-group-md flex items-center relative focus-within:ring-2 focus-within:ring-neutral w-full ring-2 ring-white/5">
-        <input
+      <div className="relative w-full">
+        <Input
           type="number"
           placeholder="Min. games (Default: none)"
-          className="appearance-none input input-ghost focus:outline-0 px-1 w-full"
+          className="h-10 pr-16"
           min={1}
           max={maxGames}
           onChange={(e) => {
@@ -62,12 +66,14 @@ const FilterWinsAndGames = ({
           value={games === 0 || isInitialGames ? "" : games}
         />
 
-        <button
-          className="absolute top-2 right-2 z-20"
+        <Button
+          variant="secondary"
+          size="sm"
+          className="absolute top-1.5 right-1.5"
           onClick={() => setGames(0)}
         >
-          <kbd className="kbd kbd-md">Clear</kbd>
-        </button>
+          Clear
+        </Button>
       </div>
     </div>
   );

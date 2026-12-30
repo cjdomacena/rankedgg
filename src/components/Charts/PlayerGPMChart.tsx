@@ -47,7 +47,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
       <ResponsiveContainer
         width="100%"
         height="100%"
-        className="rounded-b bg-black/50"
+        className="rounded-b bg-card"
       >
         <LineChart
           data={data}
@@ -63,8 +63,8 @@ const PlayerGPMChart = ({ match, type }: Props) => {
 
                   return (
                     <CustomChartToolip>
-                      <div className="rounded ring ring-white/10 bg-gray-900">
-                        <p className=" p-2 rounded-t flex text-sm justify-center border-b-2 border-white/10  items-center">
+                      <div className="rounded ring ring-foreground/10 bg-popover text-popover-foreground">
+                        <p className=" p-2 rounded-t flex text-sm justify-center border-b-2 items-center">
                           <FaClock className="w-3 h-3 mr-1" />
                           {label}
                         </p>

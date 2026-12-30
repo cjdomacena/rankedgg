@@ -1,5 +1,6 @@
 import React, { type JSX } from 'react'
 import {Link,} from 'react-router'
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 type Props = {
 	text:string,
 	icon: JSX.Element | JSX.Element[],
@@ -8,12 +9,10 @@ type Props = {
 
 const PillItem:React.FC<Props> = ({text, icon, path}) => {
   return (
-    <Link to={path}>
-      <h1 className="p-2 flex items-center">
-        {icon}
-        <span>{text}</span>
-      </h1>
-    </Link>
+    <DropdownMenuItem className="p-2" render={<Link to={path} />}>
+      {icon}
+      <span>{text}</span>
+    </DropdownMenuItem>
   );
 }
 

@@ -1,31 +1,33 @@
 import { Link, useParams } from "react-router";
+import { buttonVariants } from "@/components/ui/button";
 
-type Props = {};
+const linkClass = buttonVariants({ variant: "link", className: "h-auto px-0" });
 
-const PageNotFound = (props: Props) => {
-  const { message } = useParams();
+const PageNotFound = (props: { message?: string }) => {
+  const params = useParams();
+  const message = props.message ?? params.message;
 
   return (
     <section className="grid place-items-center w-full">
       <div>
-        <h1 className="text-white font-semibold text-3xl text-center capitalize">
+        <h1 className="text-foreground font-semibold text-3xl text-center capitalize">
           {message?.split("-").join(" ") ?? "404 | Page not Found."}
         </h1>
         <ul className="flex text  gap-4 justify-center mt-4 flex-wrap text-sm">
-          <li className=" underline-offset-2 hover:underline">
-            <Link to="/">Home</Link>
+          <li>
+            <Link to="/" className={linkClass}>Home</Link>
           </li>
-          <li className=" underline-offset-2 hover:underline">
-            <Link to="/heroes/all">Heroes</Link>
+          <li>
+            <Link to="/heroes/all" className={linkClass}>Heroes</Link>
           </li>
-          <li className=" underline-offset-2 hover:underline">
-            <Link to="/matches/professional">Pro Matches</Link>
+          <li>
+            <Link to="/matches/professional" className={linkClass}>Pro Matches</Link>
           </li>
-          <li className=" underline-offset-2 hover:underline">
-            <Link to="/matches/public">Public Matches</Link>
+          <li>
+            <Link to="/matches/public" className={linkClass}>Public Matches</Link>
           </li>
-          <li className=" underline-offset-2 hover:underline">
-            <Link to="/teams">Teams</Link>
+          <li>
+            <Link to="/teams" className={linkClass}>Teams</Link>
           </li>
         </ul>
       </div>

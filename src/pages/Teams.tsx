@@ -1,5 +1,6 @@
 import React, { useId, useState } from "react";
 import { useGetTeams } from "../api";
+import ErrorComponent from "../components/Error";
 import PageHeader from "../components/Header/PageHeader";
 import PageHeaderBG from "../components/Header/PageHeaderBG";
 import ShowingCount from "../components/Header/ShowingCount";
@@ -7,6 +8,7 @@ import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import TeamCard from "../components/Teams/TeamCard";
 import ShowMore from "../components/Utilility/ShowMore";
 import TeamLoading from "../components/Utilility/TeamLoading";
+import { Badge } from "@/components/ui/badge";
 
 type Props = {};
 
@@ -25,7 +27,7 @@ const Teams = (props: Props) => {
             <div className="flex justify-between flex-wrap mb-12 gap-4">
               <div className="">
                 <PageHeader icon={<></>} title={"Top Teams"} />
-                <p className="badge">Top 100</p>
+                <Badge variant="secondary">Top 100</Badge>
               </div>
               <ShowingCount
                 show={show ?? 15}
@@ -54,32 +56,17 @@ const Teams = (props: Props) => {
         </PrimaryLayout>
       );
     }
-    case "loading": {
-      return (
-        <PrimaryLayout>
-          <PageHeaderBG />
-          <div className="container mx-auto my-8 p-8">
-            <div className="mb-12">
-              <PageHeader icon={<></>} title={"Top Teams"} />
-              <p className="badge">Top 100</p>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,258px),1fr))] gap-4 ">
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => (
-                <TeamLoading key={`${uid}-${t}`} />
-              ))}
-            </div>
-          </div>
-        </PrimaryLayout>
-      );
+    case "error": {
+      return <ErrorComponent />;
     }
-    default: {
+    case "pending": {
       return (
         <PrimaryLayout>
           <PageHeaderBG />
           <div className="container mx-auto my-8 p-8">
             <div className="mb-12">
               <PageHeader icon={<></>} title={"Top Teams"} />
-              <p className="badge">Top 100</p>
+              <Badge variant="secondary">Top 100</Badge>
             </div>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,258px),1fr))] gap-4 ">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => (

@@ -6,6 +6,11 @@ import {
   calculateArmor,
 } from "../../../../utils";
 import { THero, THeroStat } from "../../../types";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 type Props = {
   icon: JSX.Element | JSX.Element[];
@@ -48,17 +53,20 @@ const HeroStat = ({ icon, title, stats, level, hero }: Props) => {
     <div className="w-full">
       <div className="text-lg flex items-center">
         {icon}
-        <p className=" p-2 w-fit text-gray-100 font-semibold tracking-wide">{title}</p>
+        <p className=" p-2 w-fit text-foreground font-semibold tracking-wide">{title}</p>
       </div>
-      <ul className="text-xs bg-black/30 p-4 rounded grid  gap-x-2 gap-y-2 drop-shadow-2xl w-full 2xl:grid-cols-2 xl:grid-cols-2 lg:grid-cols-2 md:grid-cols-2 grid-cols-2 ">
+      <ul className="text-xs bg-card p-4 rounded grid  gap-x-2 gap-y-2 drop-shadow-2xl w-full 2xl:grid-cols-2 xl:grid-cols-2 lg:grid-cols-2 md:grid-cols-2 grid-cols-2 ">
         {stats.map((stat, index) =>
           stat.hasTooltip ? (
             <li className="flex " key={`${title}-${index}`}>
-              <div
-                className="cursor-pointer tooltip tooltip-right tooltip-accent z-10"
-                data-tip={stat.tooltipInfo}>
-                <AiFillInfoCircle className="w-4 h-4 mr-1" />
-              </div>
+              <Tooltip>
+                <TooltipTrigger
+                  className="cursor-pointer z-10 h-fit"
+                  aria-label={`About ${stat.title}`}>
+                  <AiFillInfoCircle className="w-4 h-4 mr-1" />
+                </TooltipTrigger>
+                <TooltipContent side="right">{stat.tooltipInfo}</TooltipContent>
+              </Tooltip>
               <div className="flex gap-1 ">
                 <p>{stat.title}: </p>
                 <p>{getValueById(stat.id, stat.value)}</p>

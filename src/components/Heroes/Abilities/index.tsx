@@ -8,6 +8,12 @@ import {
   AiFillInfoCircle,
 } from "react-icons/ai";
 import Talents from "./Talents";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 type Props = {
   abilities: TAllAbilities[];
   talents: {
@@ -40,38 +46,44 @@ const Abilities = ({ abilities, talents, allAbilities, aghsShard }: Props) => {
 
   return (
     <div className=" space-y-4">
-      <div className="bg-black/30  p-4 rounded flex justify-between items-center">
+      <div className="bg-card  p-4 rounded flex justify-between items-center">
         <h1>Abilities</h1>
-        <button
-          className="rounded-full p-1 bg-black/30 text-white hover:bg-white/20 transition-all"
+        <Button
+          variant="secondary"
+          size="icon-xs"
+          className="rounded-full"
+          aria-label="Toggle abilities"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
         >
-          {isOpen ? (
-            <AiFillCaretUp className="w-4 h-4" />
-          ) : (
-            <AiFillCaretDown className="w-4 h-4" />
-          )}
-        </button>
+          {isOpen ? <AiFillCaretUp /> : <AiFillCaretDown />}
+        </Button>
       </div>
       {isOpen ? (
         <div className=" grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
           {abilities.map((ability: TAllAbilities, index: number) => {
             return !ability.img.includes("generic_hidden") ? (
               <div
-                className=" bg-black/30 p-6 flex flex-col rounded relative justify-start"
+                className=" bg-card p-6 flex flex-col rounded relative justify-start"
                 key={`ability-${index}-${ability.dname}`}
               >
                 <div className="flex gap-4">
-                  <div
-                    className="flex flex-col gap-1 tooltip  z-10 w-20 h-20"
-                    data-tip={ability.dname}
-                    key={ability.dname}
-                  >
-                    <ImageExists
-                      alt={ability.dname}
-                      src={getHeroAbilityImage(ability.img)}
-                    />
-                  </div>
+                  <Tooltip key={ability.dname}>
+                    <TooltipTrigger
+                      render={
+                        <div
+                          className="flex flex-col gap-1 z-10 w-20 h-20"
+                          tabIndex={0}
+                        />
+                      }
+                    >
+                      <ImageExists
+                        alt={ability.dname}
+                        src={getHeroAbilityImage(ability.img)}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>{ability.dname}</TooltipContent>
+                  </Tooltip>
 
                   <div className="flex flex-col gap-2">
                     <div className="text-xs">
@@ -91,7 +103,7 @@ const Abilities = ({ abilities, talents, allAbilities, aghsShard }: Props) => {
                 <div className="text-2xs pt-4">
                   <p className=" leading-relaxed">{ability.desc}</p>
                   {aghsShard?.scepter_skill_name === ability.dname ? (
-                    <div className="text-2xs mt-6 bg-black/30 rounded">
+                    <div className="text-2xs mt-6 bg-muted rounded">
                       <p className="text-xs p-2 font-semibold  flex items-center">
                         <AiFillInfoCircle className="mr-1" />
                         Scepter Ugprade
@@ -99,7 +111,7 @@ const Abilities = ({ abilities, talents, allAbilities, aghsShard }: Props) => {
                       <p className="px-4 py-2">{aghsShard.scepter_desc}</p>
                     </div>
                   ) : aghsShard?.shard_skill_name === ability.dname ? (
-                    <div className="text-2xs mt-6 bg-black/30 rounded">
+                    <div className="text-2xs mt-6 bg-muted rounded">
                       <p className="text-xs p-2 font-semibold  flex items-center">
                         <AiFillInfoCircle className="mr-1" />
                         Shard Ugprade
@@ -114,18 +126,18 @@ const Abilities = ({ abilities, talents, allAbilities, aghsShard }: Props) => {
         </div>
       ) : null}
       <div className="space-y-4 auto">
-        <div className="bg-black/30  p-4 rounded flex justify-between items-center w-full">
+        <div className="bg-card  p-4 rounded flex justify-between items-center w-full">
           <h1>Talents</h1>
-          <button
-            className="rounded-full p-1 bg-black/30 text-white hover:bg-white/20 transition-all"
+          <Button
+            variant="secondary"
+            size="icon-xs"
+            className="rounded-full"
+            aria-label="Toggle talents"
+            aria-expanded={talentOpen}
             onClick={() => setTalentOpen((prev) => !prev)}
           >
-            {talentOpen ? (
-              <AiFillCaretUp className="w-4 h-4" />
-            ) : (
-              <AiFillCaretDown className="w-4 h-4" />
-            )}
-          </button>
+            {talentOpen ? <AiFillCaretUp /> : <AiFillCaretDown />}
+          </Button>
         </div>
         {talentOpen ? (
           <div className="flex flex-col w-full justify-center items-center gap-4">

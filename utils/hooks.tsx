@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getCdnUrl } from "./index";
 
 // https://www.reddit.com/r/reactjs/comments/l2yz8h/how_to_check_if_image_exists/
 
@@ -7,7 +8,7 @@ export const ImageExists = ({
   alt,
   className,
 }: {
-  src: string;
+  src?: string;
   alt: string;
   className?: string;
 }) => {
@@ -19,7 +20,7 @@ export const ImageExists = ({
 
   return error ? (
     <img
-      src={`https://cdn.cloudflare.steamstatic.com//apps/dota2/images/abilities/invoker_empty1_md.png `}
+      src={getCdnUrl("/apps/dota2/images/abilities/invoker_empty1_md.png")}
       className={`rounded ${className}`}
     />
   ) : (

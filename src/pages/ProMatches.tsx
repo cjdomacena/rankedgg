@@ -10,6 +10,8 @@ import { TProMatch } from "../types";
 import ProMatchDetails from "../components/Matches/ProMatchDetails";
 import ShowMore from "../components/Utilility/ShowMore";
 import ShowingCount from "../components/Header/ShowingCount";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Props = {};
 
@@ -215,7 +217,7 @@ const ProMatches = (props: Props) => {
                   icon={<IoPeopleOutline className="mr-1 w-6 h-6" />}
                   title="Pro Matches"
                 />
-                <span className=" badge">Top</span>
+                <Badge variant="secondary">Top</Badge>
               </div>
               <ShowingCount
                 show={show}
@@ -234,7 +236,7 @@ const ProMatches = (props: Props) => {
           >
             {matches.slice(0, show).map((match: TProMatch) => (
               <div
-                className="w-full relative ring ring-neutral rounded shadow-2xl"
+                className="w-full relative ring ring-border rounded shadow-2xl"
                 key={match.match_id}
               >
                 <ProMatchDetails
@@ -281,10 +283,10 @@ const ProMatches = (props: Props) => {
             gap-x-4 gap-y-12"
           >
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((placeholder) => (
-              <div
-                className="p-4 bg-gray-600 animate-pulse h-24 w-full rounded"
+              <Skeleton
+                className="h-24 w-full rounded"
                 key={`placeholder-${placeholder}`}
-              ></div>
+              />
             ))}
           </div>
         </PrimaryLayout>

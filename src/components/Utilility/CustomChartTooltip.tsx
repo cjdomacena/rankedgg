@@ -14,7 +14,7 @@ const CustomChartToolip = ({ active, payload, label, children, icon }: Props) =>
   if (active && payload && payload.length && !children) {
     
       return (
-        <div className="bg-black/50 p-2 text-xs text-white ring-0 tracking-widest">
+        <div className="rounded-lg bg-popover p-2 text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10 tracking-widest">
           <p>{label}</p>
           <div className="flex items-center space-x-1">
             {icon}

@@ -11,7 +11,7 @@ type Props = {
 const MatchesCardHeader = ({ isRadiant, isRadiantWin, heroes }: Props) => {
   return (
     <div>
-      <p className="text-white">{isRadiant ? "Radiant" : "Dire"}</p>
+      <p className="text-foreground">{isRadiant ? "Radiant" : "Dire"}</p>
       <p className="text-xs font-semibold xl:text-left lg:text-left md:text-left text-center">
         {isRadiantWin && isRadiant ? (
           <span className="text-green-500">Victory</span>

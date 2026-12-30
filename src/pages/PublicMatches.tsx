@@ -8,6 +8,9 @@ import PageHeaderBG from "../components/Header/PageHeaderBG";
 import { motion } from "motion/react";
 import PublicHeroes from "../components/Matches/PublicHeroes";
 import PublicMatchInfo from "../components/Matches/PublicMatchInfo";
+import { Badge } from "@/components/ui/badge";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Props = {};
 
@@ -74,9 +77,7 @@ const PublicMatches = (props: Props) => {
           <div className="container mx-auto p-4">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-10">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15].map((loading) => (
-                <div
-                  className="w-full h-36 bg-black/80 animate-pulse rounded"
-                  key={`placeholder-${loading}`}></div>
+                <Skeleton className="w-full h-36 rounded" key={`placeholder-${loading}`} />
               ))}
             </div>
           </div>
@@ -88,7 +89,7 @@ const PublicMatches = (props: Props) => {
         <PrimaryLayout className="my-12">
           <div className="container mx-auto p-4 grid place-items-center h-[calc(80vh)]">
             <div>
-              <h1 className="text-white text-4xl"> Something went wrong...</h1>
+              <h1 className="text-foreground text-4xl"> Something went wrong...</h1>
               <p className="text-center">Please reload the page.</p>
             </div>
           </div>
@@ -103,23 +104,25 @@ const PublicMatches = (props: Props) => {
               <div className="container mx-auto py-4 px-8 flex items-center gap-4 justify-between flex-wrap">
                 <div className="flex items-center gap-1">
                   <PageHeader icon={<BiWorld className="mr-1 w-6 h-6" />} title="Public Matches" />
-                  <span className=" badge">Top</span>
+                  <Badge variant="secondary">Top</Badge>
                 </div>
-                <div>
-                  <p>
-                    Showing
-                    <select
-                      className="text-white font-semibold bg-gray-800 rounded  ring-gray-600 ring-2 mx-2"
-                      value={show}
-                      onChange={handleChange}>
-                      <option value={15}>15</option>
-                      <option value={25}>25</option>
-                      <option value={50}>50</option>
-                      <option value={matches.length}>{matches.length}</option>
-                    </select>
-                    of <span className="text-white font-bold">{matches.length} </span>
+                <div className="flex items-center gap-2">
+                  Showing
+                  <NativeSelect
+                    size="sm"
+                    className="font-semibold"
+                    aria-label="Results to show"
+                    value={show}
+                    onChange={handleChange}>
+                    <NativeSelectOption value={15}>15</NativeSelectOption>
+                    <NativeSelectOption value={25}>25</NativeSelectOption>
+                    <NativeSelectOption value={50}>50</NativeSelectOption>
+                    <NativeSelectOption value={matches.length}>{matches.length}</NativeSelectOption>
+                  </NativeSelect>
+                  <span>
+                    of <span className="text-foreground font-bold">{matches.length} </span>
                     results
-                  </p>
+                  </span>
                 </div>
               </div>
             </PageHeaderBG>
@@ -160,7 +163,7 @@ const PublicMatches = (props: Props) => {
         <PrimaryLayout className=" scroll-smooth">
           <div className="container mx-auto p-4 grid place-items-center h-[calc(80vh)]">
             <div>
-              <h1 className="text-white text-4xl"> Something went wrong...</h1>
+              <h1 className="text-foreground text-4xl"> Something went wrong...</h1>
               <p className="text-center">Please reload the page.</p>
             </div>
           </div>

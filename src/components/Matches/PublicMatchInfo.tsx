@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { formatStartTime, getGameModeName } from "../../../utils";
 import RankImage from "../Players/RankImage";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 type Props = {
   cluster: string | number;
@@ -31,11 +32,12 @@ const PublicMatchInfo = ({ gameMode, matchId, avgRankTier, startTime, duration }
   return (
     <div className="h-auto flex items-end gap-2 justify-between">
       <div>
-        <p
-          className="tooltip 2xl:tooltip-bottom xl:tooltip-bottom lg:tooltip-bottom tooltip-left z-10 mb-0 text-2xs flex h-fit w-fit mr-auto"
-          data-tip={`Avg. Rank - ${getRankName(avgRankTier)}`}>
-          <RankImage avg_rank_tier={avgRankTier ?? 0} />
-        </p>
+        <Tooltip>
+          <TooltipTrigger render={<div className="text-2xs flex h-fit w-fit mr-auto" />}>
+            <RankImage avg_rank_tier={avgRankTier ?? 0} />
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{`Avg. Rank - ${getRankName(avgRankTier)}`}</TooltipContent>
+        </Tooltip>
         <p className="text-xs text-left capitalize">
           {getGameModeName(gameMode)}
         </p>
@@ -44,7 +46,7 @@ const PublicMatchInfo = ({ gameMode, matchId, avgRankTier, startTime, duration }
       <div>
         <p className="text-xs text-right capitalize">{matchId}</p>
         <Link to={`/matches/public/${matchId}`}>
-          <p className="text-xs font-semibold hover:text-gray-400 cursor-pointer flex items-center">
+          <p className="text-xs font-semibold hover:text-muted-foreground cursor-pointer flex items-center">
             View Details
           </p>
         </Link>

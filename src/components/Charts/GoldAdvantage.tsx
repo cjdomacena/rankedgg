@@ -62,7 +62,7 @@ const GoldAdvantage = ({ match, type }: Props) => {
 
   return (
 
-      <ResponsiveContainer width="100%" height="100%" className="rounded-b bg-black/50">
+      <ResponsiveContainer width="100%" height="100%" className="rounded-b bg-card">
         <ComposedChart data={data} margin={{ left: 0, top: 20, bottom: 20, right: 15 }}>
           <Tooltip
             content={({ label, payload, active }: any) => (

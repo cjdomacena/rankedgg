@@ -10,24 +10,9 @@ import {
   TAghsShard,
   TAllAbilities,
   THero,
-  THeroTrend,
   TTeam,
   TTeamMatches,
 } from "./../src/types/index";
-import { HEROES } from "./heroes";
-export const filterHeroes = (type: string, heroes: THero[]) => {
-  const filteredHeroes = heroes.filter((hero) => hero.primary_attr === type);
-  return filteredHeroes;
-};
-
-export const filterSearchHero = (q: string, heroList: string[]): string[] => {
-  const filteredHeroes = heroList.filter((hero) => {
-    if (hero.includes(q.toLowerCase())) {
-      return hero;
-    }
-  });
-  return filteredHeroes;
-};
 
 export const formatHeroName = (name: string): string => {
   return name.split("-").join(" ").toLowerCase();
@@ -35,89 +20,43 @@ export const formatHeroName = (name: string): string => {
 
 export const sortHeroesBy = () => {};
 
-export const getPercentWinRate = (wins: number, picks: number) => {
-  const total = (wins * 100) / picks;
-  return Number(total.toPrecision(5));
+const IMAGE_BASE_URL = (
+  import.meta.env.VITE_IMAGE_CDN || "https://cdn.cloudflare.steamstatic.com"
+).replace(/\/+$/, "");
+
+export const getCdnUrl = (path: string) =>
+  `${IMAGE_BASE_URL}/${path.replace(/^\/+/, "")}`;
+
+// filled by the heroes query, so components using a hero id must subscribe to useInitialHeroes
+const heroIcons = new Map<string, string>();
+
+export const setHeroIcons = (heroes: Record<string, THero>) => {
+  Object.values(heroes).forEach((hero) =>
+    heroIcons.set(String(hero.id), hero.icon)
+  );
 };
 
-export const cleanHeroStats = (heroStats: any) => {
-  const cleanedHeroStats: any = [];
-  const selectedKeys: string[] = [
-    "id",
-    "name",
-    "localized_name",
-    "icon",
-    "hero_id",
-    "turbo_picks",
-    "turbo_wins",
-    "pro_ban",
-    "pro_win",
-    "pro_pick",
-    "1_pick",
-    "1_win",
-    "2_pick",
-    "2_win",
-    "3_pick",
-    "3_win",
-    "4_pick",
-    "4_win",
-    "5_pick",
-    "5_win",
-    "6_pick",
-    "6_win",
-    "7_pick",
-    "7_win",
-    "8_pick",
-    "8_win",
-  ];
-  heroStats.map((stat: THeroTrend) => {
-    let tempObj: any = {};
-    Object.entries(stat).forEach(([key, value]) => {
-      if (selectedKeys.indexOf(key.toString()) >= 0) {
-        tempObj[key] = value;
-
-        const tempKey = key.split("_");
-        if (tempKey.length > 1 && isNaN(Number(tempKey[0])) === false) {
-          tempObj[`${tempKey[0]}_wr`] = getPercentWinRate(
-            stat[`${tempKey[0]}_win` as keyof THeroTrend] as number,
-            stat[`${tempKey[0]}_pick` as keyof THeroTrend] as number
-          );
-        }
-        if (tempKey[0] === "pro") {
-          tempObj[`${tempKey[0]}_wr`] = getPercentWinRate(
-            stat[`${tempKey[0]}_win` as keyof THeroTrend] as number,
-            stat[`${tempKey[0]}_pick` as keyof THeroTrend] as number
-          );
-        }
-      }
-    });
-    cleanedHeroStats.push(tempObj);
-  });
-  return cleanedHeroStats;
-};
-
+// undefined (no src attribute) until the path is known
 export const getImageUrl = (
   heroIndex: number | null | string,
   src: string = ""
 ) => {
-  return heroIndex
-    ? import.meta.env.VITE_IMAGE_CDN + HEROES[heroIndex as keyof typeof HEROES].icon
-    : import.meta.env.VITE_IMAGE_CDN + src;
+  const path = heroIndex ? heroIcons.get(String(heroIndex)) : src;
+  return path ? getCdnUrl(path) : undefined;
 };
 
 export const getAbilityImage = (type: string) => {
-  return (
-    import.meta.env.VITE_IMAGE_CDN +
+  return getCdnUrl(
     `apps/dota2/images/dota_react/icons/hero_${type.toLowerCase()}.png`
   );
 };
 
 export const getPlayerImage = (id: number | string) => {
-  return import.meta.env.VITE_IMAGE_CDN + `apps/dota2/images/players/${id}.png`;
+  return getCdnUrl(`apps/dota2/images/players/${id}.png`);
 };
 
 export const getHeroAbilityImage = (src: string) => {
-  return import.meta.env.VITE_IMAGE_CDN + src;
+  return getCdnUrl(src);
 };
 
 export const formatDuration = (duration: number) => {
@@ -178,14 +117,14 @@ export const formatStartTime = (startTime: number, duration: number) => {
   }
 };
 
-// base_attack_time is 100 for most heroes; the few exceptions are not modelled
-const BASE_ATTACK_SPEED = 100;
-
+// base_attack_time is the hero's base attack speed (usually 100);
+// attack_rate is the seconds per attack at 100 attack speed
 export const calculateAttackSpeedInSec = (
   attack_rate: number,
-  base_agi: number
+  base_agi: number,
+  base_attack_time: number
 ) => {
-  const attackSpeed = (attack_rate * 100) / (BASE_ATTACK_SPEED + base_agi);
+  const attackSpeed = (attack_rate * 100) / (base_attack_time + base_agi);
   return Math.round((attackSpeed + Number.EPSILON) * 100) / 100;
 };
 
@@ -194,8 +133,11 @@ export const calculateRegen = (base_str: number) => {
   return MULTIPLIER * base_str;
 };
 
-export const calculateAttackSpeed = (attack_rate: number, base_agi: number) => {
-  return Math.round(BASE_ATTACK_SPEED + base_agi);
+export const calculateAttackSpeed = (
+  base_attack_time: number,
+  base_agi: number
+) => {
+  return Math.round(base_attack_time + base_agi);
 };
 
 export const calculateMinMaxDamage = (
@@ -205,11 +147,9 @@ export const calculateMinMaxDamage = (
   base_attack_min: number,
   base_attack_max: number,
   primary_attr: string,
-  rangeSlider: number,
+  level: number,
   gain: number = 1
 ) => {
-  // rangeSlider is the hero level; the slider may pass it as a string
-  const level = Number(rangeSlider);
   const addedLevels = ATTRIBUTE_LEVELS[level] ?? 0;
   const gained = (level - 1) * gain;
 

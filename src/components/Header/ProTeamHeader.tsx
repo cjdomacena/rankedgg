@@ -13,7 +13,7 @@ type Props = {
 const ProTeamHeader = ({ isRadiantWin, teamName, score, teamId }: Props) => {
   const navigate = useNavigate();
   return (
-    <div className="text-lg text-white font-semibold flex items-center gap-2">
+    <div className="text-lg text-foreground font-semibold flex items-center gap-2">
       {isRadiantWin ? (
         <FaCheckCircle className="text-green-500" />
       ) : (

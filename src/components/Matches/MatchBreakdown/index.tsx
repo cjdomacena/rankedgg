@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { useParams } from "react-router";
 import { getHighlightedPlayers } from "../../../../utils";
-import { useGetMatch } from "../../../api";
+import { ApiError, useGetMatch } from "../../../api";
+import ErrorComponent from "../../Error";
 import ChartHeader from "../../Charts/ChartHeader";
 import ChartNotAvailable from "../../Charts/ChartNotAvailable";
 import GoldAdvantage from "../../Charts/GoldAdvantage";
@@ -15,6 +16,7 @@ import PlayerMatchInfo from "../../Players";
 import Benchmark from "../../Players/Benchmark";
 import MatchIdNotFound from "../../Utilility/MatchIdNotFound";
 import MatchLoading from "../../Utilility/MatchLoading";
+import Divider from "../../Utilility/Divider";
 
 const MatchBreakdown = () => {
   const { id } = useParams();
@@ -75,7 +77,7 @@ const MatchBreakdown = () => {
                     isRadiantWin={match.radiant_win}
                     teamName={
                       match.radiant_team?.name ?? (
-                        <span className="text-xs text-gray-400">Radiant</span>
+                        <span className="text-xs text-muted-foreground">Radiant</span>
                       )
                     }
                     score={match.radiant_score ?? 0}
@@ -97,7 +99,7 @@ const MatchBreakdown = () => {
                   isRadiantWin={!match.radiant_win ? true : false}
                   teamName={
                     match.dire_team?.name ?? (
-                      <span className="text-xs text-gray-400">Dire</span>
+                      <span className="text-xs text-muted-foreground">Dire</span>
                     )
                   }
                   score={match.dire_score ?? 0}
@@ -163,7 +165,7 @@ const MatchBreakdown = () => {
               ) : (
                 <ChartNotAvailable />
               )}
-              <div className=" divider px-4">Benchmarks</div>
+              <Divider className="px-4">Benchmarks</Divider>
               <BenchmarkLayout>
                 <Benchmark props={t(match.players, "kills", "Most Kills")} />
                 <Benchmark props={t(match.players, "deaths", "Most Deaths")} />
@@ -192,7 +194,11 @@ const MatchBreakdown = () => {
       );
     }
     case "error": {
-      return <MatchIdNotFound matchId={id ?? ""} />;
+      return error instanceof ApiError && error.status === 404 ? (
+        <MatchIdNotFound matchId={id ?? ""} />
+      ) : (
+        <ErrorComponent />
+      );
     }
     default: {
       return <MatchLoading />;
