@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { ExternalLink } from "lucide-react";
 import { getRankMedal } from "../../../utils/player";
 import rank0 from "../../assets/rank_icon_0.png";
@@ -71,6 +72,7 @@ const PlayerHeader = ({ player, wl }: Props) => {
             >
               Steam profile <ExternalLink className="size-3" />
             </a>
+            <Link to={`/compare?kind=players&a=${player.accountId}`} className="text-xs text-primary hover:underline">Compare player</Link>
           </div>
         </div>
 

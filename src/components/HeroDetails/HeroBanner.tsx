@@ -59,7 +59,7 @@ const HeroBanner = ({ hero }: { hero: THero }) => {
               </li>
             ))}
           </ul>
-          <Link
+          <div className="flex flex-wrap gap-2"><Link
             to={`/heroes/${hero.id}/breakdown`}
             className={buttonVariants({
               variant: "secondary",
@@ -67,7 +67,7 @@ const HeroBanner = ({ hero }: { hero: THero }) => {
             })}
           >
             Hero Benchmarks
-          </Link>
+          </Link><Link to={`/compare?kind=heroes&a=${hero.id}`} className={buttonVariants({ variant: "outline" })}>Compare hero</Link></div>
         </div>
       </div>
     </header>

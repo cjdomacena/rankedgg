@@ -7,8 +7,11 @@ import { getTeams, hasMatchEnded, isMatchParsed, isNumber, type MatchData } from
 import Overview from "./Overview";
 import Items from "./Items";
 import Charts from "./Charts";
+import Timeline, { ObjectiveSummary } from "./Timeline";
+import Vision from "./Vision";
+import FightImpact from "./FightImpact";
 
-const tabs = ["Overview", "Gold / XP", "Items"] as const;
+const tabs = ["Overview", "Gold / XP", "Items", "Timeline", "Vision", "Fight impact"] as const;
 type Tab = typeof tabs[number];
 
 function Team({ match, radiant }: { match: MatchData; radiant: boolean }) {
@@ -58,14 +61,15 @@ export default function MatchDetails({ match, id, backTo }: { match: MatchData; 
       </div>
       <div className="flex min-w-0 items-center justify-center gap-2 bg-gradient-to-r from-emerald-500/10 via-transparent to-red-500/10 px-3 py-6 sm:gap-8 sm:px-8 sm:py-8"><Team match={match} radiant /><div className="shrink-0 text-center"><span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">vs</span>{winner ? <p className="mt-2 hidden text-xs text-muted-foreground sm:block">{winner} victory</p> : <p className="mt-2 hidden text-xs text-muted-foreground sm:block">Result unavailable</p>}</div><Team match={match} radiant={false} /></div>
       {winner && <p className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground sm:hidden">{winner} victory</p>}
+      <ObjectiveSummary match={match} />
     </header>
     {!parsed && <section role="status" className="rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 p-4"><h2 className="font-semibold text-amber-400">Not Yet Parsed</h2><p className="mt-1 text-sm text-muted-foreground">OpenDota has not parsed this match yet. Player statistics, charts and items may become available later.</p></section>}
     <div>
-      <div role="tablist" aria-label="Match comparison" className="mb-5 flex gap-1 rounded-xl border border-border bg-card p-1 sm:w-fit">
-        {tabs.map((item, index) => <button ref={(element) => { tabRefs.current[index] = element; }} key={item} id={`match-tab-${index}`} type="button" role="tab" aria-selected={tab === item} aria-controls="match-panel" tabIndex={tab === item ? 0 : -1} onKeyDown={(event) => onTabKey(event, index)} onClick={() => setTab(item)} className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring sm:flex-none sm:px-5 ${tab === item ? "bg-muted text-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}>{item}</button>)}
+      <div role="tablist" aria-label="Match comparison" className="mb-5 flex gap-1 overflow-x-auto rounded-xl border border-border bg-card p-1 sm:w-fit">
+        {tabs.map((item, index) => <button ref={(element) => { tabRefs.current[index] = element; }} key={item} id={`match-tab-${index}`} type="button" role="tab" aria-selected={tab === item} aria-controls="match-panel" tabIndex={tab === item ? 0 : -1} onKeyDown={(event) => onTabKey(event, index)} onClick={() => setTab(item)} className={`shrink-0 flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring sm:flex-none sm:px-5 ${tab === item ? "bg-muted text-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}>{item}</button>)}
       </div>
       <div id="match-panel" role="tabpanel" aria-labelledby={`match-tab-${tabs.indexOf(tab)}`} tabIndex={0} className="min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring">
-        {tab === "Overview" ? <Overview radiant={radiant} dire={dire} players={players} heroes={heroes} /> : tab === "Gold / XP" ? <Charts match={match} players={players} /> : <Items radiant={radiant} dire={dire} heroes={heroes} />}
+        {tab === "Overview" ? <Overview radiant={radiant} dire={dire} players={players} heroes={heroes} /> : tab === "Gold / XP" ? <Charts match={match} players={players} /> : tab === "Items" ? <Items radiant={radiant} dire={dire} heroes={heroes} /> : tab === "Timeline" ? <Timeline match={match} /> : tab === "Vision" ? <Vision players={players} heroes={heroes} /> : <FightImpact players={players} fights={match.teamfights} heroes={heroes} />}
       </div>
     </div>
   </main>;

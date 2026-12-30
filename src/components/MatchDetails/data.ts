@@ -15,6 +15,16 @@ export type MatchPlayer = {
   tower_damage?: number | null;
   gold_spent?: number | null;
   obs_placed?: number | null;
+  sen_placed?: number | null;
+  observer_kills?: number | null;
+  sentry_kills?: number | null;
+  observer_uses?: number | null;
+  sentry_uses?: number | null;
+  obs_log?: WardLog[] | null;
+  sen_log?: WardLog[] | null;
+  teamfight_participation?: number | null;
+  stuns?: number | null;
+  hero_healing?: number | null;
   gold_t?: (number | null)[] | null;
   xp_t?: (number | null)[] | null;
   item_0?: number | null;
@@ -28,6 +38,11 @@ export type MatchPlayer = {
   backpack_2?: number | null;
   item_neutral?: number | null;
 };
+
+export type WardLog = { time?: number; x?: number; y?: number };
+export type MatchObjective = { time?: number; type?: string; team?: number; key?: string; slot?: number; player_slot?: number; victim_player_slot?: number; unit?: string };
+export type FightPlayer = { deaths?: number; damage?: number; healing?: number; gold_delta?: number; xp_delta?: number; killed?: Record<string, number> };
+export type MatchTeamfight = { start?: number; end?: number; deaths?: number; players?: FightPlayer[] };
 
 type Team = { name?: string; tag?: string; logo_url?: string; team_id?: number };
 
@@ -49,6 +64,9 @@ export type MatchData = {
   start_time?: number | null;
   duration?: number | null;
   version?: number | null;
+  first_blood_time?: number | null;
+  objectives?: MatchObjective[] | null;
+  teamfights?: MatchTeamfight[] | null;
   od_data?: { has_parsed?: boolean } | null;
 };
 
