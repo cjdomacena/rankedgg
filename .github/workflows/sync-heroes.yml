@@ -1,0 +1,51 @@
+name: Sync Dota 2 heroes
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-sync the current patch (for silent hotfixes)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dota-heroes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check patch and sync heroes only when it changes
+        run: node scripts/sync-heroes.mjs
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+      - name: Commit updated hero data
+        id: commit
+        run: |
+          git add data/heroes.json data/hero-index.json CHANGELOG.md
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync Dota 2 hero data"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request a Netlify deploy
+        if: steps.commit.outputs.changed == 'true' && env.NETLIFY_BUILD_HOOK != ''
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: curl --fail --silent --show-error -X POST "$NETLIFY_BUILD_HOOK"

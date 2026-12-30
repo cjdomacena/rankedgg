@@ -3,9 +3,11 @@ import { useState, type ReactNode, type SubmitEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { getCdnUrl } from "../../utils";
 import { parseSearch } from "../../utils/player";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import PlayerSummary from "../components/Search/PlayerSummary";
+import { searchHeroes } from "../components/Search/heroSearch";
 import {
   getSearchErrorMessage,
   MIN_NAME_LENGTH,
@@ -29,9 +31,11 @@ const Message = ({ children }: { children: ReactNode }) => (
 const SearchForm = ({
   query,
   onSearch,
+  global,
 }: {
   query: string;
   onSearch: (value: string) => void;
+  global: boolean;
 }) => {
   const [value, setValue] = useState(query);
 
@@ -45,8 +49,8 @@ const SearchForm = ({
       <Input
         type="search"
         name="q"
-        aria-label="Player name or ID"
-        placeholder="Player name or ID…"
+        aria-label={global ? "Player, hero, or match ID" : "Player name or ID"}
+        placeholder={global ? "Player, hero, or match ID…" : "Player name or ID…"}
         className="h-10 min-w-0 flex-1"
         value={value}
         onChange={(e) => setValue(e.currentTarget.value)}
@@ -58,15 +62,16 @@ const SearchForm = ({
   );
 };
 
-const Results = ({ query }: { query: string }) => {
+const Results = ({ query, global }: { query: string; global: boolean }) => {
   const target = parseSearch(query);
   const name = target?.type === "name" ? target.query : "";
   const { data, error, isFetching, refetch } = usePlayerSearch(name);
   const [show, setShow] = useState(PAGE_SIZE);
+  const heroes = global && name.length >= MIN_NAME_LENGTH ? searchHeroes(name) : [];
 
   if (!target) {
     return (
-      <Message>Search by player name, match ID, account ID or SteamID64.</Message>
+      <Message>{global ? "Search by player name, hero name, match ID, account ID or SteamID64." : "Search by player name, match ID, account ID or SteamID64."}</Message>
     );
   }
   if (target.type !== "name") {
@@ -97,43 +102,40 @@ const Results = ({ query }: { query: string }) => {
   if (name.length < MIN_NAME_LENGTH) {
     return <Message>Type at least {MIN_NAME_LENGTH} characters.</Message>;
   }
-  if (isFetching) {
-    return (
-      <Message>
-        <LoaderCircle className="size-5 animate-spin" />
-        Searching players…
-      </Message>
-    );
-  }
-  if (error) {
-    return (
-      <Message>
-        <p>{getSearchErrorMessage(error)}</p>
-        <Button variant="outline" size="lg" onClick={() => refetch()}>
-          Retry search
-        </Button>
-      </Message>
-    );
-  }
-  // not fetched yet, e.g. while offline
-  if (!data) return <Message>Waiting for a connection…</Message>;
-  if (!data.length) return <Message>No players found for “{name}”.</Message>;
 
   return (
     <>
-      <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-        {data.slice(0, show).map((player) => (
-          <li key={player.account_id}>
-            <Link
-              to={`/players/${player.account_id}`}
-              className="flex items-center gap-3 px-4 py-3 outline-none hover:bg-muted focus-visible:bg-muted"
-            >
-              <PlayerSummary player={player} />
+      {heroes.length > 0 && <section aria-labelledby="hero-search-results" className="space-y-2">
+        <h2 id="hero-search-results" className="text-lg font-semibold">Heroes</h2>
+        <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+          {heroes.map((hero) => <li key={hero.id}>
+            <Link to={`/heroes/${hero.id}`} className="flex items-center gap-3 px-4 py-3 outline-none hover:bg-muted focus-visible:bg-muted">
+              <img src={getCdnUrl(hero.icon)} alt="" className="size-9 rounded-full" />
+              <span className="font-medium">{hero.localized_name}</span>
             </Link>
-          </li>
-        ))}
-      </ul>
-      {show < data.length ? (
+          </li>)}
+        </ul>
+      </section>}
+      <section aria-labelledby={global ? "player-search-results" : undefined} aria-label={global ? undefined : "Players"} className="space-y-2">
+        {global && <h2 id="player-search-results" className="text-lg font-semibold">Players</h2>}
+        {isFetching ? <Message><LoaderCircle className="size-5 animate-spin" />Searching players…</Message>
+          : error ? <Message><p>{getSearchErrorMessage(error)}</p><Button variant="outline" size="lg" onClick={() => refetch()}>Retry search</Button></Message>
+          : !data ? <Message>Waiting for a connection…</Message>
+          : !data.length ? <Message>No players found for “{name}”.</Message>
+          : <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+            {data.slice(0, show).map((player) => (
+              <li key={player.account_id}>
+                <Link
+                  to={`/players/${player.account_id}`}
+                  className="flex items-center gap-3 px-4 py-3 outline-none hover:bg-muted focus-visible:bg-muted"
+                >
+                  <PlayerSummary player={player} />
+                </Link>
+              </li>
+            ))}
+          </ul>}
+      </section>
+      {data && show < data.length ? (
         <Button
           variant="outline"
           size="lg"
@@ -147,7 +149,7 @@ const Results = ({ query }: { query: string }) => {
   );
 };
 
-const PlayerSearch = () => {
+const PlayerSearch = ({ global = false }: { global?: boolean }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const hydrated = useHydrated();
   // the server-rendered shell is the same for every query
@@ -156,13 +158,17 @@ const PlayerSearch = () => {
   return (
     <PrimaryLayout>
       <div className="container mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
-        <h1 className="text-2xl font-black">Player search</h1>
+        <div className="space-y-2">
+          <h1 className="text-2xl font-black">{global ? "Search" : "Player search"}</h1>
+          {global && <p className="text-sm text-muted-foreground">Find Dota 2 players, heroes, and matches in one place.</p>}
+        </div>
         <SearchForm
           key={`form-${query}`}
           query={query}
           onSearch={(value) => setSearchParams(value ? { q: value } : {})}
+          global={global}
         />
-        <Results key={`results-${query}`} query={query} />
+        <Results key={`results-${query}`} query={query} global={global} />
       </div>
     </PrimaryLayout>
   );

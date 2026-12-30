@@ -15,6 +15,7 @@ export default [
   route("draft", "pages/Draft.tsx"),
   route("items", "pages/Items.tsx"),
   route("compare", "pages/Compare.tsx"),
+  route("search", "pages/Search.tsx"),
   ...prefix("heroes", [
     index("routes/heroes-redirect.ts"),
     route("all", "pages/AllHeroes.tsx"),

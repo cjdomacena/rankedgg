@@ -128,7 +128,7 @@ const PaletteContent = ({ inputRef, onSelect }: ContentProps) => {
         ))}
         <CommandItem
           value="see-all"
-          onSelect={() => onSelect(`/players?q=${encodeURIComponent(name)}`)}
+          onSelect={() => onSelect(`/search?q=${encodeURIComponent(name)}`)}
         >
           <Search />
           <span className="truncate">See all results for “{name}”</span>
@@ -149,6 +149,12 @@ const PaletteContent = ({ inputRef, onSelect }: ContentProps) => {
       />
       <CommandList className="max-h-[min(24rem,60dvh)]">
         {renderResults()}
+        <CommandGroup heading="More">
+          <CommandItem value="search-page" onSelect={() => onSelect(input.trim() ? `/search?q=${encodeURIComponent(input.trim())}` : "/search")}>
+            <Search />
+            <span className="truncate">{input.trim() ? `Open full search for “${input.trim()}”` : "Open search page"}</span>
+          </CommandItem>
+        </CommandGroup>
       </CommandList>
     </Command>
   );

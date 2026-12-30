@@ -4,10 +4,12 @@
 * Matchup explorer
 
 ## Description
-This is an open source project that uses [Open Dota API]("https://docs.opendota.com/").
+This is an open-source Dota 2 stats project that uses the [OpenDota API](https://docs.opendota.com/).
+
+Yes, this project is vibe coded. Contributions, reviews, and reality checks are welcome.
 
 ## Getting Started
-- Clone the repo using `gh repo clone cjdomacena/dotabuffer` or `git clone git@github.com:cjdomacena/rankedgg.git`
+- Clone the repo using `gh repo clone cjdomacena/rankedgg` or `git clone git@github.com:cjdomacena/rankedgg.git`
 
 ### Installing Dependencies
 
@@ -28,12 +30,23 @@ An uncached player page makes several OpenDota requests, so set `OPENDOTA_API_KE
 
 `/draft` (hero counter suggestions, using pro matches from the past year, with a lane map) and `/items` (item explorer) are server rendered too. The map in `public/images/dota_map.webp` is the patch 7.40 minimap from [odota/web](https://github.com/odota/web); Dota 2 artwork belongs to Valve.
 
+`/search` finds players, heroes, and matches. `/players?q=...` remains available for player searches.
+
+### Hero data and patches
+
+Hero stats, abilities, and talents are stored in `data/heroes.json`; `data/hero-index.json` provides a smaller copy for browser components. The GitHub Actions workflow checks Valve's patch list daily at 06:00 UTC, but downloads and commits hero data only when a new patch appears. The hero list and hero detail pages show the stored patch and update date. Live win rates and match data still come from OpenDota.
+
+Run `npm run sync:heroes` to check and sync locally, or `FORCE=1 npm run sync:heroes` to refresh silent hotfixes. See [the contributing guide](./CONTRIBUTING.md) for the workflow and Netlify setup, and [CHANGELOG.md](./CHANGELOG.md) for project and patch updates.
+
 ### Run Project
 
 * `npm run dev` or `npm run dev -- --host`
 
-### Feature Request or Issues
-* If you have encoutered any issues or want to request additional features, please create a ticket [here](https://github.com/cjdomacena/dotabuffer/issues). Thanks!!
+### Feature requests and issues
+
+- [File a bug or request a feature on GitHub](https://github.com/cjdomacena/rankedgg/issues/new/choose).
+- [Browse existing issues](https://github.com/cjdomacena/rankedgg/issues).
+- [Read the contributing guide](./CONTRIBUTING.md).
 
 ## License
 

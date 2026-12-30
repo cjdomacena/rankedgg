@@ -46,7 +46,9 @@ const Compare = ({ loaderData }: Route.ComponentProps) => {
   const [params, setParams] = useSearchParams();
   const [copyStatus, setCopyStatus] = useState("");
   const { state, options } = loaderData;
-  const { kind, a, b, level } = state;
+  const { kind, a, b } = state;
+  // The loader skips level-only changes; the URL is the live source for the slider.
+  const { level } = compareState(params);
   const heroA = "heroA" in loaderData ? loaderData.heroA : undefined;
   const heroB = "heroB" in loaderData ? loaderData.heroB : undefined;
   const itemA = "itemA" in loaderData ? loaderData.itemA : undefined;

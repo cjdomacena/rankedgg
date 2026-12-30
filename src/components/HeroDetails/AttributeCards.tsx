@@ -1,5 +1,6 @@
 import { getAbilityImage } from "../../../utils";
 import { Attributes, type THero } from "../../types";
+import Bar3D from "../Charts/Bar3D";
 import Section from "./Section";
 import { ATTRIBUTE_COLORS, type THeroLevelStats } from "./stats";
 
@@ -7,14 +8,22 @@ type Props = {
   hero: THero;
   stats: THeroLevelStats;
   maxStats: THeroLevelStats;
+  level: number;
 };
 
-const AttributeCards = ({ hero, stats, maxStats }: Props) => {
+const AttributeCards = ({ hero, stats, maxStats, level }: Props) => {
   // shared scale so the three bars are comparable
   const scale = Math.max(maxStats.str, maxStats.agi, maxStats.int);
 
   return (
     <Section title="Attributes">
+      <div className="mb-4">
+        <Bar3D title={`Attributes at level ${level}; 3D bars share the level 30 scale`} max={scale} items={([
+          { id: "str", label: "Strength" },
+          { id: "agi", label: "Agility" },
+          { id: "int", label: "Intelligence" },
+        ] as const).map((item) => ({ ...item, value: stats[item.id], color: ATTRIBUTE_COLORS[item.id] }))} />
+      </div>
       <ul className="space-y-3">
         {(["str", "agi", "int"] as const).map((key) => {
           const primary =
@@ -51,15 +60,6 @@ const AttributeCards = ({ hero, stats, maxStats }: Props) => {
                       +{hero[`${key}_gain`]} / lvl
                     </span>
                   </span>
-                </div>
-                <div className="mt-1 h-2 rounded-full bg-muted" aria-hidden>
-                  <div
-                    className="h-full rounded-full transition-[width]"
-                    style={{
-                      width: `${(stats[key] / scale) * 100}%`,
-                      backgroundColor: color,
-                    }}
-                  />
                 </div>
               </div>
             </li>

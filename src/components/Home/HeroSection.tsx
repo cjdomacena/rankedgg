@@ -24,6 +24,7 @@ const HeroSection = () => (
       </p>
       <div className="mt-8 w-full max-w-md">
         <SearchTrigger variant="hero" />
+        <Link to="/search" className="mt-3 inline-block text-sm text-primary hover:underline">Open search page</Link>
       </div>
       <nav
         aria-label="Quick links"

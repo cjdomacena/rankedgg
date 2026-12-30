@@ -18,6 +18,7 @@ export const NAV_GROUPS = [
 ];
 
 export const SINGLE_LINKS = [
+  { text: "Search", path: "/search" },
   { text: "Draft", path: "/draft" },
   { text: "Items", path: "/items" },
   { text: "Compare", path: "/compare" },

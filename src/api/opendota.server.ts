@@ -1,5 +1,7 @@
 import { data, type HeadersArgs } from "react-router";
 import type { THero } from "../types";
+import type { TAbility, TTalentTier } from "../components/HeroDetails/data";
+import heroData from "../../data/heroes.json";
 import { BASE_URL, fetchJson } from "./fetch";
 
 export const HOUR = 60 * 60;
@@ -41,8 +43,25 @@ export const getOpenDota = <T>(path: string): Promise<T> => {
 
 export type THeroConstant = THero & { localized_name: string };
 
-export const getHeroes = () =>
-  getOpenDota<Record<string, THeroConstant>>("/constants/heroes");
+const heroes = Object.fromEntries(
+  Object.values(heroData.heroes).map(({ hero }) => [
+    hero.id,
+    { ...hero, primary_attr: hero.primary_attr as THero["primary_attr"] },
+  ])
+) satisfies Record<string, THeroConstant>;
+const detailsById: Record<string, { abilities: TAbility[]; talentTiers: TTalentTier[] }> = Object.fromEntries(
+  Object.entries(heroData.heroes).map(([id, entry]) => [id, entry.details])
+);
+
+export const getHeroPatch = () => ({
+  patch: heroData.patch,
+  updatedAt: heroData.updatedAt,
+});
+
+export const getHeroes = async (): Promise<Record<string, THeroConstant>> => heroes;
+
+export const getHeroDetails = (id: number): { abilities: TAbility[]; talentTiers: TTalentTier[] } =>
+  detailsById[id];
 
 export const getHero = async (id: string) => {
   const heroes = await getHeroes();

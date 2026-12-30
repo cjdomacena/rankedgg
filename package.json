@@ -10,7 +10,9 @@
     "dev": "react-router dev",
     "build": "react-router typegen && tsc -p tsconfig.json && tsc -p tsconfig.node.json && react-router build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run && npm run test:sync",
+    "test:sync": "node --test scripts/sync-heroes.check.mjs",
+    "sync:heroes": "node scripts/sync-heroes.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

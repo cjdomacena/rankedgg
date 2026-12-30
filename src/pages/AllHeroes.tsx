@@ -4,6 +4,7 @@ import { getAbilityImage } from "../../utils";
 import {
   cacheHeaders,
   DAY,
+  getHeroPatch,
   getHeroes,
   loaderCacheHeaders,
 } from "../api/opendota.server";
@@ -36,7 +37,7 @@ export const loader = async () => {
       })
     )
     .sort((a, b) => a.localized_name.localeCompare(b.localized_name, "en"));
-  return data({ heroes }, { headers: cacheHeaders(DAY) });
+  return data({ heroes, patch: getHeroPatch() }, { headers: cacheHeaders(DAY) });
 };
 
 export const headers = loaderCacheHeaders;
@@ -44,7 +45,7 @@ export const headers = loaderCacheHeaders;
 export const meta = () => [{ title: "All Heroes | RankedGG" }];
 
 const AllHeroes = ({ loaderData }: Route.ComponentProps) => {
-  const { heroes } = loaderData;
+  const { heroes, patch } = loaderData;
   const [filters, setFilters] = useState<TFilters>(EMPTY_FILTERS);
 
   const roles = [...new Set(heroes.flatMap((hero) => hero.roles))].sort();
@@ -87,6 +88,9 @@ const AllHeroes = ({ loaderData }: Route.ComponentProps) => {
             Showing {resultCount} of {heroes.length} heroes
           </p>
         </div>
+        <p className="text-sm text-muted-foreground">
+          Hero data: <a className="font-medium text-primary hover:underline" href={`https://www.dota2.com/patches/${patch.patch}`}>Patch {patch.patch}</a> · Updated <time dateTime={patch.updatedAt}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(patch.updatedAt))}</time> UTC
+        </p>
 
         <HeroFilters
           filters={filters}

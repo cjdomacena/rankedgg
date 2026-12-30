@@ -2,6 +2,7 @@ import { filterTeams, setHeroIcons } from "./../../utils/index";
 import type { THero, TTeam } from "./../types/index";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, BASE_URL, fetchJson } from "./fetch";
+import heroIndex from "../../data/hero-index.json";
 
 export { ApiError };
 
@@ -16,15 +17,19 @@ const queryConfig = {
 
 type HeroConstants = Record<string, THero & { localized_name: string }>;
 
+const initialHeroes: HeroConstants = Object.fromEntries(
+  Object.values(heroIndex.heroes).map((hero) => [
+    hero.id,
+    { ...hero, primary_attr: hero.primary_attr as THero["primary_attr"] },
+  ])
+);
+
 const heroesQuery = {
   ...queryConfig,
-  queryKey: ["initialHeroes"],
+  queryKey: ["initialHeroes", heroIndex.patch],
   queryFn: async () => {
-    const heroes = await fetchJson<HeroConstants>(
-      `${BASE_URL}/constants/heroes`
-    );
-    setHeroIcons(heroes);
-    return heroes;
+    setHeroIcons(initialHeroes);
+    return initialHeroes;
   },
 };
 

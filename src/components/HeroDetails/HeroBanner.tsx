@@ -6,7 +6,7 @@ import { getAbilityImage, getImageUrl } from "../../../utils";
 import { Attributes, type THero } from "../../types";
 import { ATTRIBUTE_COLORS } from "./stats";
 
-const HeroBanner = ({ hero }: { hero: THero }) => {
+const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; updatedAt: string } }) => {
   const color = ATTRIBUTE_COLORS[hero.primary_attr];
   const attribute = Attributes[hero.primary_attr];
   const AttackIcon = hero.attack_type === "Ranged" ? TbBow : TbSwords;
@@ -39,6 +39,7 @@ const HeroBanner = ({ hero }: { hero: THero }) => {
           <h1 className="text-3xl font-bold tracking-wide sm:text-4xl">
             {hero.localized_name}
           </h1>
+          <p className="text-xs text-muted-foreground">Hero data: <a className="font-medium text-primary hover:underline" href={`https://www.dota2.com/patches/${patch.patch}`}>Patch {patch.patch}</a> · Updated <time dateTime={patch.updatedAt}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(patch.updatedAt))}</time> UTC</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold">
             <span
               className="flex items-center gap-2 rounded-full border bg-background/70 py-1 pr-3 pl-1"

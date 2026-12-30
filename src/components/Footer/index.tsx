@@ -23,6 +23,11 @@ const Footer = () => {
               OpenDota's API
             </a>
           </p>
+          <p>
+            <a href="https://github.com/cjdomacena/rankedgg/issues/new/choose" className="underline">Report a bug or request a feature</a>
+            {" · "}
+            <a href="https://github.com/cjdomacena/rankedgg/blob/master/CONTRIBUTING.md" className="underline">Contribute on GitHub</a>
+          </p>
         </div>
       </div>
     </footer>

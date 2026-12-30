@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { getImageUrl } from "../../../utils";
 import { formatNumber, getHighlight, getPlayerName, hasPlayerStats, type MatchPlayer } from "./data";
+import MatchStats from "./MatchStats";
 
 const stats = [
   { title: "Most kills", field: "kills" },
@@ -56,6 +57,7 @@ export function TeamPlayers({ title, players, radiant, heroes }: { title: string
 export default function Overview({ radiant, dire, players, heroes }: { radiant: MatchPlayer[]; dire: MatchPlayer[]; players: MatchPlayer[]; heroes?: Record<string, { localized_name?: string; name: string }> }) {
   return (
     <div className="space-y-6">
+      <MatchStats players={players} heroes={heroes} />
       <div className="grid min-w-0 gap-4 xl:grid-cols-2"><TeamPlayers title="Radiant" players={radiant} radiant heroes={heroes} /><TeamPlayers title="Dire" players={dire} radiant={false} heroes={heroes} /></div>
       <section aria-labelledby="match-highs">
         <div className="mb-3"><h3 id="match-highs" className="text-lg font-semibold">Match highs</h3><p className="text-xs text-muted-foreground">Standout performances across both teams.</p></div>
