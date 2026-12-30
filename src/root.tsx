@@ -13,9 +13,9 @@ import {
 } from "react-router";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorComponent from "./components/Error";
+import NotFound from "./components/Error/NotFound";
 import Footer from "./components/Footer";
 import Nav from "./components/navigation/Nav";
-import PageNotFound from "./pages/404";
 import "./index.css";
 
 export const meta = () => [{ title: "RankedGG" }];
@@ -88,7 +88,7 @@ export function ErrorBoundary() {
 
   if (isNotFound) {
     return (
-      <PageNotFound
+      <NotFound
         message={typeof error.data === "string" ? error.data : undefined}
       />
     );

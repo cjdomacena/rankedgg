@@ -18,7 +18,11 @@ This is an open source project that uses [Open Dota API]("https://docs.opendota.
 ### Environment Variables
 
 * Optional: copy `.env.example` to `.env` to change `VITE_IMAGE_CDN`, the base URL for images. Defaults to `https://cdn.cloudflare.steamstatic.com`
+* Optional: `OPENDOTA_API_KEY` raises OpenDota's rate limit for server rendered pages. It is read by the server only; on Netlify set it in the site's environment variables, and locally export it in your shell
 
+### Rendering and caching
+
+The home page and `/heroes/*` are server rendered and cached by Netlify's CDN, then refreshed in the background (ISR): home every 10 minutes, trending and hero breakdowns hourly, the hero list and hero pages daily. Other pages fetch their data in the browser.
 
 ### Run Project
 
