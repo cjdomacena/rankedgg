@@ -2,18 +2,20 @@ import { Progress } from "@/components/ui/progress";
 import HeroIcon from "../HeroIcon";
 import { getHeroTooltipData } from "../HeroTooltip";
 import type { TMatchup } from "../../../types";
+import { cn } from "@/lib/utils";
 
 type Props = {
   hero: TMatchup & { info?: { localized_name?: string; icon: string } };
   max?: number;
+  variant?: "card" | "row";
 };
 
-const HeroMatchupCard = ({ hero, max }: Props) => {
+const HeroMatchupCard = ({ hero, max, variant = "card" }: Props) => {
   const name = getHeroTooltipData(hero.hero_id, hero.info)?.name ?? "Unknown hero";
   const rate = hero.games_played ? `${(hero.wins / hero.games_played * 100).toFixed(1)}%` : "—";
   return (
     <div
-      className="flex w-full min-w-0 items-center gap-2 rounded-lg border bg-background/40 p-2"
+      className={cn("flex w-full min-w-0 items-center gap-2", variant === "row" ? "py-3" : "rounded-lg border bg-background/40 p-2")}
       key={hero.hero_id}
     >
       <HeroIcon heroIndex={hero.hero_id} info={hero.info} isRadiant={true} className="size-8" />

@@ -1,8 +1,7 @@
-import { useRef, useState, type KeyboardEvent } from "react";
-import { data, Link, useSearchParams } from "react-router";
+import { Suspense, useRef, useState, type KeyboardEvent } from "react";
+import { Await, data, Link, useSearchParams } from "react-router";
 import {
   cacheHeaders,
-  DAY,
   getHero,
   getHeroDetails,
   getHeroPatch,
@@ -16,6 +15,7 @@ import HeroOverviewStrip from "../components/HeroDetails/HeroOverviewStrip";
 import LevelControl from "../components/HeroDetails/LevelControl";
 import { getHeroStats } from "../components/HeroDetails/stats";
 import HeroGuideContent from "../components/Guides/HeroGuideContent";
+import HeroGuidePreview from "../components/Guides/HeroGuidePreview";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import {
   Breadcrumb,
@@ -35,29 +35,26 @@ export const getHeroTab = (params: URLSearchParams): HeroTab => params.get("tab"
 export const loader = async ({ params, request }: Route.LoaderArgs) => {
   const { hero } = await getHero(params.id);
   const tab = getHeroTab(new URL(request.url).searchParams);
-  let guide: Awaited<ReturnType<typeof getHeroGuideData>> | null = null;
-  if (tab === "guide") {
-    try {
-      guide = await getHeroGuideData(hero.id, hero.name);
-    } catch (error) {
-      console.warn(`Hero guide unavailable for ${hero.id}:`, error);
-    }
-  }
+  const guide = getHeroGuideData(hero.id, hero.name).catch((error: unknown) => {
+    console.warn(`Hero guide unavailable for ${hero.id}:`, error);
+    return null;
+  });
+  const resolvedGuide = tab === "guide" ? await guide : guide;
   return data(
     {
       hero,
       patch: getHeroPatch(),
-      guide,
+      guide: resolvedGuide,
       ...getHeroDetails(hero.id),
     },
-    { headers: tab === "guide" && !guide ? { "Cache-Control": "no-store" } : cacheHeaders(tab === "guide" ? HOUR : DAY) }
+    { headers: tab === "guide" && !resolvedGuide ? { "Cache-Control": "no-store" } : cacheHeaders(HOUR) }
   );
 };
 
 export const headers = loaderCacheHeaders;
 
-export const meta = ({ loaderData }: Route.MetaArgs) => [
-  { title: `${loaderData?.hero.localized_name ?? "Hero"}${loaderData?.guide ? " Guide" : ""} | RankedGG` },
+export const meta = ({ loaderData, location }: Route.MetaArgs) => [
+  { title: `${loaderData?.hero.localized_name ?? "Hero"}${getHeroTab(new URLSearchParams(location.search)) === "guide" ? " Guide" : ""} | RankedGG` },
 ];
 
 const HeroView = ({
@@ -120,8 +117,13 @@ const HeroView = ({
           {tab === "overview" ? <>
             <LevelControl level={level} onChange={setLevel} />
             <HeroOverviewStrip hero={hero} stats={stats} talents={talentTiers} level={level} />
+            <Suspense fallback={<p role="status" className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Loading recommended build and skill order…</p>}>
+              <Await resolve={guide} errorElement={<p role="status" className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Recommended build and skill order are unavailable right now.</p>}>
+                {(resolved) => <HeroGuidePreview hero={hero} guide={resolved} abilities={abilities} />}
+              </Await>
+            </Suspense>
             <div id="hero-abilities" className="scroll-mt-20"><AbilityPanel heroName={hero.name} abilities={abilities} selectedKey={selectedAbility} onSelect={setSelectedAbility} /></div>
-          </> : guide ? <HeroGuideContent hero={hero} guide={guide} abilities={abilities} /> : <p role="status" className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">Guide data is unavailable right now. Please try again later.</p>}
+          </> : <Suspense fallback={<p role="status" className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">Loading hero guide…</p>}><Await resolve={guide} errorElement={<p role="status" className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">Guide data is unavailable right now. Please try again later.</p>}>{(resolved) => resolved ? <HeroGuideContent hero={hero} guide={resolved} abilities={abilities} /> : <p role="status" className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">Guide data is unavailable right now. Please try again later.</p>}</Await></Suspense>}
         </div>
       </div>
     </PrimaryLayout>

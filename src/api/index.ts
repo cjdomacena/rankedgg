@@ -1,8 +1,9 @@
-import { filterTeams, setHeroIcons } from "./../../utils/index";
+import { setHeroIcons } from "./../../utils/index";
 import type { THero, TTeam } from "./../types/index";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, BASE_URL, fetchJson } from "./fetch";
 import heroIndex from "../../data/hero-index.json";
+import type { TeamSearchResult } from "./team-search.server";
 
 export { ApiError };
 
@@ -97,8 +98,23 @@ export const useGetTeams = () => {
   return useQuery({
     ...queryConfig,
     queryKey: ["teams"],
-    queryFn: () => fetchJson(`${BASE_URL}/teams`),
-    select: filterTeams,
+    queryFn: () => fetchJson<TTeam[]>(`${BASE_URL}/teams`),
+  });
+};
+
+export const useTeamSearch = (query: string) => {
+  const text = query.trim();
+  return useQuery({
+    queryKey: ["team-search", text],
+    queryFn: async ({ signal }) => {
+      const response = await fetch(`/api/team-search?${new URLSearchParams({ q: text })}`, { signal });
+      if (!response.ok) throw new ApiError(response.status);
+      return (await response.json()) as TeamSearchResult[];
+    },
+    enabled: text.length >= 2 || /^\d$/.test(text),
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+    retry: false,
   });
 };
 

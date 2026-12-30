@@ -16,6 +16,7 @@ export default [
   route("items", "pages/Items.tsx"),
   route("compare", "pages/Compare.tsx"),
   route("search", "pages/Search.tsx"),
+  route("api/team-search", "routes/team-search.ts"),
   route("guides", "routes/guide-redirect.ts", { id: "guides-redirect" }),
   ...prefix("heroes", [
     index("routes/heroes-redirect.ts"),

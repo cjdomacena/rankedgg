@@ -1,235 +1,113 @@
-import { useEffect, useId, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
-import {
-  ApiError,
-  useGetPlayers,
-  useGetTeam,
-  useGetTeamHeroes,
-} from "../api";
-import ErrorComponent from "../components/Error";
+import { useState } from "react";
+import { Link, Navigate, useParams } from "react-router";
+import { FiArrowLeft, FiRefreshCw, FiUsers } from "react-icons/fi";
+import { useGetPlayers, useGetTeam, useGetTeamHeroes } from "../api";
+import type { TMatchup, TPlayers, TTeam } from "../types";
 import HeroMatchupCard from "../components/Heroes/Matchups/HeroMatchupCard";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import PlayerCard from "../components/Players/PlayerCard";
 import PlayerCardLoading from "../components/Players/PlayerCardLoading";
-import TeamCard from "../components/Teams/TeamCard";
-import FilterWinsAndGames from "../components/Utilility/FilterWinsAndGames";
-import TeamLoading from "../components/Utilility/TeamLoading";
-import { TPlayers, TTeam } from "./../types";
-import TeamMatches from "./TeamMatches";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import TeamHeader from "../components/TeamDetail/TeamHeader";
+import { isNotFound, teamName, teamRecords } from "../components/TeamDetail/data";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
-import Divider from "../components/Utilility/Divider";
+import TeamMatches from "./TeamMatches";
 
-type Props = {};
+type QueryResult = { data?: unknown; error?: Error | null; isPending?: boolean; status?: string; refetch?: () => unknown };
 
-const Team = (props: Props) => {
+type DetailProps = {
+  id: number;
+  team: QueryResult;
+  players: QueryResult;
+  heroes: QueryResult;
+};
+
+const Empty = ({ children }: { children: string }) => <p className="border-y border-border/60 py-5 text-center text-sm text-muted-foreground">{children}</p>;
+
+const Unavailable = ({ name, retry }: { name: string; retry?: () => unknown }) => <div className="flex flex-col items-center gap-3 border-y border-border/60 py-5 text-center"><p className="text-sm text-muted-foreground">Couldn’t load {name}. Please try again.</p>{retry && <Button variant="outline" size="sm" onClick={() => retry()}><FiRefreshCw aria-hidden="true" />Try again</Button>}</div>;
+
+const isLoading = (query: QueryResult) => query.status ? query.status === "pending" : query.isPending === true || (query.data === undefined && !query.error);
+const isEmpty = (value: unknown) => value === null || (typeof value === "object" && value !== null && "error" in value) || (Array.isArray(value) && value.length === 0);
+const getTeam = (value: unknown): TTeam | undefined => {
+  if (isEmpty(value) || typeof value !== "object" || value === null || Array.isArray(value)) return;
+  const team = value as TTeam;
+  return Number(team.team_id) > 0 ? team : undefined;
+};
+
+const HeroStats = ({ heroes }: { heroes: TMatchup[] }) => {
+  const [wins, setWins] = useState("");
+  const [games, setGames] = useState("");
+  const maxWins = Math.max(0, ...heroes.map((hero) => hero.wins ?? 0));
+  const maxGames = Math.max(0, ...heroes.map((hero) => hero.games_played ?? 0));
+  const minWins = Number(wins) || 0;
+  const minGames = Number(games) || 0;
+  const filtered = heroes.filter((hero) => (hero.wins ?? 0) >= minWins && (hero.games_played ?? 0) >= minGames);
+
+  return <>
+    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <label className="flex flex-1 flex-col gap-1.5 text-xs font-medium text-muted-foreground">Minimum wins<Input type="number" min={0} max={maxWins} value={wins} placeholder="No minimum" onChange={(event) => setWins(event.target.value)} /></label>
+      <label className="flex flex-1 flex-col gap-1.5 text-xs font-medium text-muted-foreground">Minimum games<Input type="number" min={0} max={maxGames} value={games} placeholder="No minimum" onChange={(event) => setGames(event.target.value)} /></label>
+      {(wins || games) && <Button variant="ghost" size="sm" onClick={() => { setWins(""); setGames(""); }}>Clear filters</Button>}
+    </div>
+    {filtered.length ? <div className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((hero) => <div key={hero.hero_id} className="border-b border-border/60"><HeroMatchupCard hero={hero} variant="row" /></div>)}</div> : <Empty>No heroes match these filters.</Empty>}
+  </>;
+};
+
+export const TeamDetail = ({ id, team, players, heroes }: DetailProps) => {
+  const [interval, setInterval] = useState(1);
+  const teamData = getTeam(team.data);
+  const roster = teamRecords<TPlayers>(players.data);
+  const heroData = teamRecords<TMatchup>(heroes.data);
+  const current = roster.filter((player) => player.is_current_team_member);
+  const former = roster.filter((player) => !player.is_current_team_member);
+  const maxWins = Math.max(0, ...roster.map((player) => player.wins ?? 0));
+  const playerSection = (list: TPlayers[], empty: string) => {
+    if (!list.length) return <Empty>{empty}</Empty>;
+    return <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{list.map((player, index) => <li key={player.account_id ?? index} className="border-b border-border/60"><PlayerCard player={player} max={maxWins || 1} variant="row" /></li>)}</ul>;
+  };
+
+  if (team.error && isNotFound(team.error) || !isLoading(team) && !teamData && !team.error) return <Navigate to="/error/team-not-found" replace />;
+
+  return <PrimaryLayout><div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Link to="/" className="hover:text-foreground">Home</Link><span aria-hidden="true">/</span><Link to="/teams" className="hover:text-foreground">Teams</Link><span aria-hidden="true">/</span><span className="font-semibold text-foreground">{teamData ? teamName(teamData) : "Team"}</span></nav>
+    {isLoading(team) ? <div role="status" aria-label="Loading team" className="border-b border-border py-6"><Skeleton className="mb-5 size-20 rounded-xl" /><Skeleton className="mb-3 h-8 w-48" /><Skeleton className="h-20 w-full" /></div> : team.error ? <Unavailable name="this team" retry={team.refetch} /> : teamData ? <>
+      <TeamHeader team={teamData} />
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start">
+        <section aria-labelledby="team-matches" className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="team-matches" className="text-xl font-bold tracking-tight">Recent matches</h2><p className="text-xs text-muted-foreground">Professional matches and opponents.</p></div><label className="flex items-center gap-2 text-xs text-muted-foreground">Match interval<NativeSelect value={interval} onChange={(event) => setInterval(Number(event.target.value))}>{[1, 2, 3, 4, 5, 6].map((month) => <NativeSelectOption key={month} value={month}>{month} {month === 1 ? "month" : "months"}</NativeSelectOption>)}</NativeSelect></label></div>
+          <div className="grid gap-3"><TeamMatches id={id} interval={interval} /></div>
+        </section>
+        <section aria-labelledby="team-roster" className="min-w-0 space-y-5">
+          <div><h2 id="team-roster" className="flex items-center gap-2 text-xl font-bold tracking-tight"><FiUsers aria-hidden="true" className="size-5 text-primary" />Roster</h2><p className="text-xs text-muted-foreground">Current and former team members.</p></div>
+          {isLoading(players) ? <div role="status" aria-label="Loading roster" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{Array.from({ length: 3 }, (_, index) => <PlayerCardLoading key={index} />)}</div> : players.error && !isNotFound(players.error) ? <Unavailable name="the roster" retry={players.refetch} /> : <>
+            <div className="space-y-3"><h3 className="text-sm font-semibold">Active players <span className="text-muted-foreground">({current.length})</span></h3>{playerSection(current, "No active players are listed for this team.")}</div>
+            <div className="space-y-3"><h3 className="text-sm font-semibold">Former players <span className="text-muted-foreground">({former.length})</span></h3>{playerSection(former, "No former players are listed for this team.")}</div>
+          </>}
+        </section>
+      </div>
+      <section aria-labelledby="team-heroes" className="space-y-4">
+        <div><h2 id="team-heroes" className="text-xl font-bold tracking-tight">Hero stats</h2><p className="text-xs text-muted-foreground">Wins and games played by hero.</p></div>
+        {isLoading(heroes) ? <div role="status" aria-label="Loading hero stats" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }, (_, index) => <Skeleton key={index} className="h-20 rounded-lg" />)}</div> : heroes.error && !isNotFound(heroes.error) ? <Unavailable name="hero stats" retry={heroes.refetch} /> : heroData.length ? <HeroStats heroes={heroData} /> : <Empty>No hero stats are available for this team.</Empty>}
+      </section>
+    </> : null}
+    <Link to="/teams" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><FiArrowLeft aria-hidden="true" />Back to teams</Link>
+  </div></PrimaryLayout>;
+};
+
+const Team = () => {
   const { id } = useParams();
-  const { data: t, error: teamError } = useGetTeam(Number(id));
-  const { data: p, error: playersError } = useGetPlayers(Number(id));
-  const { data: h, error: heroesError } = useGetTeamHeroes(Number(id));
-  const error = teamError ?? playersError ?? heroesError;
-  const isNotFound = error instanceof ApiError && error.status === 404;
+  const teamId = Number(id);
+  if (!Number.isInteger(teamId) || teamId <= 0) return <Navigate to="/error/team-not-found" replace />;
+  return <TeamQueries key={teamId} id={teamId} />;
+};
 
-  const uid = useId();
-
-  const [players, setPlayers] = useState<TPlayers[] | null>(null);
-  const [team, setTeam] = useState<TTeam | null>(null);
-  const [heroes, setHeroes] = useState<any>(null);
-  const [wins, setWins] = useState<number>(0);
-  const [games, setGames] = useState<number>(0);
-  const [isInitialWins, setIsInitialWins] = useState<boolean>(true);
-  const [isInitialGames, setIsInitialGames] = useState<boolean>(true);
-  const [matchInterval, setMatchInterval] = useState<number>(1);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (isNotFound || t === null) {
-      navigate(`/error/team-not-found`);
-    }
-    if (t) {
-      if (t.hasOwnProperty("error") || t.length === 0) {
-        navigate(`/error/team-not-found`);
-      }
-      setTeam(t);
-    }
-    if (p) {
-      if (p.hasOwnProperty("error") || p.length === 0) {
-        navigate(`/error/team-not-found`);
-      }
-      setPlayers(p);
-    }
-    if (h) {
-      if (h.hasOwnProperty("error") || h.length === 0) {
-        navigate(`/error/team-not-found`);
-      }
-      setHeroes(h);
-    }
-
-    return () => {
-      setHeroes(null);
-      setTeam(null);
-      setPlayers(null);
-    };
-  }, [t, p, id, h, isNotFound]);
-
-  if (error && !isNotFound) return <ErrorComponent />;
-
-  return (
-    <PrimaryLayout>
-      <div className="w-full bg-card">
-        <div className="container mx-auto">
-          <Breadcrumb className="mb-4 p-4">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link to={"/"} />}>Home</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link to={"/teams"} />}>
-                  Teams
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem className="font-bold text-foreground">
-                <BreadcrumbLink render={<Link to={"/"} />}>
-                  {team?.tag ?? ""}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
-      </div>
-
-      <div className="container mx-auto my-12 p-4">
-        {team ? (
-          <div className="w-full grid place-items-center">
-            <TeamCard team={team} />
-          </div>
-        ) : (
-          <TeamLoading />
-        )}
-        <Divider className="my-12" />
-        <div className="w-full flex justify-between items-center mb-8">
-          <h2 className="text-foreground font-bold">Recent Matches</h2>
-          <NativeSelect
-            className="max-w-xs mb-4"
-            aria-label="Match interval"
-            defaultValue={matchInterval}
-            onChange={(e) => setMatchInterval(Number(e.target.value))}
-          >
-            <NativeSelectOption value={matchInterval} disabled>
-              {matchInterval} month
-            </NativeSelectOption>
-            <NativeSelectOption value={1}>1 month</NativeSelectOption>
-            <NativeSelectOption value={2}>2 months</NativeSelectOption>
-            <NativeSelectOption value={3}>3 months</NativeSelectOption>
-            <NativeSelectOption value={4}>4 months</NativeSelectOption>
-            <NativeSelectOption value={5}>5 months</NativeSelectOption>
-            <NativeSelectOption value={6}>6 months</NativeSelectOption>
-          </NativeSelect>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,550px),1fr))] gap-12">
-          <TeamMatches
-            teamLogo={team?.logo_url ?? ""}
-            teamName={team?.name ?? ""}
-            id={team?.team_id ?? 0}
-            interval={matchInterval}
-          />
-        </div>
-        <Divider className="my-12">Active Players</Divider>
-
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4">
-          {players
-            ? players.map((player, index: number) =>
-                player.is_current_team_member ? (
-                  <PlayerCard
-                    player={player}
-                    key={`recent-${uid}-${index}-${player.account_id ?? index}`}
-                    max={players[0].wins ?? 100}
-                  />
-                ) : null
-              )
-            : [0, 1, 2, 3, 4].map((n) => (
-                <Skeleton className="h-32 rounded-xl" key={`players-loading-${n}`} />
-              ))}
-        </div>
-        <Divider className="my-12">Former Players</Divider>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4">
-          {players
-            ? players.map((player, index: number) =>
-                !player.is_current_team_member ? (
-                  <PlayerCard
-                    player={player}
-                    key={`former-${uid}-${index}-${player.account_id ?? index}`}
-                    max={players[0].wins ?? 100}
-                  />
-                ) : null
-              )
-            : [0, 1, 2, 3, 4].map((n) => (
-                <PlayerCardLoading key={`former-player-loading-${n}`} />
-              ))}
-        </div>
-        <Divider className="my-12">Heroes</Divider>
-        {heroes && heroes.length > 0 ? (
-          <FilterWinsAndGames
-            maxGames={heroes[0].games_played}
-            maxWins={heroes[0].wins}
-            wins={wins}
-            setWins={setWins}
-            games={games}
-            setGames={setGames}
-            isInitialWins={isInitialWins}
-            isInitialGames={isInitialGames}
-            setIsInitialGames={setIsInitialGames}
-            setIsInitialWins={setIsInitialWins}
-          />
-        ) : null}
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,350px),1fr))] gap-4 p-4">
-          {heroes
-            ? heroes.map((hero: any, index: number) =>
-                heroes.length > 0 ? (
-                  hero.wins >= wins && hero.games_played >= games ? (
-                    <HeroMatchupCard
-                      hero={hero}
-                      max={heroes[0].wins}
-                      key={`Team_heroes-${hero.hero_id}-${index}-${uid}`}
-                    />
-                  ) : null
-                ) : (
-                  <div className="text-center  w-full mx-auto p-2 text-muted-foreground text-xs">
-                    <span className="w-fit p-2 bg-muted rounded">
-                      No Data available.
-                    </span>
-                  </div>
-                )
-              )
-            : [0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
-                <div
-                  className="w-full p-4 inline-flex gap-4 items-center bg-card text-card-foreground ring-1 ring-foreground/10 rounded-xl"
-                  key={`hero-loading-${n}`}
-                >
-                  <Skeleton className="w-6 h-6 shrink-0" />
-                  <div className="w-full">
-                    <div className="flex justify-between mb-1 text-xs text-muted-foreground">
-                      <span>0 Wins</span>
-                      <span>0 games played</span>
-                    </div>
-                    <Progress aria-label="Loading" value={null} />
-                  </div>
-                </div>
-              ))}
-        </div>
-      </div>
-    </PrimaryLayout>
-  );
+const TeamQueries = ({ id: teamId }: { id: number }) => {
+  const team = useGetTeam(teamId);
+  const players = useGetPlayers(teamId);
+  const heroes = useGetTeamHeroes(teamId);
+  return <TeamDetail id={teamId} team={team} players={players} heroes={heroes} />;
 };
 
 export default Team;

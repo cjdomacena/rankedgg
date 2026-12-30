@@ -18,18 +18,20 @@ describe("hero page tabs and guide redirects", () => {
     expect(redirect({ params: {} }).headers.get("Location")).toBe("/heroes/all");
   });
 
-  it("does not fetch guide data for overview and does not cache guide failures", async () => {
+  it("streams guide data on overview and does not cache guide failures", async () => {
     vi.mocked(getHeroGuideData).mockReset();
     const args = (tab: string): Parameters<typeof loader>[0] => {
       const request = new Request(`http://localhost/heroes/1${tab}`);
       return { params: { id: "1" }, request, url: new URL(request.url), context: new RouterContextProvider(), pattern: "/heroes/:id" };
     };
+    vi.mocked(getHeroGuideData).mockResolvedValueOnce(null);
     const overview = await loader(args(""));
-    expect(overview.data.guide).toBeNull();
-    expect(getHeroGuideData).not.toHaveBeenCalled();
+    expect(overview.data.guide).toBeInstanceOf(Promise);
+    expect(await overview.data.guide).toBeNull();
+    expect(getHeroGuideData).toHaveBeenCalledWith(1, "npc_dota_hero_antimage");
     vi.mocked(getHeroGuideData).mockRejectedValueOnce(new Error("unavailable"));
     const failed = await loader(args("?tab=guide"));
-    expect(failed.data.guide).toBeNull();
+    expect(await failed.data.guide).toBeNull();
     expect(failed.init?.headers).toMatchObject({ "Cache-Control": "no-store" });
   });
 });
