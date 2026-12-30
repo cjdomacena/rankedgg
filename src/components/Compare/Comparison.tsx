@@ -13,7 +13,7 @@ const format = (value: string | number | null, suffix = "") => {
 
 const Side = ({ title, image, kind, id, name }: { title: string; image?: string | null; kind: CompareKind; id?: string; name?: string }) => <div className="flex min-w-0 items-center gap-3">
   {image ? (kind === "heroes" ? <HeroTooltip heroId={id}><img src={getCdnUrl(image)} alt="" className="h-12 w-16 shrink-0 rounded-lg bg-muted object-cover sm:h-14 sm:w-20" /></HeroTooltip> : <img src={kind === "players" ? image : getCdnUrl(image)} alt="" className={`size-12 shrink-0 rounded-lg bg-muted object-cover sm:size-14 ${kind === "items" ? "object-contain p-1" : ""}`} />) : <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-dashed border-border text-lg text-muted-foreground sm:size-14">?</span>}
-  <div className="min-w-0"><p className="text-xs font-medium text-muted-foreground">{title}</p><p className="truncate text-base font-bold sm:text-lg">{name || "Not selected"}</p>{id && name && <Link to={kind === "heroes" ? `/heroes/${id}` : kind === "items" ? `/items?item=${id}` : `/players/${id}`} className="text-xs font-medium text-primary hover:underline">View {kind === "heroes" ? "hero" : kind === "items" ? "item" : "player"}</Link>}</div>
+  <div className="min-w-0"><p className="text-xs font-medium text-muted-foreground">{title}</p><p className="truncate text-base font-bold sm:text-lg">{name || "Not selected"}</p>{id && name && <Link to={kind === "heroes" ? `/heroes/${id}` : kind === "items" ? `/items?item=${id}` : `/players/${id}`} className="text-xs font-medium text-accent-foreground hover:underline">View {kind === "heroes" ? "hero" : kind === "items" ? "item" : "player"}</Link>}</div>
 </div>;
 
 const wins = (row: CompareRow, side: "a" | "b") => {

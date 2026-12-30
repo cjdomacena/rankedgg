@@ -52,17 +52,18 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
+        <a href="#main-content" className="sr-only fixed top-3 left-3 z-50 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus-visible:outline-2 focus-visible:outline-ring">Skip to content</a>
         {navigation.state === "loading" ? (
           <div
             role="progressbar"
             aria-label="Loading page"
-            className="fixed inset-x-0 top-0 z-50 h-1 bg-sky-500 animate-pulse"
+            className="fixed inset-x-0 top-0 z-50 h-1 bg-primary animate-pulse"
           />
         ) : null}
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <SearchProvider>
-              <main className="App relative flex min-h-dvh w-full flex-1 flex-col pt-[calc(5.5rem+env(safe-area-inset-top))]">
+              <main id="main-content" className="App relative flex min-h-dvh w-full flex-1 flex-col pt-[calc(5.5rem+env(safe-area-inset-top))]">
                 <Nav />
                 <section className="flex min-w-0 flex-grow">{children}</section>
                 <Footer />

@@ -53,7 +53,7 @@ const ItemDetail = ({ item, items, search, title }: Props) => {
         </div>
       </header>
 
-      <Link to={`/compare?kind=items&a=${item.key}`} className="inline-block text-xs text-primary hover:underline">Compare item</Link>
+      <Link to={`/compare?kind=items&a=${item.key}`} className="inline-block text-xs text-accent-foreground hover:underline">Compare item</Link>
       {costs.length > 0 ? (
         <dl className="flex flex-wrap gap-x-4 gap-y-1">
           {costs.map(({ label, value, unit }) => (

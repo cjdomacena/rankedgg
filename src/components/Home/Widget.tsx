@@ -1,14 +1,6 @@
 import type { ReactNode } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 type Props = {
   title: string;
@@ -20,19 +12,18 @@ type Props = {
 };
 
 const Widget = ({ title, description, icon, to, linkLabel, children }: Props) => (
-  <Card className="min-w-0">
-    <CardHeader className="border-b">
-      <CardTitle className="flex items-center gap-2 text-lg">
-        {icon}
-        <h2>{title}</h2>
-      </CardTitle>
-      <CardDescription>{description}</CardDescription>
-      <CardAction>
-        {to.startsWith("https://") ? <a href={to} target="_blank" rel="noopener noreferrer" aria-label={linkLabel} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <FiArrowRight /></a> : <Link to={to} aria-label={linkLabel} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <FiArrowRight /></Link>}
-      </CardAction>
-    </CardHeader>
-    <CardContent className="px-2">{children}</CardContent>
-  </Card>
+  <section className="min-w-0 border-t border-border pt-5">
+    <header className="flex items-start justify-between gap-4 border-b border-border pb-4">
+      <div className="min-w-0">
+        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.025em]">
+          <span className="shrink-0" aria-hidden="true">{icon}</span>{title}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+      </div>
+      {to.startsWith("https://") ? <a href={to} target="_blank" rel="noopener noreferrer" aria-label={linkLabel} className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-accent-foreground">View all <FiArrowRight aria-hidden="true" /></a> : <Link to={to} aria-label={linkLabel} className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-accent-foreground">View all <FiArrowRight aria-hidden="true" /></Link>}
+    </header>
+    <div className="-mx-2 pt-2">{children}</div>
+  </section>
 );
 
 export const WidgetFallback = ({ children }: { children: ReactNode }) => (

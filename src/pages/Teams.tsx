@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { FiArrowRight, FiRefreshCw, FiSearch, FiUsers } from "react-icons/fi";
+import { FiArrowRight, FiRefreshCw, FiSearch } from "react-icons/fi";
 import { useGetTeams, useTeamSearch } from "../api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
+import PageIntro from "../components/Header/PageIntro";
 import TeamCard from "../components/Teams/TeamCard";
 import { isActiveTeam, rankTeams, selectTeams, type TeamSort } from "../components/Teams/data";
 import { useDebounced } from "../components/Search/usePlayerSearch";
@@ -35,7 +36,7 @@ const Teams = () => {
   const clear = () => { setQuery(""); setSort("rating"); setActive(false); setShow(PAGE_SIZE); };
 
   return <PrimaryLayout><div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-    <header className="space-y-2"><p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary"><FiUsers aria-hidden="true" className="size-4" />Pro scene</p><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Teams</h1><p className="text-sm text-muted-foreground">Explore the top 100 Dota 2 teams by rating, win rate, and recent activity.</p></header>
+    <PageIntro eyebrow="Dota 2 / Pro scene" title="Teams" description="Explore the top 100 Dota 2 teams by rating, win rate, and recent activity." />
 
     <div className="mt-6 grid gap-4 border-y border-border py-4 sm:grid-cols-3 sm:gap-6">
       <div><p className="text-xs text-muted-foreground">Teams ranked</p><p className="mt-1 text-2xl font-bold tabular-nums">{status === "success" ? ranked.length : "—"}</p></div>

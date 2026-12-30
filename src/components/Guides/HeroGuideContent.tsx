@@ -30,10 +30,10 @@ const HeroGuideContent = ({ hero, guide, abilities }: { hero: THero; guide: NonN
       const mostPicked = mostPickedTalent(tier.choices);
       return <div key={tier.level} className="rounded-xl border bg-card p-3"><h3 className="text-sm font-semibold">Level {tier.level}</h3><ul className="mt-2 space-y-1">{tier.choices.map((talent) => {
         const picked = talent.id === mostPicked;
-        return <li key={talent.id} className={`flex justify-between gap-2 rounded-md border px-2 py-1 text-xs ${picked ? "border-primary/60 bg-primary/15 font-semibold text-primary ring-1 ring-primary/40 ring-inset" : "border-transparent"}`}><span>{talent.name}{picked && <span className="sr-only"> (most picked)</span>}</span><span className={`shrink-0 ${picked ? "font-bold" : "text-muted-foreground"}`}>{talent.percent ?? 0}%</span></li>;
+        return <li key={talent.id} className={`flex justify-between gap-2 rounded-md border px-2 py-1 text-xs ${picked ? "border-primary/60 bg-primary/15 font-semibold text-accent-foreground ring-1 ring-primary/40 ring-inset" : "border-transparent"}`}><span>{talent.name}{picked && <span className="sr-only"> (most picked)</span>}</span><span className={`shrink-0 ${picked ? "font-bold" : "text-muted-foreground"}`}>{talent.percent ?? 0}%</span></li>;
       })}</ul></div>;
     })}</div> : <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Talent picks are unavailable for this lane.</p>}</section>
-    <p className="text-sm text-muted-foreground">Looking for community builds? <a href={getSteamGuideUrl(hero.localized_name)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Browse {hero.localized_name} guides on Steam</a>.</p>
+    <p className="text-sm text-muted-foreground">Looking for community builds? <a href={getSteamGuideUrl(hero.localized_name)} target="_blank" rel="noopener noreferrer" className="text-accent-foreground hover:underline">Browse {hero.localized_name} guides on Steam</a>.</p>
   </article>;
 };
 

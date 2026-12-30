@@ -11,7 +11,7 @@ import {
 import { NAV_GROUPS, SINGLE_LINKS } from "./links";
 
 const LINK =
-  "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
+  "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/70 aria-[current=page]:bg-primary/15 aria-[current=page]:font-semibold aria-[current=page]:text-accent-foreground";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);

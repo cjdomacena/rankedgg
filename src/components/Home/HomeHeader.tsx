@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import PageIntro from "../Header/PageIntro";
 
 const QUICK_LINKS = [
   { to: "/search", label: "Search" },
@@ -9,15 +10,14 @@ const QUICK_LINKS = [
 ];
 
 const HomeHeader = () => (
-  <header className="flex flex-wrap items-end justify-between gap-3">
-    <div>
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dota 2 overview</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Heroes, pro matches, and the latest from Valve.</p>
-    </div>
-    <nav aria-label="Quick links" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-      {QUICK_LINKS.map(({ to, label }) => <Link key={to} to={to} className="text-muted-foreground hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring">{label}</Link>)}
-    </nav>
-  </header>
+  <PageIntro
+    eyebrow="Dota 2 / The overview"
+    title="Dota 2 overview"
+    description="Heroes, pro matches, and the latest from Valve."
+    aside={<nav aria-label="Quick links" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {QUICK_LINKS.map(({ to, label }) => <Link key={to} to={to} className="text-muted-foreground underline-offset-4 hover:text-accent-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{label}</Link>)}
+    </nav>}
+  />
 );
 
 export default HomeHeader;

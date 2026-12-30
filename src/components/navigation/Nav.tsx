@@ -7,7 +7,7 @@ import NavLogo from "./NavLogo";
 
 const Nav = () => (
   <header className="pointer-events-none fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-40 px-3">
-    <div className="pointer-events-auto mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 rounded-2xl border bg-background/95 px-2 text-foreground shadow-lg backdrop-blur sm:px-3 lg:gap-4">
+    <div className="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-xl border border-border/80 bg-background/95 px-2 text-foreground shadow-sm backdrop-blur sm:px-4 lg:gap-6">
       <NavLogo />
       <DesktopNav />
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">

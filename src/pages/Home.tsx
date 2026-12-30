@@ -82,9 +82,9 @@ export const meta = () => [
 const Home = ({ loaderData }: Route.ComponentProps) => {
   return (
     <PrimaryLayout>
-      <div className="container mx-auto space-y-6 px-4 py-6 sm:py-8">
+      <div className="container mx-auto space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
         <HomeHeader />
-        <div className="grid items-start gap-6 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-x-10">
           <TrendingHeroesWidget heroes={loaderData.heroes} />
           <ProMatchesWidget matches={loaderData.matches} />
           <div className="min-w-0 lg:col-span-2"><NewsWidget news={loaderData.news} /></div>

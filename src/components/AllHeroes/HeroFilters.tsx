@@ -29,10 +29,10 @@ type Props = {
 };
 
 const CHIP_CLASS =
-  "px-3 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background aria-pressed:hover:bg-foreground/90 aria-pressed:hover:text-background";
+  "h-8 rounded-md px-3 text-xs text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]";
 
 const ATTRIBUTE_CLASS =
-  "h-10 gap-1.5 px-2 sm:px-3 aria-pressed:border-(--attr) aria-pressed:bg-(--attr)/20 aria-pressed:hover:bg-(--attr)/25";
+  "h-9 gap-1.5 rounded-md border border-transparent px-2 text-xs text-muted-foreground sm:px-3 aria-pressed:border-(--attr)/60 aria-pressed:bg-(--attr)/15 aria-pressed:text-foreground aria-pressed:hover:bg-(--attr)/25";
 
 const HeroFilters = ({
   filters,
@@ -44,11 +44,11 @@ const HeroFilters = ({
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
 
   return (
-    <div className="space-y-3 rounded-xl border bg-card/50 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-4 border-b border-border pb-5">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4">
         <Input
           type="search"
-          className="h-10 w-full px-3 lg:w-64"
+          className="h-10 w-full rounded-md bg-card/60 px-3 sm:w-64"
           placeholder="Search hero"
           aria-label="Search hero"
           value={filters.search}
@@ -56,7 +56,6 @@ const HeroFilters = ({
         />
         <ToggleGroup
           aria-label="Attribute"
-          variant="outline"
           spacing={1}
           className="max-w-full flex-wrap"
           value={[filters.attribute ?? "any"]}
@@ -72,10 +71,10 @@ const HeroFilters = ({
           <ToggleGroupItem
             value="any"
             className={ATTRIBUTE_CLASS}
-            style={{ "--attr": "var(--foreground)" } as CSSProperties}
+            style={{ "--attr": "var(--primary)" } as CSSProperties}
           >
             All
-            <span className="text-xs text-muted-foreground">{total}</span>
+            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">{total}</span>
           </ToggleGroupItem>
           {ATTRIBUTE_GROUPS.map(({ attribute, title, color }) => (
             <ToggleGroupItem
@@ -86,51 +85,51 @@ const HeroFilters = ({
             >
               <img src={getAbilityImage(title)} alt="" className="size-5" />
               <span className="sr-only md:not-sr-only">{title}</span>
-              <span className="text-xs text-(--attr)">{counts[attribute]}</span>
+              <span className="font-mono text-[10px] text-(--attr) tabular-nums">{counts[attribute]}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
 
-      <ToggleGroup
-        aria-label="Roles (heroes must match all selected)"
-        multiple
-        variant="outline"
-        spacing={1}
-        className="max-w-full flex-wrap"
-        value={filters.roles}
-        onValueChange={(value) => onChange({ ...filters, roles: value })}
-      >
-        {roles.map((role) => (
-          <ToggleGroupItem key={role} value={role} className={CHIP_CLASS}>
-            {role}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <ToggleGroup
-          aria-label="Attack type"
-          variant="outline"
+          aria-label="Roles (heroes must match all selected)"
+          multiple
           spacing={1}
-          value={filters.attackType ? [filters.attackType] : []}
-          onValueChange={([value]) =>
-            onChange({ ...filters, attackType: value ?? null })
-          }
+          className="max-w-full flex-wrap"
+          value={filters.roles}
+          onValueChange={(value) => onChange({ ...filters, roles: value })}
         >
-          {["Melee", "Ranged"].map((type) => (
-            <ToggleGroupItem key={type} value={type} className={CHIP_CLASS}>
-              {type}
+          {roles.map((role) => (
+            <ToggleGroupItem key={role} value={role} className={CHIP_CLASS}>
+              {role}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <Button
-          variant="ghost"
-          disabled={!isFiltered}
-          onClick={() => onChange(EMPTY_FILTERS)}
-        >
-          Clear filters
-        </Button>
+        <div className="flex flex-1 flex-wrap items-center justify-between gap-2 sm:justify-end">
+          <ToggleGroup
+            aria-label="Attack type"
+            spacing={1}
+            value={filters.attackType ? [filters.attackType] : []}
+            onValueChange={([value]) =>
+              onChange({ ...filters, attackType: value ?? null })
+            }
+          >
+            {["Melee", "Ranged"].map((type) => (
+              <ToggleGroupItem key={type} value={type} className={CHIP_CLASS}>
+                {type}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <Button
+            variant="ghost"
+            disabled={!isFiltered}
+            onClick={() => onChange(EMPTY_FILTERS)}
+            className="text-xs text-muted-foreground"
+          >
+            Clear filters
+          </Button>
+        </div>
       </div>
     </div>
   );

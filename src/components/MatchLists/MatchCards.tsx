@@ -58,7 +58,7 @@ const MatchFooter = ({ match, to }: { match: Pick<TPublicMatches, "match_id" | "
       <span aria-hidden="true">·</span>
       {match.start_time > 0 ? <time dateTime={new Date(match.start_time * 1000).toISOString()}>{formatStartTime(match.start_time, 0)}</time> : <span>Time unavailable</span>}
     </div>
-    <Link to={to} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline" aria-label={`View details for match ${match.match_id}`}>Match details <FiArrowUpRight aria-hidden="true" /></Link>
+    <Link to={to} className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline" aria-label={`View details for match ${match.match_id}`}>Match details <FiArrowUpRight aria-hidden="true" /></Link>
   </div>
 );
 
@@ -115,7 +115,7 @@ export const ProMatchCard = ({ match, logos, heroes }: { match: TProMatch; logos
   return <div ref={ref}><Card className="min-w-0 transition-colors hover:ring-primary/35">
     <CardContent className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="min-w-0 truncate text-sm font-semibold text-primary" title={match.league_name || undefined}>{match.league_name || "Unknown league"}</span>
+        <span className="min-w-0 truncate text-sm font-semibold text-accent-foreground" title={match.league_name || undefined}>{match.league_name || "Unknown league"}</span>
         <span className="text-xs font-medium text-muted-foreground tabular-nums">#{match.match_id}</span>
       </div>
       <div className="space-y-3 rounded-lg bg-background/40 p-2 sm:p-3">

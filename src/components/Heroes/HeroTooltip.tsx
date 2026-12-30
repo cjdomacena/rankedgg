@@ -67,7 +67,7 @@ const HeroTooltip = ({ heroId, hero, label, children, trigger, focusable = true,
       </div>
       {data?.roles?.length ? <div className="mt-2 flex flex-wrap gap-1">{data.roles.map((role) => <span key={role} className="rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">{role}</span>)}</div> : null}
       {details.length > 0 && <dl className="mt-2 space-y-1 border-t border-border pt-2 text-xs">{details.map(({ label, value }) => <div key={label} className="flex justify-between gap-3"><dt className="text-muted-foreground">{label}</dt><dd className="text-right font-medium">{value}</dd></div>)}</dl>}
-      {link && data?.id && <Link to={`/heroes/${data.id}`} onClick={() => setOpen(false)} className="mt-2 inline-block text-xs font-medium text-primary hover:underline">View hero</Link>}
+      {link && data?.id && <Link to={`/heroes/${data.id}`} onClick={() => setOpen(false)} className="mt-2 inline-block text-xs font-medium text-accent-foreground hover:underline">View hero</Link>}
     </TooltipContent>
   </Tooltip>;
 };

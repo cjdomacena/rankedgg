@@ -25,7 +25,7 @@ describe("hero guide talents", () => {
     ]);
     for (const name of ["Higher", "First higher", "Positive"]) {
       expect(row(html, name)).toContain("bg-primary/15");
-      expect(row(html, name)).toContain("font-semibold text-primary");
+      expect(row(html, name)).toContain("font-semibold text-accent-foreground");
       expect(row(html, name)).toContain("font-bold");
       expect(row(html, name)).toContain("(most picked)");
     }

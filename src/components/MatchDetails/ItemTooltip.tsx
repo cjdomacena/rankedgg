@@ -38,7 +38,7 @@ const ItemTooltip = ({ itemKey, items, children, className, to }: { itemKey: str
         {costs.length > 0 && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">{costs.map(({ label, value, suffix }) => <span key={label}>{label}: <strong className="text-foreground">{value}{suffix}</strong></span>)}</div>}
         {item.abilities?.filter((ability) => ability.description).map((ability, i) => <div key={i} className="mt-2 border-t border-border pt-2"><p className="text-xs font-semibold">{ability.title} <span className="font-normal capitalize text-muted-foreground">({ability.type})</span></p><p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">{ability.description}</p></div>)}
         {detail.parts.length > 0 && <div className="mt-2 border-t border-border pt-2"><p className="text-xs font-semibold">Builds from</p><ul className="mt-1 space-y-1">{detail.parts.map((part, index) => <li key={`${part.key}-${index}`} className="flex items-center gap-2 text-xs"><span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded bg-muted">{part.img && <img src={getCdnUrl(part.img)} alt="" className="size-full object-contain" />}</span><span className="flex-1">{part.recipe ? "Recipe" : part.name}</span>{part.cost > 0 && <span className="text-amber-400">{part.cost.toLocaleString("en-US")}</span>}</li>)}</ul></div>}
-        {to && <Link to={to} onClick={() => setOpen(false)} className="mt-3 inline-block text-xs font-semibold text-primary hover:underline">View item →</Link>}
+        {to && <Link to={to} onClick={() => setOpen(false)} className="mt-3 inline-block text-xs font-semibold text-accent-foreground hover:underline">View item →</Link>}
       </TooltipContent>
     </Tooltip>
   );

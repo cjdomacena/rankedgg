@@ -11,7 +11,7 @@ const NewsImage = ({ src }: { src: string }) => {
 };
 
 const NewsWidget = ({ news }: { news: DotaNewsItem[] | null }) => (
-  <Widget title="Dota 2 News" description="Official updates and announcements from Valve" icon={<FiRss className="text-red-400" />} to={DOTA_NEWS_URL} linkLabel="View all Dota 2 news">
+  <Widget title="Dota 2 News" description="Official updates and announcements from Valve" icon={<FiRss className="text-accent-foreground" />} to={DOTA_NEWS_URL} linkLabel="View all Dota 2 news">
     {news?.length ? <><ul className="grid gap-3 p-2 sm:grid-cols-2 xl:grid-cols-4">
       {news.map((item) => <li key={item.id} className="min-w-0">
         <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col gap-2 rounded-lg p-1 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring">

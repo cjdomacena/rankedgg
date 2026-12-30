@@ -9,9 +9,8 @@ import {
   loaderCacheHeaders,
 } from "../api/opendota.server";
 import type { Route } from "./+types/AllHeroes";
-import { FiGrid } from "react-icons/fi";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
-import PageHeader from "../components/Header/PageHeader";
+import PageIntro from "../components/Header/PageIntro";
 import { ATTRIBUTE_GROUPS } from "../components/AllHeroes/attributes";
 import HeroCard from "../components/AllHeroes/HeroCard";
 import HeroFilters, {
@@ -78,19 +77,16 @@ const AllHeroes = ({ loaderData }: Route.ComponentProps) => {
 
   return (
     <PrimaryLayout className="min-w-0 min-h-screen text-foreground">
-      <div className="container mx-auto space-y-6 px-4 pt-8 pb-10 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <PageHeader
-            icon={<FiGrid className="w-6 h-6 mr-2" />}
-            title="All Heroes"
-          />
-          <p role="status" className="text-sm text-muted-foreground">
-            Showing {resultCount} of {heroes.length} heroes
-          </p>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Hero data: <a className="font-medium text-primary hover:underline" href={`https://www.dota2.com/patches/${patch.patch}`}>Patch {patch.patch}</a> · Updated <time dateTime={patch.updatedAt}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(patch.updatedAt))}</time> UTC
-        </p>
+      <div className="container mx-auto space-y-7 px-4 pt-8 pb-12 sm:space-y-8 sm:px-6 sm:pt-12 lg:px-8">
+        <PageIntro
+          eyebrow="Dota 2 / Hero index"
+          title="All Heroes"
+          description="Find your next pick. Explore the roster, roles, and strengths of every Dota 2 hero."
+          aside={<>
+            <p role="status" className="font-mono text-xs text-foreground tabular-nums">Showing {resultCount} of {heroes.length} heroes</p>
+            <p className="mt-2">Hero data: <a className="text-accent-foreground underline-offset-4 hover:underline" href={`https://www.dota2.com/patches/${patch.patch}`}>Patch {patch.patch}</a> · <time dateTime={patch.updatedAt}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(patch.updatedAt))}</time> UTC</p>
+          </>}
+        />
 
         <HeroFilters
           filters={filters}
@@ -109,26 +105,26 @@ const AllHeroes = ({ loaderData }: Route.ComponentProps) => {
           <section
             key={group.attribute}
             aria-labelledby={`attribute-${group.attribute}`}
-            className="space-y-3"
+            className="space-y-4"
             style={{ "--attr": group.color } as CSSProperties}
           >
-            <div className="flex items-center gap-2 border-b-2 border-(--attr)/40 pb-2">
+            <div className="flex items-center gap-2 border-b border-border pb-3">
               <img
                 src={getAbilityImage(group.title)}
                 alt=""
-                className="size-7"
+                className="size-5"
               />
               <h2
                 id={`attribute-${group.attribute}`}
-                className="text-lg font-bold tracking-wide text-(--attr) uppercase"
+                className="text-sm font-semibold tracking-wide text-foreground uppercase"
               >
                 {group.title}
               </h2>
-              <span className="rounded-full bg-(--attr)/15 px-2 text-sm font-semibold">
+              <span className="ml-1 font-mono text-xs text-muted-foreground tabular-nums">
                 {group.heroes.length}
               </span>
             </div>
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] sm:gap-4">
               {group.heroes.map((hero) => (
                 <li key={hero.id} className="min-w-0">
                   <HeroCard hero={hero} selectedRoles={filters.roles} />

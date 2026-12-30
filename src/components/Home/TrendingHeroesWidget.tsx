@@ -18,7 +18,7 @@ const TrendingHeroesWidget = ({ heroes }: { heroes: TTopHero[] | null }) => (
   <Widget
     title="Trending Heroes"
     description="Highest win rate across all ranks"
-    icon={<FiTrendingUp className="text-green-500" />}
+    icon={<FiTrendingUp className="text-accent-foreground" />}
     to="/heroes/trending"
     linkLabel="View all trending heroes"
   >
