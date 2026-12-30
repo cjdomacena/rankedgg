@@ -19,7 +19,7 @@ const abilityImage = (name) => `/apps/dota2/images/dota_react/abilities/${name}.
 const patchNumber = (value) => typeof value === "string" && /^\d+\.\d+[a-z]?$/i.test(value);
 
 async function get(base, path, fetcher) {
-  const response = await fetcher(new URL(path, base), { headers: { "User-Agent": "RankedGG-HeroSync/1.0" }, signal: AbortSignal.timeout(30_000) });
+  const response = await fetcher(new URL(path, base), { headers: { "User-Agent": "GamerGG-HeroSync/1.0" }, signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   const result = await response.json();
   if (result.success === false) throw new Error(`${path}: upstream reported failure`);

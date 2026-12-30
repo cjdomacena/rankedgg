@@ -56,7 +56,7 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
 export const headers = loaderCacheHeaders;
 
 export const meta = ({ loaderData }: Route.MetaArgs) => [
-  { title: `${loaderData?.heroName ?? "Hero"} Benchmarks | RankedGG` },
+  { title: `${loaderData?.heroName ?? "Hero"} Benchmarks | GamerGG` },
 ];
 
 const HeroStat = ({ loaderData }: Route.ComponentProps) => {
@@ -92,7 +92,7 @@ const HeroStat = ({ loaderData }: Route.ComponentProps) => {
           </Breadcrumb>
           <div><h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{heroName} breakdown</h1><p className="mt-1 text-sm text-muted-foreground">Matchups and benchmarks, side by side. Highlights use at least 10 games.</p></div>
           <dl className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-            {([{ label: "Best matchup", matchup: highlights.best }, { label: "Toughest matchup", matchup: highlights.worst }]).map(({ label, matchup }) => <div key={label} className="min-w-0 rounded-xl border border-border/70 bg-background/65 p-3"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-2">{matchup ? <Link to={`/heroes/${matchup.hero_id}`} className="flex items-center gap-2 rounded-md outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"><HeroIcon heroIndex={matchup.hero_id} info={matchup.info} className="size-8" focusable={false} /><span className="min-w-0"><span className="block truncate text-sm font-semibold">{matchup.info?.localized_name ?? "Unknown hero"}</span><span className="block text-xs text-muted-foreground">{(matchup.wins / matchup.games_played * 100).toFixed(1)}% wins · {matchup.games_played} games</span></span></Link> : <p className="text-sm text-muted-foreground">Not enough data</p>}</dd></div>)}
+            {([{ label: "Best matchup", matchup: highlights.best }, { label: "Toughest matchup", matchup: highlights.worst }]).map(({ label, matchup }) => <div key={label} className="min-w-0 rounded-xl border border-border/70 bg-background/65 p-3"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-2">{matchup ? <Link to={`/heroes/${matchup.hero_id}`} className="flex items-center gap-2 rounded-md outline-none hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"><HeroIcon heroIndex={matchup.hero_id} info={matchup.info} className="size-8" focusable={false} /><span className="min-w-0"><span className="block truncate text-sm font-semibold">{matchup.info?.localized_name ?? "Unknown hero"}</span><span className="block text-xs text-muted-foreground">{(matchup.wins / matchup.games_played * 100).toFixed(1)}% wins · {matchup.games_played} games</span></span></Link> : <p className="text-sm text-muted-foreground">Not enough data</p>}</dd></div>)}
             <div className="rounded-xl border border-border/70 bg-background/65 p-3"><dt className="text-xs text-muted-foreground">Median gold / min</dt><dd className="mt-2 text-xl font-bold tabular-nums">{highlights.gpm?.toLocaleString("en-US") ?? "—"}</dd></div>
             <div className="rounded-xl border border-border/70 bg-background/65 p-3"><dt className="text-xs text-muted-foreground">Median XP / min</dt><dd className="mt-2 text-xl font-bold tabular-nums">{highlights.xpm?.toLocaleString("en-US") ?? "—"}</dd></div>
           </dl>

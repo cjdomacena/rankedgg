@@ -41,7 +41,7 @@ export const loader = async () => {
 
 export const headers = loaderCacheHeaders;
 
-export const meta = () => [{ title: "All Heroes | RankedGG" }];
+export const meta = () => [{ title: "All Heroes | GamerGG" }];
 
 const AllHeroes = ({ loaderData }: Route.ComponentProps) => {
   const { heroes, patch } = loaderData;

@@ -72,7 +72,7 @@ const PlayerHeader = ({ player, wl }: Props) => {
             >
               Steam profile <ExternalLink className="size-3" />
             </a>
-            <Link to={`/compare?kind=players&a=${player.accountId}`} className="text-xs text-primary hover:underline">Compare player</Link>
+            <Link to={`/compare?kind=players&a=${player.accountId}`} className="text-xs text-accent-foreground hover:underline">Compare player</Link>
           </div>
         </div>
 

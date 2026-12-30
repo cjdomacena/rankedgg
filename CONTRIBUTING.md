@@ -1,6 +1,6 @@
-# Contributing to RankedGG
+# Contributing to GamerGG
 
-Thanks for helping improve RankedGG! This is an open-source, vibe-coded project.
+Thanks for helping improve GamerGG! This is an open-source, vibe-coded project.
 Bug reports, ideas, documentation fixes, and pull requests are welcome.
 
 ## Before you start

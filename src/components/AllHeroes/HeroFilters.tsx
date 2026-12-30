@@ -29,10 +29,10 @@ type Props = {
 };
 
 const CHIP_CLASS =
-  "h-8 rounded-md px-3 text-xs text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]";
+  "h-8 rounded-md px-3 text-xs text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary),black_8%)]";
 
 const ATTRIBUTE_CLASS =
-  "h-9 gap-1.5 rounded-md border border-transparent px-2 text-xs text-muted-foreground sm:px-3 aria-pressed:border-(--attr)/60 aria-pressed:bg-(--attr)/15 aria-pressed:text-foreground aria-pressed:hover:bg-(--attr)/25";
+  "h-9 gap-1.5 rounded-md border border-transparent px-2 text-xs text-muted-foreground sm:px-3 aria-pressed:border-(--attr) aria-pressed:bg-(--attr)/15 aria-pressed:text-foreground aria-pressed:hover:bg-(--attr)/25";
 
 const HeroFilters = ({
   filters,

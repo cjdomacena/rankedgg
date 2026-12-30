@@ -54,7 +54,7 @@ export const loader = async ({ params, request }: Route.LoaderArgs) => {
 export const headers = loaderCacheHeaders;
 
 export const meta = ({ loaderData, location }: Route.MetaArgs) => [
-  { title: `${loaderData?.hero.localized_name ?? "Hero"}${getHeroTab(new URLSearchParams(location.search)) === "guide" ? " Guide" : ""} | RankedGG` },
+  { title: `${loaderData?.hero.localized_name ?? "Hero"}${getHeroTab(new URLSearchParams(location.search)) === "guide" ? " Guide" : ""} | GamerGG` },
 ];
 
 const HeroView = ({

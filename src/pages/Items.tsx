@@ -56,7 +56,7 @@ export const shouldRevalidate = ({
     ? false
     : defaultShouldRevalidate;
 
-export const meta = () => [{ title: "Items | RankedGG" }];
+export const meta = () => [{ title: "Items | GamerGG" }];
 
 // URL param name for each filter
 const PARAMS = { query: "q", category: "cat", stat: "stat", sort: "sort" };

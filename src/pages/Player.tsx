@@ -78,7 +78,7 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
   const player = loaderData?.player;
   const name = player?.proName ?? player?.persona;
   return [
-    { title: `${name ? `${name} - Player Stats` : "Player"} | RankedGG` },
+    { title: `${name ? `${name} - Player Stats` : "Player"} | GamerGG` },
   ];
 };
 

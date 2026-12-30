@@ -19,7 +19,7 @@ import Nav from "./components/navigation/Nav";
 import SearchProvider from "./components/Search/SearchProvider";
 import "./index.css";
 
-export const meta = () => [{ title: "RankedGG" }];
+export const meta = () => [{ title: "GamerGG" }];
 
 export function Layout({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -30,7 +30,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#101512" />
         <link rel="manifest" href="/icons/site.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="icon" href="/icons/favicon.ico" sizes="any" />
         <link
           rel="icon"
           type="image/png"

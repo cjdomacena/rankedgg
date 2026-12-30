@@ -62,7 +62,7 @@ export const loader = async () => {
 
 export const headers = loaderCacheHeaders;
 
-export const meta = () => [{ title: "Draft Helper | RankedGG" }];
+export const meta = () => [{ title: "Draft Helper | GamerGG" }];
 
 // the draft lives in the search params, which the loader never reads
 export const shouldRevalidate = ({

@@ -16,7 +16,7 @@ const rawHero = (id = 1) => ({
 });
 
 const setup = async (t) => {
-  const root = await mkdtemp(join(tmpdir(), "rankedgg-heroes-"));
+  const root = await mkdtemp(join(tmpdir(), "gamergg-heroes-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, "data"));
   await writeFile(join(root, "CHANGELOG.md"), "# Changelog\n");
