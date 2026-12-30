@@ -12,6 +12,7 @@ type Props = {
   info?: HeroTooltipData;
   link?: boolean;
   details?: HeroTooltipDetail[];
+  focusable?: boolean;
 };
 const HeroIcon = ({
   heroIndex,
@@ -21,6 +22,7 @@ const HeroIcon = ({
   info,
   link = false,
   details,
+  focusable = true,
 }: Props) => {
   const stored = getHeroTooltipData(heroIndex, info);
   if (isLoading) {
@@ -30,7 +32,7 @@ const HeroIcon = ({
   if (hero) {
     const image = hero.icon || hero.img;
     return (
-      <HeroTooltip heroId={heroIndex} hero={hero} link={link} details={details} trigger={link ? <Link to={`/heroes/${heroIndex}`} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} /> : <span tabIndex={0} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} />}>
+      <HeroTooltip heroId={heroIndex} hero={hero} link={link} details={details} trigger={link ? <Link to={`/heroes/${heroIndex}`} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} /> : <span tabIndex={focusable ? 0 : undefined} aria-label={hero.name} className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} />}>
         {image ? <img src={getCdnUrl(image)} alt="" loading="lazy" className={cn("size-full object-contain", isRadiant === undefined ? undefined : isRadiant ? "custom-shadow-radiant" : "custom-shadow")} /> : <span aria-hidden="true">?</span>}
       </HeroTooltip>
     );

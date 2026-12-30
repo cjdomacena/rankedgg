@@ -9,7 +9,7 @@ import {
 } from "recharts";
 import { Badge } from "@/components/ui/badge";
 type Props = {
-  data: {
+  data?: {
     value: number | string;
     percentile: number | string;
   }[];
@@ -19,14 +19,14 @@ type Props = {
 };
 const HeroAreaBenchmark = ({ data, title, color, tooltipTitle }: Props) => {
   return (
-    <div className="w-full h-auto bg-card p-2 rounded">
+    <div className="min-w-0 rounded-lg border bg-background/40 p-2">
       <div className="p-2">
-        <Badge variant="secondary" className="ml-1 mt-2" render={<h1 />}>
+        <Badge variant="secondary" className="ml-1 mt-2" render={<h3 />}>
           {title}
         </Badge>
       </div>
-      <div className="h-64 w-full  rounded">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="h-44 w-full rounded sm:h-48">
+        {data?.length ? <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
             margin={{ bottom: 10, left: -20, right: 20, top: 20 }}
@@ -60,7 +60,7 @@ const HeroAreaBenchmark = ({ data, title, color, tooltipTitle }: Props) => {
               fillOpacity={0.8}
             />
           </AreaChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer> : <p className="grid h-full place-items-center text-xs text-muted-foreground">No benchmark data.</p>}
       </div>
     </div>
   );

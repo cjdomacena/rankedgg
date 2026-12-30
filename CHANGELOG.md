@@ -16,6 +16,11 @@ be added by contributors alongside their changes.
 - Added a hero-guides hub with lane-specific item builds, skill order, and talents from recent professional matches, plus Steam community links.
 - Hero guides now use enhanced item and skill tooltips; skill tooltips autoplay muted ability demonstrations.
 - Ability videos now autoplay muted and loop without visible playback controls across hero pages and guide tooltips.
+- Ability clips now load only near the viewport, prefer the smaller MP4 source, and pause offscreen; lightweight ability icons replace separate poster downloads.
+- Hero breakdowns now use a full-width hero backdrop, two-column stats, and quick matchup and benchmark highlights.
+- The main hero page also uses a full-width backdrop and places abilities beside talents on desktop; its breakdown link is labeled explicitly.
+- The hero header now features a centered portrait and ability shortcuts, with a compact vitals, attributes, roles, and combat overview strip.
+- Removed the redundant hero 3D, combat, and growth sections; compacted talents and integrated hero guides into a shareable Guide tab.
 
 ## Dota 2 patch 7.42a
 

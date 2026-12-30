@@ -3,7 +3,6 @@ import { Link } from "react-router";
 const QUICK_LINKS = [
   { to: "/search", label: "Search" },
   { to: "/heroes/all", label: "Heroes" },
-  { to: "/guides", label: "Hero guides" },
   { to: "/matches/public", label: "Public matches" },
   { to: "/matches/professional", label: "Pro matches" },
   { to: "/teams", label: "Teams" },

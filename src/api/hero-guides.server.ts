@@ -48,6 +48,7 @@ export const getHeroGuideData = async (heroId: number, heroName: string) => {
     return {};
   });
   const build = fallbackHeroGuide(popularity, items);
+  if (!Object.values(build.items).some((phase) => phase.length)) return null;
   const keys = Object.values(build.items).flatMap((phase) => phase.map((item) => item.key));
   return { source: "popularity" as const, builds: [build], itemDetails: getTooltipItems(keys, items) };
 };

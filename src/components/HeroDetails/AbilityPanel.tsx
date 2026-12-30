@@ -8,7 +8,7 @@ import Section from "./Section";
 const AbilityVideo = lazy(() => import("./AbilityVideo"));
 
 const videoPlaceholder = (
-  <div className="aspect-video w-full max-w-2xl rounded-xl bg-muted/50" />
+  <div className="aspect-video w-full rounded-xl bg-muted/50" />
 );
 const subscribeNever = () => () => {};
 
@@ -58,11 +58,16 @@ const AghanimNote = ({
 const AbilityPanel = ({
   heroName,
   abilities,
+  selectedKey,
+  onSelect,
 }: {
   heroName: string;
   abilities: TAbility[];
+  selectedKey?: string;
+  onSelect?: (key: string) => void;
 }) => {
-  const [selectedKey, setSelectedKey] = useState(abilities[0]?.key);
+  const [localKey, setLocalKey] = useState(abilities[0]?.key);
+  const activeKey = selectedKey ?? localKey;
   const panelId = useId();
   // false on the server and during hydration: the player is browser only
   const inBrowser = useSyncExternalStore(
@@ -70,7 +75,7 @@ const AbilityPanel = ({
     () => true,
     () => false
   );
-  const selected = abilities.find((a) => a.key === selectedKey);
+  const selected = abilities.find((a) => a.key === activeKey);
   if (!selected) return null;
 
   const facts = [
@@ -84,6 +89,13 @@ const AbilityPanel = ({
 
   return (
     <Section title="Abilities">
+      <div className="mb-4">
+        {inBrowser ? (
+          <Suspense key={selected.key} fallback={videoPlaceholder}>
+            <AbilityVideo heroName={heroName} abilityKey={selected.key} title={selected.name} />
+          </Suspense>
+        ) : videoPlaceholder}
+      </div>
       <ul className="flex flex-wrap gap-2">
         {abilities.map((ability) => (
           <li key={ability.key} className="w-16 sm:w-20">
@@ -91,7 +103,7 @@ const AbilityPanel = ({
               type="button"
               aria-pressed={ability.key === selected.key}
               aria-controls={panelId}
-              onClick={() => setSelectedKey(ability.key)}
+              onClick={() => { setLocalKey(ability.key); onSelect?.(ability.key); }}
               className="group flex w-full flex-col items-center gap-1 rounded-lg outline-none"
             >
               <span className="relative size-14 overflow-hidden rounded-lg opacity-60 ring-2 ring-transparent transition group-hover:opacity-100 group-focus-visible:ring-ring group-aria-pressed:opacity-100 group-aria-pressed:ring-foreground sm:size-16">
@@ -105,29 +117,21 @@ const AbilityPanel = ({
         ))}
       </ul>
 
-      <div id={panelId} className="mt-4 space-y-4 border-t pt-4">
+      <div id={panelId} className="mt-4 grid min-w-0 gap-4 border-t pt-4">
+        <div className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg font-bold">{selected.name}</h3>
           {selected.innate && <Badge variant="outline">Innate</Badge>}
           {selected.scepter && <Badge variant="secondary">Scepter</Badge>}
           {selected.shard && <Badge variant="secondary">Shard</Badge>}
         </div>
-        {inBrowser ? (
-          <Suspense key={selected.key} fallback={videoPlaceholder}>
-            <AbilityVideo
-              heroName={heroName}
-              abilityKey={selected.key}
-              title={selected.name}
-            />
-          </Suspense>
-        ) : (
-          videoPlaceholder
-        )}
+        </div>
+        <div className="min-w-0 space-y-3">
         {selected.desc && (
-          <p className="leading-relaxed whitespace-pre-line">{selected.desc}</p>
+          <p className="text-sm leading-relaxed whitespace-pre-line">{selected.desc}</p>
         )}
         {facts.length > 0 && (
-          <dl className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-2">
             {facts.map(([label, value]) => (
               <div key={label} className="min-w-0 rounded-lg bg-muted/50 p-2">
                 <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -139,7 +143,7 @@ const AbilityPanel = ({
           </dl>
         )}
         {selected.attributes.length > 0 && (
-          <dl className="grid gap-x-6 text-xs sm:grid-cols-2">
+          <dl className="grid gap-x-6 text-xs">
             {selected.attributes.map(({ label, value }, index) => (
               <div
                 key={`${label}-${index}`}
@@ -161,6 +165,7 @@ const AbilityPanel = ({
         {selected.shard && (
           <AghanimNote title="Aghanim's Shard" note={selected.shard} />
         )}
+        </div>
       </div>
     </Section>
   );

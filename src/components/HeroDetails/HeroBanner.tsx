@@ -6,8 +6,10 @@ import { getAbilityImage, getImageUrl } from "../../../utils";
 import { Attributes, type THero } from "../../types";
 import { ATTRIBUTE_COLORS } from "./stats";
 import HeroTooltip from "../Heroes/HeroTooltip";
+import SkillTooltip from "../Guides/SkillTooltip";
+import type { TAbility } from "./data";
 
-const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; updatedAt: string } }) => {
+const HeroBanner = ({ hero, patch, abilities = [], selectedAbility, onAbilitySelect }: { hero: THero; patch: { patch: string; updatedAt: string }; abilities?: TAbility[]; selectedAbility?: string; onAbilitySelect?: (key: string) => void }) => {
   const color = ATTRIBUTE_COLORS[hero.primary_attr];
   const attribute = Attributes[hero.primary_attr];
   const AttackIcon = hero.attack_type === "Ranged" ? TbBow : TbSwords;
@@ -15,26 +17,14 @@ const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; upda
 
   return (
     <header
-      className="relative isolate overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10"
+      className="relative isolate w-full overflow-hidden border-b border-border/50 bg-card"
       style={{ borderBottom: `3px solid ${color}` }}
     >
-      <img
-        src={image}
-        alt=""
-        aria-hidden
-        className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-30 blur-2xl"
-      />
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background: `linear-gradient(100deg, transparent 20%, ${color}33)`,
-        }}
-      />
-      <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
-        <HeroTooltip heroId={hero.id} hero={hero} className="w-full sm:w-80">
-          <img src={image} alt={hero.localized_name} className="aspect-video w-full rounded-lg object-cover shadow-xl" />
-        </HeroTooltip>
-        <div className="flex min-w-0 flex-col items-start gap-3">
+      <img src={image} alt="" aria-hidden="true" fetchPriority="high" className="pointer-events-none absolute inset-0 -z-20 size-full scale-110 object-cover object-[center_35%] opacity-65 blur-xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-background/85 via-background/50 to-background/75" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: `linear-gradient(100deg, transparent 15%, ${color}25)` }} />
+      <div className="mx-auto grid w-full max-w-6xl gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] lg:items-center">
+        <div className="relative z-10 flex min-w-0 flex-col items-start gap-3">
           <h1 className="text-3xl font-bold tracking-wide sm:text-4xl">
             {hero.localized_name}
           </h1>
@@ -66,9 +56,13 @@ const HeroBanner = ({ hero, patch }: { hero: THero; patch: { patch: string; upda
               className: "h-10 px-4 ring-1 ring-foreground/20",
             })}
           >
-            Hero Benchmarks
-          </Link><Link to={`/compare?kind=heroes&a=${hero.id}`} className={buttonVariants({ variant: "outline" })}>Compare hero</Link><Link to={`/heroes/${hero.id}/guides`} className={buttonVariants({ variant: "outline" })}>Hero guides</Link></div>
+            Hero breakdown
+          </Link><Link to={`/compare?kind=heroes&a=${hero.id}`} className={buttonVariants({ variant: "outline" })}>Compare hero</Link><Link to={`/heroes/${hero.id}?tab=guide`} className={buttonVariants({ variant: "outline" })}>Hero guide</Link></div>
         </div>
+        <HeroTooltip heroId={hero.id} hero={hero} className="mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none">
+          <img src={image} alt={hero.localized_name} className="aspect-video w-full rounded-lg object-contain" />
+        </HeroTooltip>
+        {abilities.length > 0 && <div className="relative z-10 min-w-0 lg:justify-self-end"><h2 className="mb-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase">Abilities</h2><div className="flex flex-wrap gap-2 lg:max-w-72 lg:justify-end">{abilities.slice(0, 6).map((ability, index) => <SkillTooltip key={ability.key} heroName={hero.name} skill={{ id: index, key: ability.key, name: ability.name, img: ability.img, count: 0 }} ability={ability} label={`View ${ability.name}`} selected={selectedAbility === ability.key} onSelect={() => onAbilitySelect?.(ability.key)} side="bottom" className="size-10 rounded-lg border bg-background/70 opacity-75 transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-primary sm:size-12" />)}</div>{abilities.length > 6 && <button type="button" onClick={() => onAbilitySelect?.(abilities[0].key)} className="mt-2 text-xs text-primary hover:underline lg:block lg:ml-auto">View all {abilities.length} abilities</button>}</div>}
       </div>
     </header>
   );

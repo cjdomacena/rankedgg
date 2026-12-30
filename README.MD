@@ -34,7 +34,7 @@ An uncached player page makes several OpenDota requests, so set `OPENDOTA_API_KE
 
 `/search` finds players, heroes, and matches. `/players?q=...` remains available for player searches.
 
-`/guides` contains hero guides with lane-specific item builds, skill order, and talents from recent professional matches. Every hero also links to community guides on Steam.
+Each hero page has a Guide tab (`/heroes/:id?tab=guide`) with lane-specific item builds, skill order, and talents from recent professional matches, plus links to community guides on Steam.
 
 ### Hero data and patches
 

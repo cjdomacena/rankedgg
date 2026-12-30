@@ -1,27 +1,31 @@
 import { Progress } from "@/components/ui/progress";
 import HeroIcon from "../HeroIcon";
+import { getHeroTooltipData } from "../HeroTooltip";
+import type { TMatchup } from "../../../types";
 
 type Props = {
-  hero: any;
-  max: number;
+  hero: TMatchup & { info?: { localized_name?: string; icon: string } };
+  max?: number;
 };
 
 const HeroMatchupCard = ({ hero, max }: Props) => {
+  const name = getHeroTooltipData(hero.hero_id, hero.info)?.name ?? "Unknown hero";
+  const rate = hero.games_played ? `${(hero.wins / hero.games_played * 100).toFixed(1)}%` : "—";
   return (
     <div
-      className="w-full p-4 inline-flex gap-4 items-center bg-card text-card-foreground ring-1 ring-foreground/10 rounded-xl"
+      className="flex w-full min-w-0 items-center gap-2 rounded-lg border bg-background/40 p-2"
       key={hero.hero_id}
     >
-      <HeroIcon heroIndex={hero.hero_id} info={hero.info} isRadiant={true} />
-      <div className="w-full">
-        <div className="flex justify-between mb-1 text-xs text-muted-foreground">
-          <span>{hero.wins} Wins</span>
-          <span>{hero.games_played} games</span>
+      <HeroIcon heroIndex={hero.hero_id} info={hero.info} isRadiant={true} className="size-8" />
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex items-center justify-between gap-2 text-xs"><span className="truncate font-medium" title={name}>{name}</span><span className="shrink-0 font-semibold tabular-nums">{rate}</span></div>
+        <div className="mb-1 flex justify-between gap-2 text-[10px] text-muted-foreground">
+          <span>{hero.wins} wins</span><span>{hero.games_played} games</span>
         </div>
         <Progress
-          aria-label="Wins"
+          aria-label={`${name} win rate`}
           value={hero.wins}
-          max={max}
+          max={max ?? (hero.games_played || 1)}
           indicatorClassName="bg-green-500"
         />
       </div>
