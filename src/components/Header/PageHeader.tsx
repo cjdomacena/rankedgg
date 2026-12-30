@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type JSX } from 'react'
 
 type Props = {
 	icon: JSX.Element;
@@ -11,7 +11,7 @@ const PageHeader = ({icon, title, className = null}: Props) => {
     <div className={`flex ${className ? className : 'items-center'}`}>
       {icon}
       {typeof title === "string" ? (
-        <h1 className="text-white text-2xl font-black">{title}</h1>
+        <h1 className="text-foreground text-2xl font-black">{title}</h1>
       ) : (
         title
       )}

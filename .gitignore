@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env
 temp.txt
+build
+.react-router
+.netlify

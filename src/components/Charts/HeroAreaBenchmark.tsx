@@ -7,6 +7,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { Badge } from "@/components/ui/badge";
 type Props = {
   data: {
     value: number | string;
@@ -18,9 +19,11 @@ type Props = {
 };
 const HeroAreaBenchmark = ({ data, title, color, tooltipTitle }: Props) => {
   return (
-    <div className="w-full h-auto bg-black/30 p-2 rounded">
+    <div className="w-full h-auto bg-card p-2 rounded">
       <div className="p-2">
-        <h1 className="ml-1 mt-2 badge">{title}</h1>
+        <Badge variant="secondary" className="ml-1 mt-2" render={<h1 />}>
+          {title}
+        </Badge>
       </div>
       <div className="h-64 w-full  rounded">
         <ResponsiveContainer width="100%" height="100%">
@@ -38,7 +41,7 @@ const HeroAreaBenchmark = ({ data, title, color, tooltipTitle }: Props) => {
               content={({ active, payload }) => {
                 if (active && payload?.length && payload) {
                   return (
-                    <div className="w-auto bg-black/50 text-xs p-2 rounded border-0">
+                    <div className="w-auto bg-popover text-popover-foreground text-xs p-2 rounded ring-1 ring-foreground/10">
                       <p>
                         {tooltipTitle} - {Number(payload[0].value).toFixed(2)}
                       </p>

@@ -1,6 +1,12 @@
 import { useEffect, useId, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { useGetPlayers, useGetTeam, useGetTeamHeroes } from "../api";
+import { Link, useNavigate, useParams } from "react-router";
+import {
+  ApiError,
+  useGetPlayers,
+  useGetTeam,
+  useGetTeamHeroes,
+} from "../api";
+import ErrorComponent from "../components/Error";
 import HeroMatchupCard from "../components/Heroes/Matchups/HeroMatchupCard";
 import PrimaryLayout from "../components/Layouts/PrimaryLayout";
 import PlayerCard from "../components/Players/PlayerCard";
@@ -10,28 +16,44 @@ import FilterWinsAndGames from "../components/Utilility/FilterWinsAndGames";
 import TeamLoading from "../components/Utilility/TeamLoading";
 import { TPlayers, TTeam } from "./../types";
 import TeamMatches from "./TeamMatches";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
+import Divider from "../components/Utilility/Divider";
 
 type Props = {};
 
 const Team = (props: Props) => {
   const { id } = useParams();
-  const { data: t } = useGetTeam(Number(id));
-  const { data: p } = useGetPlayers(Number(id));
-  const { data: h } = useGetTeamHeroes(Number(id));
+  const { data: t, error: teamError } = useGetTeam(Number(id));
+  const { data: p, error: playersError } = useGetPlayers(Number(id));
+  const { data: h, error: heroesError } = useGetTeamHeroes(Number(id));
+  const error = teamError ?? playersError ?? heroesError;
+  const isNotFound = error instanceof ApiError && error.status === 404;
 
   const uid = useId();
 
   const [players, setPlayers] = useState<TPlayers[] | null>(null);
   const [team, setTeam] = useState<TTeam | null>(null);
   const [heroes, setHeroes] = useState<any>(null);
-  const [wins, setWins] = useState<number>(15);
-  const [games, setGames] = useState<number>(25);
+  const [wins, setWins] = useState<number>(0);
+  const [games, setGames] = useState<number>(0);
   const [isInitialWins, setIsInitialWins] = useState<boolean>(true);
   const [isInitialGames, setIsInitialGames] = useState<boolean>(true);
   const [matchInterval, setMatchInterval] = useState<number>(1);
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (isNotFound || t === null) {
+      navigate(`/error/team-not-found`);
+    }
     if (t) {
       if (t.hasOwnProperty("error") || t.length === 0) {
         navigate(`/error/team-not-found`);
@@ -56,25 +78,33 @@ const Team = (props: Props) => {
       setTeam(null);
       setPlayers(null);
     };
-  }, [t, p, id, h]);
+  }, [t, p, id, h, isNotFound]);
+
+  if (error && !isNotFound) return <ErrorComponent />;
 
   return (
     <PrimaryLayout>
-      <div className="w-full  bg-black/30">
+      <div className="w-full bg-card">
         <div className="container mx-auto">
-          <div className="text-sm breadcrumbs mb-4 p-4">
-            <ul>
-              <li>
-                <Link to={"/"}>Home</Link>
-              </li>
-              <li>
-                <Link to={"/teams"}>Teams</Link>
-              </li>
-              <li className="font-bold">
-                <Link to={"/"}>{team?.tag ?? ""}</Link>
-              </li>
-            </ul>
-          </div>
+          <Breadcrumb className="mb-4 p-4">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<Link to={"/"} />}>Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<Link to={"/teams"} />}>
+                  Teams
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem className="font-bold text-foreground">
+                <BreadcrumbLink render={<Link to={"/"} />}>
+                  {team?.tag ?? ""}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
         </div>
       </div>
 
@@ -86,24 +116,25 @@ const Team = (props: Props) => {
         ) : (
           <TeamLoading />
         )}
-        <div className="divider my-12" />
+        <Divider className="my-12" />
         <div className="w-full flex justify-between items-center mb-8">
-          <h2 className="text-gray-100 font-bold">Recent Matches</h2>
-          <select
-            className="select select-bordered w-fit max-w-xs mb-4"
+          <h2 className="text-foreground font-bold">Recent Matches</h2>
+          <NativeSelect
+            className="max-w-xs mb-4"
+            aria-label="Match interval"
             defaultValue={matchInterval}
             onChange={(e) => setMatchInterval(Number(e.target.value))}
           >
-            <option value={matchInterval} disabled>
+            <NativeSelectOption value={matchInterval} disabled>
               {matchInterval} month
-            </option>
-            <option value={1}>1 month</option>
-            <option value={2}>2 months</option>
-            <option value={3}>3 months</option>
-            <option value={4}>4 months</option>
-            <option value={5}>5 months</option>
-            <option value={6}>6 months</option>
-          </select>
+            </NativeSelectOption>
+            <NativeSelectOption value={1}>1 month</NativeSelectOption>
+            <NativeSelectOption value={2}>2 months</NativeSelectOption>
+            <NativeSelectOption value={3}>3 months</NativeSelectOption>
+            <NativeSelectOption value={4}>4 months</NativeSelectOption>
+            <NativeSelectOption value={5}>5 months</NativeSelectOption>
+            <NativeSelectOption value={6}>6 months</NativeSelectOption>
+          </NativeSelect>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,550px),1fr))] gap-12">
           <TeamMatches
@@ -113,7 +144,7 @@ const Team = (props: Props) => {
             interval={matchInterval}
           />
         </div>
-        <div className="divider w-full my-12">Active Players</div>
+        <Divider className="my-12">Active Players</Divider>
 
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4">
           {players
@@ -127,13 +158,10 @@ const Team = (props: Props) => {
                 ) : null
               )
             : [0, 1, 2, 3, 4].map((n) => (
-                <div
-                  className="bg-black/30 h-32 animate-pulse rounded"
-                  key={`players-loading-${n}`}
-                ></div>
+                <Skeleton className="h-32 rounded-xl" key={`players-loading-${n}`} />
               ))}
         </div>
-        <div className="divider my-12">Former Players</div>
+        <Divider className="my-12">Former Players</Divider>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4">
           {players
             ? players.map((player, index: number) =>
@@ -149,7 +177,7 @@ const Team = (props: Props) => {
                 <PlayerCardLoading key={`former-player-loading-${n}`} />
               ))}
         </div>
-        <div className="divider my-12">Heroes</div>
+        <Divider className="my-12">Heroes</Divider>
         {heroes && heroes.length > 0 ? (
           <FilterWinsAndGames
             maxGames={heroes[0].games_played}
@@ -168,9 +196,7 @@ const Team = (props: Props) => {
           {heroes
             ? heroes.map((hero: any, index: number) =>
                 heroes.length > 0 ? (
-                  hero.wins >= (wins === 0 || isInitialWins ? 25 : wins) &&
-                  hero.games_played >=
-                    (games === 0 || isInitialGames ? 50 : games) ? (
+                  hero.wins >= wins && hero.games_played >= games ? (
                     <HeroMatchupCard
                       hero={hero}
                       max={heroes[0].wins}
@@ -178,8 +204,8 @@ const Team = (props: Props) => {
                     />
                   ) : null
                 ) : (
-                  <div className="text-center  w-full mx-auto p-2 text-gray-400 text-xs">
-                    <span className="w-fit p-2 bg-black/30 rounded">
+                  <div className="text-center  w-full mx-auto p-2 text-muted-foreground text-xs">
+                    <span className="w-fit p-2 bg-muted rounded">
                       No Data available.
                     </span>
                   </div>
@@ -187,16 +213,16 @@ const Team = (props: Props) => {
               )
             : [0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
                 <div
-                  className="w-full p-4 inline-flex gap-4 items-center bg-base-300 rounded "
+                  className="w-full p-4 inline-flex gap-4 items-center bg-card text-card-foreground ring-1 ring-foreground/10 rounded-xl"
                   key={`hero-loading-${n}`}
                 >
-                  <div className="w-6 h-6 bg-black/30"></div>
+                  <Skeleton className="w-6 h-6 shrink-0" />
                   <div className="w-full">
-                    <label className="label p-0">
-                      <span className="label-text-alt">0 Wins</span>
-                      <span className="label-text-alt">0 games played</span>
-                    </label>
-                    <progress className="progress w-full bg-white/20" />
+                    <div className="flex justify-between mb-1 text-xs text-muted-foreground">
+                      <span>0 Wins</span>
+                      <span>0 games played</span>
+                    </div>
+                    <Progress aria-label="Loading" value={null} />
                   </div>
                 </div>
               ))}

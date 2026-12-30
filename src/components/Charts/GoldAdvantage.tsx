@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+
 import { FaCoins } from "react-icons/fa";
 import {
   ResponsiveContainer,
@@ -19,50 +19,41 @@ type Props = {
 
 const GoldAdvantage = ({ match, type }: Props) => {
   const teamAdvantage = () => {
-    const data: any = [];
-    if (match.radiant_gold_adv && match.radiant_xp_adv) {
-      if (type === "gold") {
-        match.radiant_gold_adv.map((g: any, index: number) =>
-          data.push({
-            name: `${index}:00`,
-            value: Number(g),
-          }),
-        );
-      }
-      if (type === "xp") {
-        match.radiant_xp_adv.map((g: any, index: number) =>
-          data.push({
-            name: `${index}:00`,
-            value: Number(g),
-          }),
-        );
-      }
+    const data: { name: string; value: number | null }[] = [];
+    const values = type === "gold" ? match.radiant_gold_adv : match.radiant_xp_adv;
+    if (Array.isArray(values)) {
+      values.forEach((value: unknown, index: number) => data.push({
+        name: `${index}:00`,
+        value: typeof value === "number" && Number.isFinite(value) ? value : null,
+      }));
     }
 
     return { data };
   };
   const { data } = teamAdvantage();
 
-  const dataMin = Math.floor(Math.min(...data.map((i: any) => i.value))) + -Math.abs(2000);
-  const dataMax = Math.ceil(Math.max(...data.map((i: any) => i.value))) + Math.abs(dataMin / 2);
+  const values = data.flatMap(({ value }) => value === null ? [] : [value]);
+  const min = values.length ? Math.min(...values) : 0;
+  const max = values.length ? Math.max(...values) : 0;
+  const dataMin = Math.floor(min) - 2000;
+  const dataMax = Math.ceil(max) + Math.abs(dataMin / 2);
 
   const gradientOffset = () => {
-    const dataMax = Math.max(...data.map((i: any) => i.value));
-    const dataMin = Math.min(...data.map((i: any) => i.value));
+    if (max === min) return max >= 0 ? 1 : 0;
 
-    if (dataMax <= 0) {
+    if (max <= 0) {
       return 0;
     }
-    if (dataMin >= 0) {
+    if (min >= 0) {
       return 1;
     }
 
-    return dataMax / (dataMax - dataMin);
+    return max / (max - min);
   };
 
   return (
 
-      <ResponsiveContainer width="100%" height="100%" className="rounded-b bg-black/50">
+      <ResponsiveContainer width="100%" height="100%" className="rounded-b bg-card">
         <ComposedChart data={data} margin={{ left: 0, top: 20, bottom: 20, right: 15 }}>
           <Tooltip
             content={({ label, payload, active }: any) => (

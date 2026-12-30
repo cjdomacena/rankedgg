@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type JSX } from "react";
 import { TPublicMatches } from "../../types";
 
 type Props = {
@@ -12,7 +12,7 @@ const MatchesLayout = ({ isRadiantWin, children }: Props) => {
   return (
     <div
       className={`
-      w-full bg-neutral/80  flex flex-wrap  items-center rounded 
+      w-full bg-card text-card-foreground  flex flex-wrap  items-center rounded-xl 
       xl:border-l-4 
       xl:border-t-0 
       lg:border-t-0 

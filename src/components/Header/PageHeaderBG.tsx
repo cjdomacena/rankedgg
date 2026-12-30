@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import pageBg from "./../../assets/pagebg.jpg";
 
 type Props = {
@@ -6,7 +7,7 @@ type Props = {
 
 const PageHeaderBG = ({ children }: Props) => {
   return (
-    <div className="w-full   text-white relative">
+    <div className="w-full   text-foreground relative">
 
       {/* <img
         src={pageBg}

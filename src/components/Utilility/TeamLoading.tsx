@@ -1,12 +1,11 @@
 import React from 'react'
+import { Skeleton } from '@/components/ui/skeleton'
 
 type Props = {}
 
 const TeamLoading = (props: Props) => {
   return (
-    <div className="p-6 bg-black/50 w-full rounded flex justify-center shadow relative h-64 animate-pulse">
-      
-    </div>
+    <Skeleton className="w-full rounded-xl h-64" />
   );
 }
 

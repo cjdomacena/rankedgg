@@ -1,5 +1,6 @@
 import React, { Dispatch, SetStateAction } from "react";
 import { FaCoins } from "react-icons/fa";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 type Props = {
   title: string;
@@ -9,8 +10,8 @@ type Props = {
 
 const ChartHeader = ({ title, toggle, setToggle }: Props) => {
   return (
-    <div className="bg-black/50 flex items-center justify-center px-6 py-2 rounded-t">
-      <h2 className="text-white font-semibold text-sm  flex items-center gap-2">
+    <div className="bg-muted flex items-center justify-center px-6 py-2 rounded-t">
+      <h2 className="text-foreground font-semibold text-sm  flex items-center gap-2">
         {title === "Gold" ? (
           <FaCoins className="text-[#f4d54b] w-4 h-4 mr-1" />
         ) : (
@@ -21,18 +22,25 @@ const ChartHeader = ({ title, toggle, setToggle }: Props) => {
 
         {toggle ? "Team" : "Players"}
       </h2>
-      <ul className="text-xs flex btn-group w-fit ml-auto p-4 ">
-        <button
-          className={`btn btn-xs ${toggle ? "btn-active" : ""}`}
-          onClick={() => setToggle(true)}>
-          Team
-        </button>
-        <button
-          className={`btn btn-xs ${!toggle ? "btn-active" : ""}`}
-          onClick={() => setToggle(false)}>
-          Players
-        </button>
-      </ul>
+      <div className="ml-auto p-4">
+        <ToggleGroup
+          variant="outline"
+          size="sm"
+          spacing={0}
+          aria-label={`${title} chart view`}
+          value={[toggle ? "team" : "players"]}
+          onValueChange={(value) => {
+            // pressing the active item yields an empty array; keep the selection
+            if (value.length > 0) setToggle(value[0] === "team");
+          }}>
+          <ToggleGroupItem value="team" className="text-xs data-pressed:bg-primary data-pressed:text-primary-foreground">
+            Team
+          </ToggleGroupItem>
+          <ToggleGroupItem value="players" className="text-xs data-pressed:bg-primary data-pressed:text-primary-foreground">
+            Players
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
     </div>
   );
 };

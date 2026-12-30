@@ -26,7 +26,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
     const keys: any = [];
     if (match.players[0] && match.players && match.players[0][type]) {
       match.players[0][type].forEach((_: any, index: number) => {
-        const obj = { time: `${index}:00` };
+        const obj: Record<string, string | number> = { time: `${index}:00` };
         match.players.map((player: any) => {
           const hero = player.hero_id;
           obj[hero] = player[type][index];
@@ -47,7 +47,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
       <ResponsiveContainer
         width="100%"
         height="100%"
-        className="rounded-b bg-black/50"
+        className="rounded-b bg-card"
       >
         <LineChart
           data={data}
@@ -57,14 +57,14 @@ const PlayerGPMChart = ({ match, type }: Props) => {
             <Tooltip
               content={({ label, active, payload }) => {
                 if (payload && payload.length > 0 && active) {
-                  const sortedData = payload?.sort(
+                  const sortedData = [...payload].sort(
                     (a, b) => Number(b.value) - Number(a.value)
                   );
 
                   return (
                     <CustomChartToolip>
-                      <div className="rounded ring ring-white/10 bg-gray-900">
-                        <p className=" p-2 rounded-t flex text-sm justify-center border-b-2 border-white/10  items-center">
+                      <div className="rounded ring ring-foreground/10 bg-popover text-popover-foreground">
+                        <p className=" p-2 rounded-t flex text-sm justify-center border-b-2 items-center">
                           <FaClock className="w-3 h-3 mr-1" />
                           {label}
                         </p>
@@ -78,7 +78,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
                               }}
                             >
                               <ImageExists
-                                src={img(data.dataKey ?? "", "")}
+                                src={img(String(data.dataKey ?? ""), "")}
                                 alt={""}
                                 className=" w-6 h-6 mr-1"
                               />
@@ -109,7 +109,7 @@ const PlayerGPMChart = ({ match, type }: Props) => {
             dataKey={"time"}
           />
           {match.players.map((player: any, i: number) => {
-            const playerColor = PLAYER_COLORS[player.player_slot];
+            const playerColor = PLAYER_COLORS[player.player_slot as keyof typeof PLAYER_COLORS];
             return (
               <Line
                 dot={false}

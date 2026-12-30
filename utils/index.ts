@@ -10,24 +10,9 @@ import {
   TAghsShard,
   TAllAbilities,
   THero,
-  THeroTrend,
   TTeam,
   TTeamMatches,
 } from "./../src/types/index";
-import { HEROES } from "./heroes";
-export const filterHeroes = (type: string, heroes: THero[]) => {
-  const filteredHeroes = heroes.filter((hero) => hero.primary_attr === type);
-  return filteredHeroes;
-};
-
-export const filterSearchHero = (q: string, heroList: string[]): string[] => {
-  const filteredHeroes = heroList.filter((hero) => {
-    if (hero.includes(q.toLowerCase())) {
-      return hero;
-    }
-  });
-  return filteredHeroes;
-};
 
 export const formatHeroName = (name: string): string => {
   return name.split("-").join(" ").toLowerCase();
@@ -35,89 +20,43 @@ export const formatHeroName = (name: string): string => {
 
 export const sortHeroesBy = () => {};
 
-export const getPercentWinRate = (wins: number, picks: number) => {
-  const total = (wins * 100) / picks;
-  return Number(total.toPrecision(5));
+const IMAGE_BASE_URL = (
+  import.meta.env.VITE_IMAGE_CDN || "https://cdn.cloudflare.steamstatic.com"
+).replace(/\/+$/, "");
+
+export const getCdnUrl = (path: string) =>
+  `${IMAGE_BASE_URL}/${path.replace(/^\/+/, "")}`;
+
+// filled by the heroes query, so components using a hero id must subscribe to useInitialHeroes
+const heroIcons = new Map<string, string>();
+
+export const setHeroIcons = (heroes: Record<string, THero>) => {
+  Object.values(heroes).forEach((hero) =>
+    heroIcons.set(String(hero.id), hero.icon)
+  );
 };
 
-export const cleanHeroStats = (heroStats: any) => {
-  const cleanedHeroStats: any = [];
-  const selectedKeys: string[] = [
-    "id",
-    "name",
-    "localized_name",
-    "icon",
-    "hero_id",
-    "turbo_picks",
-    "turbo_wins",
-    "pro_ban",
-    "pro_win",
-    "pro_pick",
-    "1_pick",
-    "1_win",
-    "2_pick",
-    "2_win",
-    "3_pick",
-    "3_win",
-    "4_pick",
-    "4_win",
-    "5_pick",
-    "5_win",
-    "6_pick",
-    "6_win",
-    "7_pick",
-    "7_win",
-    "8_pick",
-    "8_win",
-  ];
-  heroStats.map((stat: THeroTrend) => {
-    let tempObj: any = {};
-    Object.entries(stat).forEach(([key, value]) => {
-      if (selectedKeys.indexOf(key.toString()) >= 0) {
-        tempObj[key] = value;
-
-        const tempKey = key.split("_");
-        if (tempKey.length > 1 && isNaN(Number(tempKey[0])) === false) {
-          tempObj[`${tempKey[0]}_wr`] = getPercentWinRate(
-            stat[`${tempKey[0]}_win`],
-            stat[`${tempKey[0]}_pick`]
-          );
-        }
-        if (tempKey[0] === "pro") {
-          tempObj[`${tempKey[0]}_wr`] = getPercentWinRate(
-            stat[`${tempKey[0]}_win`],
-            stat[`${tempKey[0]}_pick`]
-          );
-        }
-      }
-    });
-    cleanedHeroStats.push(tempObj);
-  });
-  return cleanedHeroStats;
-};
-
+// undefined (no src attribute) until the path is known
 export const getImageUrl = (
   heroIndex: number | null | string,
   src: string = ""
 ) => {
-  return heroIndex
-    ? import.meta.env.VITE_IMAGE_CDN + HEROES[heroIndex].icon
-    : import.meta.env.VITE_IMAGE_CDN + src;
+  const path = heroIndex ? heroIcons.get(String(heroIndex)) : src;
+  return path ? getCdnUrl(path) : undefined;
 };
 
 export const getAbilityImage = (type: string) => {
-  return (
-    import.meta.env.VITE_IMAGE_CDN +
+  return getCdnUrl(
     `apps/dota2/images/dota_react/icons/hero_${type.toLowerCase()}.png`
   );
 };
 
 export const getPlayerImage = (id: number | string) => {
-  return import.meta.env.VITE_IMAGE_CDN + `apps/dota2/images/players/${id}.png`;
+  return getCdnUrl(`apps/dota2/images/players/${id}.png`);
 };
 
 export const getHeroAbilityImage = (src: string) => {
-  return import.meta.env.VITE_IMAGE_CDN + src;
+  return getCdnUrl(src);
 };
 
 export const formatDuration = (duration: number) => {
@@ -138,7 +77,7 @@ export const formatStartTime = (startTime: number, duration: number) => {
   const startDate = new Date(startTime * 1000 + duration);
   const today = new Date();
   let delta = Math.abs(today.valueOf() - startDate.valueOf()) / 1000;
-  const result = {};
+  const result = { days: 0, hours: 0, minutes: 0 };
   // calculate (and subtract) whole days
   const days = Math.floor(delta / 86400);
   result["days"] = days;
@@ -178,11 +117,14 @@ export const formatStartTime = (startTime: number, duration: number) => {
   }
 };
 
+// base_attack_time is the hero's base attack speed (usually 100);
+// attack_rate is the seconds per attack at 100 attack speed
 export const calculateAttackSpeedInSec = (
   attack_rate: number,
-  base_agi: number
+  base_agi: number,
+  base_attack_time: number
 ) => {
-  const attackSpeed = attack_rate / (1 + base_agi / 100);
+  const attackSpeed = (attack_rate * 100) / (base_attack_time + base_agi);
   return Math.round((attackSpeed + Number.EPSILON) * 100) / 100;
 };
 
@@ -191,10 +133,11 @@ export const calculateRegen = (base_str: number) => {
   return MULTIPLIER * base_str;
 };
 
-export const calculateAttackSpeed = (attack_rate: number, base_agi: number) => {
-  return Math.round(
-    (1.62 / (attack_rate / (1 + (1.25 * base_agi) / 100))) * 100
-  );
+export const calculateAttackSpeed = (
+  base_attack_time: number,
+  base_agi: number
+) => {
+  return Math.round(base_attack_time + base_agi);
 };
 
 export const calculateMinMaxDamage = (
@@ -204,33 +147,34 @@ export const calculateMinMaxDamage = (
   base_attack_min: number,
   base_attack_max: number,
   primary_attr: string,
-  rangeSlider: number,
+  level: number,
   gain: number = 1
 ) => {
+  const addedLevels = ATTRIBUTE_LEVELS[level] ?? 0;
+  const gained = (level - 1) * gain;
+
   let attribute = 0;
   switch (primary_attr) {
     case "agi":
-      attribute = base_agi;
+      attribute = base_agi + gained + addedLevels;
       break;
     case "int":
-      attribute = base_int;
+      attribute = base_int + gained + addedLevels;
       break;
     case "str":
-      attribute = base_str;
+      attribute = base_str + gained + addedLevels;
       break;
-    default:
-      attribute = 1;
+    case "all":
+      // gain is the sum of all three gains, and each attribute gets the bonus
+      attribute =
+        0.45 * (base_str + base_agi + base_int + gained + 3 * addedLevels);
       break;
   }
 
-  const addedLevels = ATTRIBUTE_LEVELS[rangeSlider] ?? 0;
+  // epsilon keeps float error from flooring a whole number down
   return {
-    min: Math.floor(
-      attribute + (base_attack_min + rangeSlider * gain) + addedLevels
-    ),
-    max: Math.floor(
-      attribute + base_attack_max + rangeSlider * gain + addedLevels
-    ),
+    min: Math.floor(base_attack_min + attribute + 1e-9),
+    max: Math.floor(base_attack_max + attribute + 1e-9),
   };
 };
 
@@ -240,18 +184,10 @@ export const calculateArmor = (
   agi_gain: number,
   rangeSlider: number
 ) => {
-  const armorModifer = 0.16;
   const addedLevels = ATTRIBUTE_LEVELS[rangeSlider] ?? 0;
+  const agi = base_agi + (rangeSlider - 1) * agi_gain + addedLevels;
 
-  const armor =
-    base_armor +
-    (base_agi +
-      ((rangeSlider - 1) * agi_gain +
-        (rangeSlider - 1) * (agi_gain * armorModifer) +
-        addedLevels * armorModifer)) /
-      6;
-
-  return armor.toFixed(1);
+  return (base_armor + agi / 6).toFixed(1);
 };
 
 export const calculateAttributeLevel = (
@@ -270,33 +206,21 @@ export const calculateHealth = (
   level: number,
   type: string
 ) => {
-  let multiplier = 18;
-  if (type === "str") {
-    multiplier = 22.5;
-  }
-  const hpFromStrength = Math.round(
-    (str_gain * (level - 1) + base_str) * multiplier
-  );
   const addedLevels = ATTRIBUTE_LEVELS[level] ?? 0;
-  return hpFromStrength + addedLevels + 200;
+  const str = base_str + (level - 1) * str_gain + addedLevels;
+  return Math.round(base_health + 20 * str);
 };
 
 export const calculateMana = (
-  base_health: number,
+  base_mana: number,
   base_int: number,
   int_gain: number,
   level: number,
   type: string
 ) => {
-  let multiplier = 12;
-  if (type === "int") {
-    multiplier = 75;
-  }
-  const hpFromInt = Math.round(
-    (int_gain * (level - 1) + base_int) * multiplier
-  );
   const addedLevels = ATTRIBUTE_LEVELS[level] ?? 0;
-  return hpFromInt + addedLevels + 75;
+  const int = base_int + (level - 1) * int_gain + addedLevels;
+  return Math.round(base_mana + 12 * int);
 };
 
 export const getPrimaryGain = (
@@ -312,6 +236,8 @@ export const getPrimaryGain = (
       return str_gain;
     case "int":
       return int_gain;
+    case "all":
+      return agi_gain + str_gain + int_gain;
     default:
       return 0;
   }
@@ -322,7 +248,7 @@ export const getAbilityInfo = (
   allAbilities: TAllAbilities[]
 ) => {
   const abilities: TAllAbilities[] = [];
-  abilityList.map((ability: string) => abilities.push(allAbilities[ability]));
+  abilityList.map((ability: string) => abilities.push(allAbilities[ability as unknown as number]));
   return abilities;
 };
 
@@ -335,7 +261,8 @@ export const getAghsShardDesc = (
 };
 
 export const getGameModeName = (gameMode: string | number) => {
-  return GAME_MODES[gameMode].name.split("_").join(" ");
+  const mode = GAME_MODES[gameMode as keyof typeof GAME_MODES];
+  return (mode?.name ?? "unknown").split("_").join(" ");
 };
 
 export const getHeroLevel = (xp: number) => {

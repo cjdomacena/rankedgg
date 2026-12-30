@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type JSX } from 'react'
 
 type Props = {
 	el: JSX.Element | JSX.Element[]

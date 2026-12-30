@@ -9,28 +9,29 @@ import rank7 from "../../assets/rank_icon_7.png";
 import rank8 from "../../assets/rank_icon_8.png";
 
 type Props = {
-  avg_mmr: number;
+  avg_rank_tier: number;
 };
 
-const RankImage = ({ avg_mmr }: Props) => {
-  if (avg_mmr > 0 && avg_mmr <= 770 - 1) {
-    return <img src={rank1} alt="Herald Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 770 && avg_mmr <= 1540 - 1) {
-    return <img src={rank2} alt="Guardian Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 1540 && avg_mmr <= 2310 - 1) {
-    return <img src={rank3} alt="Crusader Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 2310 && avg_mmr <= 3080 - 1) {
-    return <img src={rank4} alt="Archon Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 3080 && avg_mmr <= 3850 - 1) {
-    return <img src={rank5} alt="Legend Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 3850 && avg_mmr <= 4620 - 1) {
-    return <img src={rank6} alt="Ancient Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 4620 && avg_mmr <= 5420 - 1) {
-    return <img src={rank7} alt="Divine Rank" className="w-8 h-8" />;
-  } else if (avg_mmr >= 5420) {
-    return <img src={rank8} alt="Immortal Rank" className="w-8 h-8" />;
-  } else {
-    return <img src={rank0} alt="Uncalibrated" className="w-8 h-8" />;
+const RankImage = ({ avg_rank_tier }: Props) => {
+  switch (Math.floor(avg_rank_tier / 10)) {
+    case 1:
+      return <img src={rank1} alt="Herald Rank" className="w-8 h-8" />;
+    case 2:
+      return <img src={rank2} alt="Guardian Rank" className="w-8 h-8" />;
+    case 3:
+      return <img src={rank3} alt="Crusader Rank" className="w-8 h-8" />;
+    case 4:
+      return <img src={rank4} alt="Archon Rank" className="w-8 h-8" />;
+    case 5:
+      return <img src={rank5} alt="Legend Rank" className="w-8 h-8" />;
+    case 6:
+      return <img src={rank6} alt="Ancient Rank" className="w-8 h-8" />;
+    case 7:
+      return <img src={rank7} alt="Divine Rank" className="w-8 h-8" />;
+    case 8:
+      return <img src={rank8} alt="Immortal Rank" className="w-8 h-8" />;
+    default:
+      return <img src={rank0} alt="Uncalibrated" className="w-8 h-8" />;
   }
 };
 

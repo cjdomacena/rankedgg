@@ -12,12 +12,12 @@ const PlayerImage = ({ src }: Props) => {
   };
 
   return error ? (
-    <IoIosPerson className="w-16 h-16 text-gray-600 rounded-full ring-2 p-1 ring-white/5" />
+    <IoIosPerson className="w-16 h-16 text-muted-foreground rounded-full ring-2 p-1 ring-border" />
   ) : (
     <img
       src={src}
       onError={onError}
-      className="w-auto h-16 rounded-full ring-2 ring-white/5"
+      className="w-auto h-16 rounded-full ring-2 ring-border"
     />
   );
 };

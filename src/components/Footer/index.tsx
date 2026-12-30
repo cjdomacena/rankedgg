@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
-    <footer className="w-full h-auto p-4 bg-[#0a0f1c] text-gray-300 ">
-      <div className="text-neutral-400 text-center text-xs ">
+    <footer className="w-full h-auto p-4 bg-card">
+      <div className="text-muted-foreground text-center text-xs ">
         <div className="space-y-1 text-2xs">
           <p>
             Dota 2, and the Dota 2 logo are registered trademarks of{" "}

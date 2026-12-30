@@ -1,68 +1,35 @@
-import { DEFAULT_HERO_TREND } from "./../../utils/constants";
-import {
-  filterHeroes,
-  filterTeamMatches,
-  filterTeams,
-} from "./../../utils/index";
-import { TAghsShard, THero, TTeam, TTeamMatches } from "./../types/index";
+import { filterTeams, setHeroIcons } from "./../../utils/index";
+import type { THero, TTeam } from "./../types/index";
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
+import { ApiError, BASE_URL, fetchJson } from "./fetch";
 
-const BASE_URL = "https://api.opendota.com/api";
+export { ApiError };
 
 const queryConfig = {
   refetchOnWindowFocus: false,
   staleTime: 15 * 60 * 1000, // 15 minutes
-  cacheTime: 15 * 60 * 1000,
+  gcTime: 15 * 60 * 1000,
+  // retrying a 4xx (404, 429) only delays the error state or worsens rate limiting
+  retry: (failureCount: number, error: Error) =>
+    !(error instanceof ApiError && error.status < 500) && failureCount < 3,
 };
 
-export const useInitialHeroes = () => {
-  return useQuery(
-    ["initialHeroes"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/constants/heroes`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-      select: React.useCallback((data: THero[]) => data, []),
-    }
-  );
+type HeroConstants = Record<string, THero & { localized_name: string }>;
+
+const heroesQuery = {
+  ...queryConfig,
+  queryKey: ["initialHeroes"],
+  queryFn: async () => {
+    const heroes = await fetchJson<HeroConstants>(
+      `${BASE_URL}/constants/heroes`
+    );
+    setHeroIcons(heroes);
+    return heroes;
+  },
 };
 
-export const useHeroes = () => {
-  return useQuery(
-    ["heroes"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/constants/heroes`);
-      const res = await req.json();
-      const toArrayData: THero[] = Object.values(res);
-      const agility = filterHeroes("agi", toArrayData);
-      const intelligence = filterHeroes("int", toArrayData);
-      const strength = filterHeroes("str", toArrayData);
-      return {
-        agility: agility,
-        intelligence: intelligence,
-        strength: strength,
-      };
-    },
-    {
-      ...queryConfig,
-    }
-  );
-};
-
-export const useHeroStats = () => {
-  return useQuery(
-    ["heroStats"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/heroStats`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig, placeholderData: DEFAULT_HERO_TREND }
-  );
+export const useInitialHeroes = (enabled = true) => {
+  return useQuery({ ...heroesQuery, enabled });
 };
 
 export const useGetSingleMatch = (teamA: string, teamB: string) => {
@@ -79,187 +46,87 @@ export const useGetSingleMatch = (teamA: string, teamB: string) => {
     },
   ];
 
-  return useQuery(
-    [teamAList, teamBList],
-    async () => {
-      const req = await fetch(url);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig, placeholderData }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: [teamAList, teamBList],
+    queryFn: () => fetchJson(url),
+    placeholderData,
+  });
 };
 
 export const useGetPublicMatches = () => {
-  return useQuery(
-    ["public_matches"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/publicMatches?mmr_descending=1`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["public_matches"],
+    queryFn: () => fetchJson(`${BASE_URL}/publicMatches?mmr_descending=1`),
+  });
 };
 
 export const useGetProMatches = () => {
-  return useQuery(
-    ["proMatches"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/proMatches`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["proMatches"],
+    queryFn: () => fetchJson(`${BASE_URL}/proMatches`),
+  });
 };
 
-export const useHeroAbilities = () => {
-  return useQuery(
-    ["abilities"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/constants/hero_abilities`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig }
-  );
+export const useGetMatch = (matchId: string | number, enabled = true) => {
+  return useQuery({
+    ...queryConfig,
+    queryKey: [String(matchId)],
+    queryFn: () => fetchJson(`${BASE_URL}/matches/${matchId}`),
+    staleTime: 60 * 60 * 1000,
+    enabled: enabled && Boolean(matchId),
+  });
 };
 
-export const useAllAbilities = () => {
-  return useQuery(
-    ["all-abilities"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/constants/abilities`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig }
-  );
-};
-
-export const useAghsShardDesc = () => {
-  return useQuery(
-    ["aghs"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/constants/aghs_desc`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-      select: React.useCallback((data: TAghsShard[]) => data, []),
-    }
-  );
-};
-
-export const useGetMatch = (matchId: string | number) => {
-  return useQuery(
-    [matchId],
-    async () => {
-      const req = await fetch(`${BASE_URL}/matches/${matchId}`);
-      const res = await req.json();
-      return res;
-    },
-    { ...queryConfig }
-  );
-};
+export const useGetTeamLogos = () =>
+  useQuery({
+    ...queryConfig,
+    queryKey: ["teams"],
+    queryFn: () => fetchJson<TTeam[]>(`${BASE_URL}/teams`),
+    select: (teams) => Object.fromEntries(teams.filter((team) => team.logo_url).map((team) => [team.team_id, team.logo_url])),
+  });
 
 export const useGetTeams = () => {
-  return useQuery(
-    ["teams"],
-    async () => {
-      const req = await fetch(`${BASE_URL}/teams`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-      select: React.useCallback((data: TTeam[]) => filterTeams(data), []),
-    }
-  );
-};
-
-export const useGetMatchUp = (id: number | string) => {
-  return useQuery(
-    ["matchup", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/heroes/${id}/matchups`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["teams"],
+    queryFn: () => fetchJson(`${BASE_URL}/teams`),
+    select: filterTeams,
+  });
 };
 
 export const useGetTeam = (id: number | string) => {
-  return useQuery(
-    ["team", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/teams/${id}`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["team", id],
+    queryFn: () => fetchJson(`${BASE_URL}/teams/${id}`),
+  });
 };
 
 export const useGetTeamHeroes = (id: number | string) => {
-  return useQuery(
-    ["teamHeroes", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/teams/${id}/heroes`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["teamHeroes", id],
+    queryFn: () => fetchJson(`${BASE_URL}/teams/${id}/heroes`),
+  });
 };
 
 export const useGetPlayers = (id: number | string) => {
-  return useQuery(
-    ["players", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/teams/${id}/players`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
-};
-
-export const useGetHeroBenchmark = (id: number | string) => {
-  return useQuery(
-    ["benchmark", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/benchmarks?hero_id=${id}`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["players", id],
+    queryFn: () => fetchJson(`${BASE_URL}/teams/${id}/players`),
+  });
 };
 
 export const useGetTeamMatches = (id: number | string) => {
-  return useQuery(
-    ["team-matches", id],
-    async () => {
-      const req = await fetch(`${BASE_URL}/teams/${id}/matches`);
-      const res = await req.json();
-      return res;
-    },
-    {
-      ...queryConfig,
-    }
-  );
+  return useQuery({
+    ...queryConfig,
+    queryKey: ["team-matches", id],
+    queryFn: () => fetchJson(`${BASE_URL}/teams/${id}/matches`),
+    // the team page passes 0 until the team has loaded
+    enabled: Number(id) > 0,
+  });
 };

@@ -1,4 +1,5 @@
 import { getImageUrl } from "../../../utils";
+import { useInitialHeroes } from "../../api";
 
 type Props = {
   props: {
@@ -11,11 +12,12 @@ type Props = {
 };
 
 const Benchmark = ({ props }: Props) => {
+  useInitialHeroes(); // rerender once hero icons are known
   if (props) {
     return (
       <div className="container mx-auto ">
         <div
-          className={`grid p-4 place-items-center shadow-2xl   bg-white/5 rounded  w-full ring-2 ring-neutral`}
+          className={`grid p-4 place-items-center shadow-2xl bg-card text-card-foreground rounded-xl w-full ring-1 ring-foreground/10`}
         >
           {props.value ? (
             <div className="text-center text-2xs min-h-[100px]">
@@ -25,15 +27,15 @@ const Benchmark = ({ props }: Props) => {
                   props.isRadiant ? "custom-shadow-radiant" : "custom-shadow"
                 } mx-auto mb-2 -z-10`}
               />
-              <h2 className="font-bold leading-0 text-base text-white">
+              <h2 className="font-bold leading-0 text-base text-foreground">
                 {props.name ?? (
-                  <span className="text-xs font-normal text-gray-400">
+                  <span className="text-xs font-normal text-muted-foreground">
                     Name not available
                   </span>
                 )}
               </h2>
               <p>{props.title}</p>
-              <p className="text-white font-bold text-sm">
+              <p className="text-foreground font-bold text-sm">
                 {props.value ?? "NA"}
               </p>
             </div>
@@ -41,7 +43,7 @@ const Benchmark = ({ props }: Props) => {
             <div className="text-center text-2xs min-h-[100px] grid place-items-center">
               <div className="flex flex-col justify-center">
                 <span>{props.title}</span>
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-muted-foreground">
                   Data not available
                 </span>
               </div>
@@ -54,7 +56,7 @@ const Benchmark = ({ props }: Props) => {
   return (
     <div className="container mx-auto my-12">
       <div
-        className={`grid p-4 place-items-center shadow-lg w-full  bg-black/20 rounded gap-1  h-auto ring-2 ring-blue-50/30 `}
+        className={`grid p-4 place-items-center shadow-lg w-full bg-card text-card-foreground rounded-xl gap-1 h-auto ring-1 ring-foreground/10`}
       >
         <h4 className="text-xs">Data not available.</h4>
       </div>

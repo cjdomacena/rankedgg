@@ -1,17 +1,21 @@
 import { FaCoins } from "react-icons/fa";
 import { GiShatteredSword } from "react-icons/gi";
+import { Link } from "react-router";
 import { getHeroLevel, getImageUrl } from "../../../utils";
+import { useInitialHeroes } from "../../api";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 type Props = {
   player: any;
 };
 
 const PlayerMatchInfo = ({ player }: Props) => {
+  useInitialHeroes(); // rerender once hero icons are known
   const t = getImageUrl;
   const level = getHeroLevel;
   return (
     <div
-      className="p-4 bg-black/30 w-full flex gap-4 items-center rounded min-w-[150px]"
+      className="p-4 bg-card text-card-foreground ring-1 ring-foreground/10 w-full flex gap-4 items-center rounded-xl min-w-[150px]"
       key={player.account_id}>
       <div>
         <img
@@ -24,28 +28,40 @@ const PlayerMatchInfo = ({ player }: Props) => {
       </div>
       <div className="space-y-0.5">
         <h4>
-          {player.name ? (
-            player.name
-          ) : player.personaname ? (
-            player.personaname
+          {player.account_id ? (
+            <Link
+              to={`/players/${player.account_id}`}
+              className="hover:underline underline-offset-2"
+            >
+              {player.name || player.personaname || "View player"}
+            </Link>
           ) : (
-            <span className="text-2xs text-gray-400">Name not Available</span>
+            <span className="text-2xs text-muted-foreground">Name not Available</span>
           )}
         </h4>
-        <div className="text-xs flex items-center tooltip" data-tip="K/D/A">
-          <p>
-            {player.kills}/{player.deaths}/{player.assists}
-          </p>
-        </div>
+        <Tooltip>
+          <TooltipTrigger render={<div className="text-xs flex items-center w-fit" />}>
+            <p>
+              {player.kills}/{player.deaths}/{player.assists}
+            </p>
+          </TooltipTrigger>
+          <TooltipContent>K/D/A</TooltipContent>
+        </Tooltip>
         <div className="pt-2 flex items-center gap-2">
-          <p className="flex items-center text-xs tooltip" data-tip="Hero Damage">
-            <GiShatteredSword className="w-4 h-4 mr-1" />
-            {new Intl.NumberFormat("en-US").format(Number(player.hero_damage ?? 0))}
-          </p>
-          <div className="flex items-center text-xs tooltip" data-tip="Net Worth">
-            <FaCoins className="mr-2" />
-            {new Intl.NumberFormat("en-US").format(Number(player.net_worth ?? 0))}
-          </div>
+          <Tooltip>
+            <TooltipTrigger render={<p className="flex items-center text-xs" />}>
+              <GiShatteredSword className="w-4 h-4 mr-1" />
+              {new Intl.NumberFormat("en-US").format(Number(player.hero_damage ?? 0))}
+            </TooltipTrigger>
+            <TooltipContent>Hero Damage</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger render={<div className="flex items-center text-xs" />}>
+              <FaCoins className="mr-2" />
+              {new Intl.NumberFormat("en-US").format(Number(player.net_worth ?? 0))}
+            </TooltipTrigger>
+            <TooltipContent>Net Worth</TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </div>

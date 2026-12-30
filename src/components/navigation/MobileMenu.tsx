@@ -1,61 +1,75 @@
-import { Menu, Transition } from "@headlessui/react";
-import { Fragment } from "react";
-import { BiMenuAltRight } from "react-icons/bi";
-import { Link } from "react-router-dom";
+import { Menu } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FaGithub } from "react-icons/fa";
+import { NavLink, useLocation } from "react-router";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { GITHUB_URL, NAV_GROUPS, SINGLE_LINKS } from "./links";
 
-type Props = {};
+const LINK =
+  "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
 
-const MobileMenu = (props: Props) => {
+const MobileMenu = () => {
+  const [open, setOpen] = useState(false);
+  const { key } = useLocation();
+  // also covers back/forward; the click handler covers the current page's link
+  useEffect(() => setOpen(false), [key]);
+  const close = () => setOpen(false);
+
   return (
-    <div className="relative z-50 2xl:hidden xl:hidden lg:hidden block">
-      <Menu>
-        <div>
-          <Menu.Button className="inline-flex p-2 bg-white/5  rounded">
-            <BiMenuAltRight className="w-6 h-6 mr-1" />
-            Menu
-          </Menu.Button>
-        </div>
-        <Transition
-          as={Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95">
-          <Menu.Items className="absolute right-0 top-12  bg-base-100 p-2 text-lg  rounded ring-2 ring-white/5 flex flex-col items-end gap-2 w-56">
-            <Menu.Item as="button" className="hover:bg-white/5 rounded px-1 w-full text-right">
-              <Link to="/">
-                <p className="p-1 w-full">Home</p>
-              </Link>
-            </Menu.Item>
-
-            <Menu.Item as="button" className="hover:bg-white/5 rounded px-1 w-full text-right">
-              <Link to="/heroes/all">
-                <p className="p-1">Heroes</p>
-              </Link>
-            </Menu.Item>
-
-            <Menu.Item as="button" className="hover:bg-white/5 rounded px-1 w-full text-right">
-              <Link to="/matches/public">
-                <p className="p-1">Public Matches</p>
-              </Link>
-            </Menu.Item>
-
-            <Menu.Item as="button" className="hover:bg-white/5 rounded px-1 w-full text-right">
-              <Link to="/matches/professional">
-                <p className="p-1">Pro Matches</p>
-              </Link>
-            </Menu.Item>
-            <Menu.Item as="button" className="hover:bg-white/5 rounded px-1 w-full text-right">
-              <Link to="/teams">
-                <p className="p-1">Teams</p>
-              </Link>
-            </Menu.Item>
-          </Menu.Items>
-        </Transition>
-      </Menu>
-    </div>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        render={
+          <Button variant="ghost" size="icon-lg" className="md:hidden" />
+        }
+        aria-label="Open menu"
+      >
+        <Menu className="size-5" />
+      </SheetTrigger>
+      <SheetContent side="right" className="overflow-y-auto p-4">
+        <SheetTitle>Menu</SheetTitle>
+        <nav aria-label="Main" className="flex flex-col gap-4">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.path} className="flex flex-col gap-1">
+              <p className="px-3 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                {group.text}
+              </p>
+              {group.links.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={close}
+                  className={LINK}
+                >
+                  {link.text}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+          <div className="flex flex-col gap-1 border-t pt-4">
+            {SINGLE_LINKS.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                onClick={close}
+                className={LINK}
+              >
+                {link.text}
+              </NavLink>
+            ))}
+            <a href={GITHUB_URL} className={LINK}>
+              <FaGithub className="size-5" />
+              GitHub
+            </a>
+          </div>
+        </nav>
+      </SheetContent>
+    </Sheet>
   );
 };
 

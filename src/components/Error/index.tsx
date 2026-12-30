@@ -8,8 +8,8 @@ const ErrorComponent = (props: Props) => {
     <PrimaryLayout className=" scroll-smooth">
       <div className="container mx-auto p-4 grid place-items-center h-[calc(80vh)]">
         <div>
-          <h1 className="text-white text-4xl"> Something went wrong...</h1>
-          <p className="text-center">Please reload the page.</p>
+          <h1 className="text-foreground text-4xl"> Something went wrong...</h1>
+          <p className="text-center text-muted-foreground">Please reload the page.</p>
         </div>
       </div>
     </PrimaryLayout>
